@@ -4,7 +4,7 @@ import tkinter as tk
 class HangulLayout:
     """Builds the main Hangul UI layout on a Tk root."""
 
-    def __init__(self, *, scale: float = 0.4, pad: int = 10, border: int = 2, gap: int = 8) -> None:
+    def __init__(self, *, scale: float = 1.0, pad: int = 10, border: int = 2, gap: int = 8) -> None:
         self.scale = scale
         self.pad = pad
         self.border = border
@@ -37,7 +37,9 @@ class HangulLayout:
         )
         square.place(x=square_x, y=square_y)
 
-        inner_size = square_size - (self.pad * 2)
+        title_height = 0
+
+        inner_size = square_size - (self.pad * 2) - title_height
         available_height = inner_size - self.gap
         top_height = (available_height * 5) // 8
         bottom_height = available_height - top_height  # 3/8
@@ -56,7 +58,7 @@ class HangulLayout:
             width=self.border,
         )
         leading_x0 = self.pad
-        leading_y0 = self.pad
+        leading_y0 = self.pad + title_height
         leading_x1 = leading_x0 + leading_width
         leading_y1 = leading_y0 + top_height
         vowel_x0 = leading_x1 + self.gap
