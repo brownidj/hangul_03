@@ -33,6 +33,9 @@ migrate_working_dir/
 /build/
 /coverage/
 
+# Data archive
+/assets/data/unused/
+
 # Symbolication related
 app.*.symbols
 

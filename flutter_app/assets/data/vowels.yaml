@@ -1,0 +1,511 @@
+# data/vowels.yaml
+# Hangul vowels grouped by branching type (A–D)
+# Each entry includes the vowel glyph, IPA value, and corresponding BlockType.
+
+vowels:
+  #--------------------
+  # starter: [ㅏ, ㅓ, ㅗ, ㅜ, ㅡ]
+  #--------------------
+  - glyph: "ㅏ"
+    ipa: "a"
+    stem_orientation: down
+    branch_direction: right
+    block_layout: left-right
+    vowel_type: monophthong
+    teaching_stage: 1
+    rr_sets:
+      british:
+        target_sound: "short a (TRAP); open front"
+        best_approx: "as in 'cat'"
+        alternative: "as in 'apple'"
+        recommended: "as in 'cat'"
+      american:
+        target_sound: "open a (PALM); low back"
+        best_approx: "as in 'father'"
+        alternative: "as in 'spa'"
+        recommended: "as in 'father'"
+      australian:
+        target_sound: "short a (TRAP); often raised/fronted in Australian English"
+        best_approx: "as in 'cat'"
+        alternative: "as in 'hat'"
+        recommended: "as in 'cat'"
+  - glyph: "ㅓ"
+    ipa: "ʌ"
+    stem_orientation: down
+    branch_direction: left
+    block_layout: left-right
+    vowel_type: monophthong
+    teaching_stage: 1
+    rr_sets:
+      british:
+        target_sound: "uh (STRUT); mid central"
+        best_approx: "as in 'strut'"
+        alternative: "as in 'cut'"
+        recommended: "as in 'strut'"
+      american:
+        target_sound: "uh (STRUT); mid central"
+        best_approx: "as in 'strut'"
+        alternative: "as in 'cut'"
+        recommended: "as in 'strut'"
+      australian:
+        target_sound: "uh (STRUT); often more rounded/back in Australian English"
+        best_approx: "as in 'strut'"
+        alternative: "as in 'cup'"
+        recommended: "as in 'strut'"
+  - glyph: "ㅗ"
+    ipa: "o"
+    stem_orientation: up
+    branch_direction: right
+    block_layout: left-right
+    vowel_type: monophthong
+    teaching_stage: 1
+    rr_sets:
+      british:
+        target_sound: "o (GOAT); mid back rounded"
+        best_approx: "as in 'goat'"
+        alternative: "as in 'go'"
+        recommended: "as in 'goat'"
+      american:
+        target_sound: "o (GOAT); mid back rounded"
+        best_approx: "as in 'goat'"
+        alternative: "as in 'go'"
+        recommended: "as in 'goat'"
+      australian:
+        target_sound: "o (GOAT); often more monophthongal in Australian English"
+        best_approx: "as in 'goat'"
+        alternative: "as in 'home'"
+        recommended: "as in 'goat'"
+  - glyph: "ㅜ"
+    ipa: "u"
+    stem_orientation: up
+    branch_direction: left
+    block_layout: left-right
+    vowel_type: monophthong
+    teaching_stage: 1
+    rr_sets:
+      british:
+        target_sound: "oo (GOOSE); close back rounded"
+        best_approx: "as in 'food'"
+        alternative: "as in 'moon'"
+        recommended: "as in 'food'"
+      american:
+        target_sound: "oo (GOOSE); close back rounded"
+        best_approx: "as in 'food'"
+        alternative: "as in 'moon'"
+        recommended: "as in 'food'"
+      australian:
+        target_sound: "oo (GOOSE); often fronted in Australian English"
+        best_approx: "as in 'food'"
+        alternative: "as in 'goose'"
+        recommended: "as in 'food'"
+  - glyph: "ㅡ"
+    ipa: "ɯ"
+    stem_orientation: down
+    branch_direction: down
+    block_layout: left-right
+    vowel_type: monophthong
+    teaching_stage: 1
+    rr_sets:
+      british:
+        target_sound: "eu; close back unrounded (no English equivalent)"
+        best_approx: "like 'oo' in 'food' but with lips relaxed (unrounded)"
+        alternative: "very short, relaxed vowel (no close English match)"
+        recommended: "like 'oo' in 'food' but with lips relaxed (unrounded)"
+      american:
+        target_sound: "eu; close back unrounded (no English equivalent)"
+        best_approx: "like 'oo' in 'food' but with lips relaxed (unrounded)"
+        alternative: "very short, relaxed vowel (no close English match)"
+        recommended: "like 'oo' in 'food' but with lips relaxed (unrounded)"
+      australian:
+        target_sound: "eu; close back unrounded (no English equivalent)"
+        best_approx: "like 'oo' in 'food' but with lips relaxed (unrounded)"
+        alternative: "very short, relaxed vowel (no close English match)"
+        recommended: "like 'oo' in 'food' but with lips relaxed (unrounded)"
+
+  #--------------------
+  # modifier: [ㅣ]
+  #--------------------
+  - glyph: "ㅣ"
+    ipa: "i"
+    stem_orientation: up
+    branch_direction: down
+    block_layout: left-right
+    vowel_type: monophthong
+    teaching_stage: 1
+    rr_sets:
+      british:
+        target_sound: "ee (FLEECE); close front vowel"
+        best_approx: "as in 'see'"
+        alternative: "as in 'machine'"
+        recommended: "as in 'see'"
+      american:
+        target_sound: "ee (FLEECE); close front vowel"
+        best_approx: "as in 'see'"
+        alternative: "as in 'machine'"
+        recommended: "as in 'see'"
+      australian:
+        target_sound: "ee (FLEECE); often more fronted in Australian English"
+        best_approx: "as in 'see'"
+        alternative: "as in 'ski'"
+        recommended: "as in 'see'"
+
+  #--------------------
+  # brightened: [ㅐ, ㅔ, ㅚ, ㅟ]
+  #--------------------
+  - glyph: "ㅐ"
+    ipa: "ɛ"
+    stem_orientation: vertical
+    branch_direction: right
+    block_layout: left-right
+    vowel_type: mid_front
+    teaching_stage: brightened
+    rr_sets:
+      british:
+        target_sound: "e (DRESS); mid front"
+        best_approx: "as in 'bed'"
+        alternative: "as in 'pen'"
+        recommended: "as in 'bed'"
+      american:
+        target_sound: "e (DRESS); mid front"
+        best_approx: "as in 'bed'"
+        alternative: "as in 'pen'"
+        recommended: "as in 'bed'"
+      australian:
+        target_sound: "e (DRESS); often closer/higher in Australian English"
+        best_approx: "as in 'bed'"
+        alternative: "as in 'pen'"
+        recommended: "as in 'bed'"
+  - glyph: "ㅔ"
+    ipa: "e"
+    stem_orientation: vertical
+    branch_direction: left
+    block_layout: left-right
+    vowel_type: mid_front
+    teaching_stage: brightened
+    rr_sets:
+      british:
+        target_sound: "e (DRESS); mid front (often merges with ㅐ in modern Korean)"
+        best_approx: "as in 'bed'"
+        alternative: "as in 'men'"
+        recommended: "as in 'bed'"
+      american:
+        target_sound: "e (DRESS); mid front (often merges with ㅐ in modern Korean)"
+        best_approx: "as in 'bed'"
+        alternative: "as in 'men'"
+        recommended: "as in 'bed'"
+      australian:
+        target_sound: "e (DRESS); often closer/higher in Australian English"
+        best_approx: "as in 'bed'"
+        alternative: "as in 'men'"
+        recommended: "as in 'bed'"
+  - glyph: "ㅚ"
+    ipa: "we~ø"
+    stem_orientation: horizontal
+    branch_direction: up
+    block_layout: top-bottom
+    vowel_type: compound
+    teaching_stage: brightened
+    rr_sets:
+      british:
+        target_sound: "oe (modern often 'we'); glide"
+        best_approx: "as in 'way'"
+        alternative: "as in 'wait'"
+        recommended: "as in 'way'"
+      american:
+        target_sound: "oe (modern often 'we'); glide"
+        best_approx: "as in 'way'"
+        alternative: "as in 'wait'"
+        recommended: "as in 'way'"
+      australian:
+        target_sound: "oe; glide with GOAT-like quality (often more monophthongal in Australian English)"
+        best_approx: "as in 'way'"
+        alternative: "as in 'wait'"
+        recommended: "as in 'way'"
+  - glyph: "ㅟ"
+    ipa: "wi"
+    stem_orientation: horizontal
+    branch_direction: down
+    block_layout: top-bottom
+    vowel_type: compound
+    teaching_stage: brightened
+    rr_sets:
+      british:
+        target_sound: "wi; 'wee'"
+        best_approx: "as in 'we'"
+        alternative: "as in 'week'"
+        recommended: "as in 'we'"
+      american:
+        target_sound: "wi; 'wee'"
+        best_approx: "as in 'we'"
+        alternative: "as in 'week'"
+        recommended: "as in 'we'"
+      australian:
+        target_sound: "wi; 'w' + FLEECE-like vowel (often more fronted in Australian English)"
+        best_approx: "as in 'we'"
+        alternative: "as in 'week'"
+        recommended: "as in 'we'"
+
+  #--------------------
+  # y_vowels: [ㅑ, ㅕ, ㅛ, ㅠ, ㅒ, ㅖ]
+  #--------------------
+  - glyph: "ㅑ"
+    ipa: "ja"
+    stem_orientation: vertical
+    branch_direction: right
+    block_layout: left-right
+    vowel_type: y_glide
+    teaching_stage: y_vowels
+    rr_sets:
+      british:
+        target_sound: "ya; 'y' + short a"
+        best_approx: "as in 'yank'"
+        alternative: "as in 'yam'"
+        recommended: "as in 'yank'"
+      american:
+        target_sound: "ya; 'y' + short a"
+        best_approx: "as in 'yank'"
+        alternative: "as in 'yam'"
+        recommended: "as in 'yank'"
+      australian:
+        target_sound: "ya; 'y' + TRAP-like vowel (often raised/fronted in Australian English)"
+        best_approx: "as in 'yap'"
+        alternative: "as in 'yak'"
+        recommended: "as in 'yap'"
+  - glyph: "ㅕ"
+    ipa: "jʌ"
+    stem_orientation: vertical
+    branch_direction: left
+    block_layout: left-right
+    vowel_type: y_glide
+    teaching_stage: y_vowels
+    rr_sets:
+      british:
+        target_sound: "yeo; 'y' + STRUT-like vowel"
+        best_approx: "as in 'yuck' (starting sound, British)"
+        alternative: "as in 'young' (starting sound, British)"
+        recommended: "as in 'yuck' (starting sound, British)"
+      american:
+        target_sound: "yeo; 'y' + STRUT-like vowel"
+        best_approx: "as in 'yuck' (starting sound, British)"
+        alternative: "as in 'young' (starting sound, British)"
+        recommended: "as in 'yuck' (starting sound, British)"
+      australian:
+        target_sound: "yeo; 'y' + STRUT-like vowel (often more rounded/back in Australian English)"
+        best_approx: "as in 'yuck' (starting sound)"
+        alternative: "as in 'young' (starting sound)"
+        recommended: "as in 'yuck' (starting sound)"
+  - glyph: "ㅛ"
+    ipa: "jo"
+    stem_orientation: horizontal
+    branch_direction: up
+    block_layout: top-bottom
+    vowel_type: y_glide
+    teaching_stage: y_vowels
+    rr_sets:
+      british:
+        target_sound: "yo; 'y' + GOAT-like vowel"
+        best_approx: "as in 'yoghurt' (starting sound, British)"
+        alternative: "as in 'yoke'"
+        recommended: "as in 'yoghurt' (starting sound, British)"
+      american:
+        target_sound: "yo; 'y' + GOAT-like vowel"
+        best_approx: "as in 'yoghurt' (starting sound, British)"
+        alternative: "as in 'yoke'"
+        recommended: "as in 'yoghurt' (starting sound, British)"
+      australian:
+        target_sound: "yo; 'y' + GOAT-like vowel (often more monophthongal in Australian English)"
+        best_approx: "as in 'yoghurt' (starting sound)"
+        alternative: "as in 'yoke'"
+        recommended: "as in 'yoghurt' (starting sound)"
+  - glyph: "ㅠ"
+    ipa: "ju"
+    stem_orientation: horizontal
+    branch_direction: down
+    block_layout: top-bottom
+    vowel_type: y_glide
+    teaching_stage: y_vowels
+    rr_sets:
+      british:
+        target_sound: "yu; 'y' + oo"
+        best_approx: "as in 'you'"
+        alternative: "as in 'use' (starting sound, British)"
+        recommended: "as in 'you'"
+      american:
+        target_sound: "yu; 'y' + oo"
+        best_approx: "as in 'you'"
+        alternative: "as in 'use' (starting sound, British)"
+        recommended: "as in 'you'"
+      australian:
+        target_sound: "yu; 'y' + GOOSE-like vowel (often fronted in Australian English)"
+        best_approx: "as in 'you'"
+        alternative: "as in 'use' (starting sound)"
+        recommended: "as in 'you'"
+  - glyph: "ㅒ"
+    ipa: "jɛ"
+    stem_orientation: vertical
+    branch_direction: right
+    block_layout: left-right
+    vowel_type: y_glide
+    teaching_stage: y_vowels
+    rr_sets:
+      british:
+        target_sound: "yae; 'y' + DRESS-like vowel"
+        best_approx: "as in 'yes' (starting sound, British)"
+        alternative: "as in 'yen'"
+        recommended: "as in 'yes' (starting sound, British)"
+      american:
+        target_sound: "yae; 'y' + DRESS-like vowel"
+        best_approx: "as in 'yes' (starting sound, British)"
+        alternative: "as in 'yen'"
+        recommended: "as in 'yes' (starting sound, British)"
+      australian:
+        target_sound: "yae; 'y' + DRESS-like vowel (often closer/higher in Australian English)"
+        best_approx: "as in 'yes' (starting sound)"
+        alternative: "as in 'yen'"
+        recommended: "as in 'yes' (starting sound)"
+  - glyph: "ㅖ"
+    ipa: "je"
+    stem_orientation: vertical
+    branch_direction: left
+    block_layout: left-right
+    vowel_type: y_glide
+    teaching_stage: y_vowels
+    rr_sets:
+      british:
+        target_sound: "ye; 'y' + DRESS-like vowel (often close to ㅒ in modern speech)"
+        best_approx: "as in 'yes' (starting sound, British)"
+        alternative: "as in 'yell'"
+        recommended: "as in 'yes' (starting sound, British)"
+      american:
+        target_sound: "ye; 'y' + DRESS-like vowel (often close to ㅒ in modern speech)"
+        best_approx: "as in 'yes' (starting sound, British)"
+        alternative: "as in 'yell'"
+        recommended: "as in 'yes' (starting sound, British)"
+      australian:
+        target_sound: "ye; 'y' + DRESS-like vowel (often closer/higher in Australian English)"
+        best_approx: "as in 'yes' (starting sound)"
+        alternative: "as in 'yell'"
+        recommended: "as in 'yes' (starting sound)"
+
+  #--------------------
+  # compounds: [ㅘ, ㅙ, ㅝ, ㅞ]
+  #--------------------
+  - glyph: "ㅘ"
+    ipa: "wa"
+    stem_orientation: combined
+    branch_direction: up
+    block_layout: top-bottom
+    vowel_type: compound
+    teaching_stage: compounds
+    rr_sets:
+      british:
+        target_sound: "wa; 'w' + a"
+        best_approx: "as in 'water' (starting sound, British)"
+        alternative: "as in 'wand'"
+        recommended: "as in 'water' (starting sound, British)"
+      american:
+        target_sound: "wa; 'w' + a"
+        best_approx: "as in 'water' (starting sound, British)"
+        alternative: "as in 'wand'"
+        recommended: "as in 'water' (starting sound, British)"
+      australian:
+        target_sound: "wa; 'w' + TRAP-like vowel (often raised/fronted in Australian English)"
+        best_approx: "as in 'water' (starting sound)"
+        alternative: "as in 'wand'"
+        recommended: "as in 'water' (starting sound)"
+  - glyph: "ㅙ"
+    ipa: "wɛ"
+    stem_orientation: combined
+    branch_direction: up
+    block_layout: top-bottom
+    vowel_type: compound
+    teaching_stage: compounds
+    rr_sets:
+      british:
+        target_sound: "wae; 'w' + DRESS-like vowel"
+        best_approx: "as in 'wet'"
+        alternative: "as in 'web'"
+        recommended: "as in 'wet'"
+      american:
+        target_sound: "wae; 'w' + DRESS-like vowel"
+        best_approx: "as in 'wet'"
+        alternative: "as in 'web'"
+        recommended: "as in 'wet'"
+      australian:
+        target_sound: "wae; 'w' + DRESS-like vowel (often closer/higher in Australian English)"
+        best_approx: "as in 'wet'"
+        alternative: "as in 'web'"
+        recommended: "as in 'wet'"
+  - glyph: "ㅝ"
+    ipa: "wʌ"
+    stem_orientation: combined
+    branch_direction: down
+    block_layout: top-bottom
+    vowel_type: compound
+    teaching_stage: compounds
+    rr_sets:
+      british:
+        target_sound: "wo; 'w' + STRUT-like vowel"
+        best_approx: "as in 'wonder' (starting sound, British)"
+        alternative: "as in 'won' (starting sound, British)"
+        recommended: "as in 'wonder' (starting sound, British)"
+      american:
+        target_sound: "wo; 'w' + STRUT-like vowel"
+        best_approx: "as in 'wonder' (starting sound, British)"
+        alternative: "as in 'won' (starting sound, British)"
+        recommended: "as in 'wonder' (starting sound, British)"
+      australian:
+        target_sound: "wo; 'w' + STRUT-like vowel (often more rounded/back in Australian English)"
+        best_approx: "as in 'wonder' (starting sound)"
+        alternative: "as in 'won' (starting sound)"
+        recommended: "as in 'wonder' (starting sound)"
+  - glyph: "ㅞ"
+    ipa: "we"
+    stem_orientation: combined
+    branch_direction: down
+    block_layout: top-bottom
+    vowel_type: compound
+    teaching_stage: compounds
+    rr_sets:
+      british:
+        target_sound: "we; 'w' + e"
+        best_approx: "as in 'wet'"
+        alternative: "as in 'west'"
+        recommended: "as in 'wet'"
+      american:
+        target_sound: "we; 'w' + e"
+        best_approx: "as in 'wet'"
+        alternative: "as in 'west'"
+        recommended: "as in 'wet'"
+      australian:
+        target_sound: "we; 'w' + DRESS-like vowel (often closer/higher in Australian English)"
+        best_approx: "as in 'wet'"
+        alternative: "as in 'west'"
+        recommended: "as in 'wet'"
+
+  #--------------------
+  # special: [ㅢ]
+  #--------------------
+  - glyph: "ㅢ"
+    ipa: "ɰi"
+    stem_orientation: combined
+    branch_direction: none
+    block_layout: top-bottom
+    vowel_type: compound
+    teaching_stage: special
+    rr_sets:
+      british:
+        target_sound: "ui; 'eu' + 'ee' said quickly (context-sensitive)"
+        best_approx: "'eu' + 'ee' said quickly (no close English match)"
+        alternative: "often sounds closer to 'ee' after consonants"
+        recommended: "'eu' + 'ee' said quickly (no close English match)"
+      american:
+        target_sound: "ui; 'eu' + 'ee' said quickly (context-sensitive)"
+        best_approx: "'eu' + 'ee' said quickly (no close English match)"
+        alternative: "often sounds closer to 'ee' after consonants"
+        recommended: "'eu' + 'ee' said quickly (no close English match)"
+      australian:
+        target_sound: "ui; 'eu' + 'ee' said quickly (no close English match)"
+        best_approx: "'eu' + 'ee' said quickly (no close English match)"
+        alternative: "often sounds closer to 'ee' after consonants"
+        recommended: "'eu' + 'ee' said quickly (no close English match)"

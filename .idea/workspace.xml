@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AIDiffSettings">
+    <option name="showAIDiff" value="true" />
+  </component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e30c4343-85d7-4d91-97c5-465f4970e188" name="Changes" comment="Added tts and first refactoring to improve architecture">
+    <list default="true" id="e30c4343-85d7-4d91-97c5-465f4970e188" name="Changes" comment="Updated pronunciation hints">
+      <change afterPath="$PROJECT_DIR$/flutter_app/assets/data/consonants.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/flutter_app/assets/data/syllables.yaml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/flutter_app/assets/data/vowels.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/ios/Runner.xcodeproj/project.pbxproj" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/ios/Runner.xcodeproj/project.pbxproj" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/pubspec.lock" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/pubspec.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/pubspec.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/pubspec.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/.gitignore" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -126,7 +130,7 @@
       <workItem from="1772143671382" duration="145000" />
       <workItem from="1772144246359" duration="2944000" />
       <workItem from="1772150089521" duration="28724000" />
-      <workItem from="1772405637387" duration="7534000" />
+      <workItem from="1772405637387" duration="12696000" />
     </task>
     <task id="LOCAL-00001" summary="First proper commit">
       <option name="closed" value="true" />
@@ -144,7 +148,31 @@
       <option name="project" value="LOCAL" />
       <updated>1772252345196</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="Added hints panel">
+      <option name="closed" value="true" />
+      <created>1772413211351</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1772413211351</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Added hints panel and .dart files">
+      <option name="closed" value="true" />
+      <created>1772413398173</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1772413398173</updated>
+    </task>
+    <task id="LOCAL-00005" summary="Updated pronunciation hints">
+      <option name="closed" value="true" />
+      <created>1772418092143</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1772418092143</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -153,7 +181,10 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="First proper commit" />
     <MESSAGE value="Added tts and first refactoring to improve architecture" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added tts and first refactoring to improve architecture" />
+    <MESSAGE value="Added hints panel" />
+    <MESSAGE value="Added hints panel and .dart files" />
+    <MESSAGE value="Updated pronunciation hints" />
+    <option name="LAST_COMMIT_MESSAGE" value="Updated pronunciation hints" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/Hangul_02$main.coverage" NAME="main Coverage Results" MODIFIED="1772150549342" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
