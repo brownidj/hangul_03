@@ -47,6 +47,7 @@ class HangulPresenter extends ChangeNotifier {
   Map<String, String>? _consonantPronunciations;
   Map<String, String>? _vowelPronunciations;
   bool _pronunciationsLoading = false;
+  Accent _accent = Accent.british;
 
   bool _leadingActive = true;
   bool _verticalVowelActive = false;
@@ -88,6 +89,7 @@ class HangulPresenter extends ChangeNotifier {
   String get hangulGlyph => _hangulGlyph;
   String get consonantHintText => _consonantHintText;
   String get vowelHintText => _vowelHintText;
+  Accent get accent => _accent;
 
   bool get playEnabled =>
       _leadingActive || _verticalVowelActive || _horizontalVowelActive;
@@ -129,6 +131,17 @@ class HangulPresenter extends ChangeNotifier {
       return;
     }
     _terminatingActive = value;
+    notifyListeners();
+  }
+
+  void setAccent(Accent value) {
+    if (_accent == value) {
+      return;
+    }
+    _accent = value;
+    _consonantPronunciations = null;
+    _vowelPronunciations = null;
+    _updatePronunciationHint();
     notifyListeners();
   }
 
@@ -289,8 +302,8 @@ class HangulPresenter extends ChangeNotifier {
     _pronunciationsLoading = true;
     try {
       final results = await Future.wait([
-        _consonantLoader.loadConsonantPronunciations(),
-        _vowelLoader.loadVowelPronunciations(),
+        _consonantLoader.loadConsonantPronunciations(_accent.key),
+        _vowelLoader.loadVowelPronunciations(_accent.key),
       ]);
       _consonantPronunciations = results[0] as Map<String, String>;
       _vowelPronunciations = results[1] as Map<String, String>;
@@ -380,4 +393,14 @@ class HangulPresenter extends ChangeNotifier {
 enum _Stage1Panel {
   vertical,
   horizontal,
+}
+
+enum Accent {
+  british('british'),
+  australian('australian'),
+  american('american');
+
+  const Accent(this.key);
+
+  final String key;
 }

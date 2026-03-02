@@ -14,11 +14,11 @@ enum HorizontalVowelLoadState {
 class HorizontalVowelController extends ChangeNotifier {
   HorizontalVowelController({
     required VowelYamlLoader loader,
-    this.teachingStage = 'starter',
+    this.teachingStage = 1,
   }) : _loader = loader;
 
   final VowelYamlLoader _loader;
-  final String teachingStage;
+  final int teachingStage;
   GlyphCycle? _cycle;
   HorizontalVowelLoadState _state = HorizontalVowelLoadState.idle;
   HangulError? _error;

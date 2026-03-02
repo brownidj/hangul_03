@@ -17,11 +17,13 @@ class ConsonantYamlLoader {
     }
   }
 
-  Future<Map<String, String>> loadConsonantPronunciations() async {
+  Future<Map<String, String>> loadConsonantPronunciations(
+    String accent,
+  ) async {
     try {
       final String yamlText =
           await rootBundle.loadString('assets/data/consonants.yaml');
-      return loadConsonantPronunciationsFromString(yamlText);
+      return loadConsonantPronunciationsFromString(yamlText, accent);
     } catch (error) {
       throw mapYamlLoadError(error);
     }
@@ -49,7 +51,10 @@ class ConsonantYamlLoader {
     return baseConsonants;
   }
 
-  Map<String, String> loadConsonantPronunciationsFromString(String yamlText) {
+  Map<String, String> loadConsonantPronunciationsFromString(
+    String yamlText,
+    String accent,
+  ) {
     final YamlMap doc = loadYaml(yamlText) as YamlMap;
     final YamlList consonants = doc['consonants'] as YamlList;
 
@@ -57,9 +62,18 @@ class ConsonantYamlLoader {
     for (final entry in consonants) {
       final YamlMap consonant = entry as YamlMap;
       final String glyph = consonant['glyph'] as String;
+      final YamlMap? rrSets = consonant['rr_sets'] as YamlMap?;
+      final YamlMap? selected = rrSets?[accent] as YamlMap?;
+      final YamlMap? british = rrSets?['british'] as YamlMap?;
       final YamlMap? rr = consonant['rr'] as YamlMap?;
-      final String? recommended = rr?['recommended'] as String?;
-      final String? targetSound = rr?['target_sound'] as String?;
+      final String? recommended =
+          (selected?['recommended'] as String?) ??
+              (british?['recommended'] as String?) ??
+              (rr?['recommended'] as String?);
+      final String? targetSound =
+          (selected?['target_sound'] as String?) ??
+              (british?['target_sound'] as String?) ??
+              (rr?['target_sound'] as String?);
       final String? hint = recommended ?? targetSound;
       if (hint != null && hint.isNotEmpty) {
         pronunciations[glyph] = hint;

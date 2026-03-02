@@ -24,7 +24,9 @@ class _FakeConsonantYamlLoader extends ConsonantYamlLoader {
   }
 
   @override
-  Future<Map<String, String>> loadConsonantPronunciations() async {
+  Future<Map<String, String>> loadConsonantPronunciations(
+    String accent,
+  ) async {
     return {'ㄱ': "as in the k of 'ski' (no puff of air)"};
   }
 }
@@ -51,14 +53,16 @@ class _FakeVowelYamlLoader extends VowelYamlLoader {
 
   @override
   Future<List<String>> loadVowelsByTeachingStageAndOrientation(
-    String teachingStage,
+    int teachingStage,
     String orientation,
   ) async {
     return orientation == 'vertical' ? vertical : horizontal;
   }
 
   @override
-  Future<Map<String, String>> loadVowelPronunciations() async {
+  Future<Map<String, String>> loadVowelPronunciations(
+    String accent,
+  ) async {
     return {
       for (final vowel in [...vertical, ...horizontal])
         vowel: 'hint for $vowel',
@@ -83,10 +87,10 @@ void main() {
       horizontal: ['h1', 'h2'],
     );
     final verticalController =
-        VerticalVowelController(loader: vowelLoader, teachingStage: 'starter');
+        VerticalVowelController(loader: vowelLoader, teachingStage: 1);
     final horizontalController = HorizontalVowelController(
       loader: vowelLoader,
-      teachingStage: 'starter',
+      teachingStage: 1,
     );
     final consonantController =
         ConsonantController(loader: _FakeConsonantYamlLoader());
@@ -161,10 +165,10 @@ void main() {
       horizontal: ['h1', 'h2'],
     );
     final verticalController =
-        VerticalVowelController(loader: vowelLoader, teachingStage: 'starter');
+        VerticalVowelController(loader: vowelLoader, teachingStage: 1);
     final horizontalController = HorizontalVowelController(
       loader: vowelLoader,
-      teachingStage: 'starter',
+      teachingStage: 1,
     );
     final consonantController =
         ConsonantController(loader: _FakeConsonantYamlLoader());

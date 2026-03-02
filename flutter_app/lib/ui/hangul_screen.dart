@@ -44,50 +44,111 @@ class _HangulScreenState extends State<HangulScreen> {
         iconTheme: const IconThemeData(color: Color(0xFF1A1A1A)),
       ),
       drawer: Drawer(
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Playback Speed',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xFF1A1A1A),
-                  ),
+        child: ListenableBuilder(
+          listenable: widget.presenter,
+          builder: (context, _) {
+            return SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Playback Speed',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFF1A1A1A),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(
+                      '${_wpm.round()} wpm',
+                      style: const TextStyle(
+                        fontSize: 16,
+                        color: Color(0xFF1A1A1A),
+                      ),
+                    ),
+                    Slider(
+                      min: 40,
+                      max: 160,
+                      divisions: 3,
+                      value: _wpm,
+                      label: '${_wpm.round()}',
+                      onChanged: (value) {
+                        _updateWpm(value);
+                        widget.presenter.setWpm(value.round());
+                      },
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      '40   80   120   160',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: Color(0xFF666666),
+                      ),
+                    ),
+                    const SizedBox(height: 24),
+                    const Text(
+                      'Pronunciation hint accent',
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFF1A1A1A),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Column(
+                      children: [
+                        RadioListTile<String>(
+                          title: const Text('British'),
+                          value: 'british',
+                          groupValue: widget.presenter.accent.key,
+                          onChanged: (value) {
+                            if (value == null) {
+                              return;
+                            }
+                            widget.presenter.setAccent(
+                              Accent.british,
+                            );
+                          },
+                          dense: true,
+                        ),
+                        RadioListTile<String>(
+                          title: const Text('Australian'),
+                          value: 'australian',
+                          groupValue: widget.presenter.accent.key,
+                          onChanged: (value) {
+                            if (value == null) {
+                              return;
+                            }
+                            widget.presenter.setAccent(
+                              Accent.australian,
+                            );
+                          },
+                          dense: true,
+                        ),
+                        RadioListTile<String>(
+                          title: const Text('American'),
+                          value: 'american',
+                          groupValue: widget.presenter.accent.key,
+                          onChanged: (value) {
+                            if (value == null) {
+                              return;
+                            }
+                            widget.presenter.setAccent(
+                              Accent.american,
+                            );
+                          },
+                          dense: true,
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 12),
-                Text(
-                  '${_wpm.round()} wpm',
-                  style: const TextStyle(
-                    fontSize: 16,
-                    color: Color(0xFF1A1A1A),
-                  ),
-                ),
-                Slider(
-                  min: 40,
-                  max: 160,
-                  divisions: 3,
-                  value: _wpm,
-                  label: '${_wpm.round()}',
-                  onChanged: (value) {
-                    _updateWpm(value);
-                    widget.presenter.setWpm(value.round());
-                  },
-                ),
-                const SizedBox(height: 8),
-                const Text(
-                  '40   80   120   160',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Color(0xFF666666),
-                  ),
-                ),
-              ],
-            ),
-          ),
+              ),
+            );
+          },
         ),
       ),
       backgroundColor: Colors.white,
@@ -142,24 +203,59 @@ class _HangulScreenState extends State<HangulScreen> {
     final List<InlineSpan> pronunciationSpans = [];
     if (widget.presenter.consonantHintText.isNotEmpty) {
       pronunciationSpans.add(
-        TextSpan(
-          text: widget.presenter.consonantHintText,
-          style: const TextStyle(
-            color: Color(0xFF4C6A8C),
+        WidgetSpan(
+          alignment: PlaceholderAlignment.baseline,
+          baseline: TextBaseline.alphabetic,
+          child: Container(
+            width: double.infinity,
+            color: const Color(0xFFCFE4FF),
+            child: Padding(
+              padding: const EdgeInsets.all(4),
+              child: Text(
+                widget.presenter.consonantHintText,
+                style: const TextStyle(
+                  color: Colors.black,
+                  fontSize: 24,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
           ),
         ),
       );
     }
     if (widget.presenter.consonantHintText.isNotEmpty &&
         widget.presenter.vowelHintText.isNotEmpty) {
-      pronunciationSpans.add(const TextSpan(text: '\n\n'));
+      pronunciationSpans.add(
+        const WidgetSpan(
+          child: SizedBox(
+            height: 1,
+            child: DecoratedBox(
+              decoration: BoxDecoration(color: Color(0xFF1A1A1A)),
+            ),
+          ),
+        ),
+      );
     }
     if (widget.presenter.vowelHintText.isNotEmpty) {
       pronunciationSpans.add(
-        TextSpan(
-          text: widget.presenter.vowelHintText,
-          style: const TextStyle(
-            color: Color(0xFF4D7A5A),
+        WidgetSpan(
+          alignment: PlaceholderAlignment.baseline,
+          baseline: TextBaseline.alphabetic,
+          child: Container(
+            width: double.infinity,
+            color: const Color(0xFFD9F5E6),
+            child: Padding(
+              padding: const EdgeInsets.all(4),
+              child: Text(
+                widget.presenter.vowelHintText,
+                style: const TextStyle(
+                  color: Colors.black,
+                  fontSize: 24,
+                  fontWeight: FontWeight.w500,
+                ),
+              ),
+            ),
           ),
         ),
       );
@@ -207,7 +303,7 @@ class _HangulScreenState extends State<HangulScreen> {
                                       fontWeight: FontWeight.w600,
                                       color: Color(0xFF1A1A1A),
                                     ),
-                                    color: const Color(0xFFDCE8F2),
+                                    color: const Color(0xFFCFE4FF),
                                     onPrevious:
                                         widget.presenter.onPreviousConsonant,
                                     onNext: widget.presenter.onNextConsonant,
@@ -229,7 +325,7 @@ class _HangulScreenState extends State<HangulScreen> {
                                       fontWeight: FontWeight.w600,
                                       color: Color(0xFF1A1A1A),
                                     ),
-                                    color: const Color(0xFFE6F2DC),
+                                    color: const Color(0xFFD9F5E6),
                                     onPrevious: widget
                                         .presenter.onPreviousHorizontalVowel,
                                     onNext:
@@ -259,7 +355,7 @@ class _HangulScreenState extends State<HangulScreen> {
                                       fontWeight: FontWeight.w600,
                                       color: Color(0xFF1A1A1A),
                                     ),
-                                    color: const Color(0xFFE6F2DC),
+                              color: const Color(0xFFD9F5E6),
                                     onPrevious: widget
                                         .presenter.onPreviousVerticalVowel,
                                     onNext: widget.presenter.onNextVerticalVowel,
@@ -308,7 +404,7 @@ class _HangulScreenState extends State<HangulScreen> {
                                 fontWeight: FontWeight.w600,
                                 color: Color(0xFF1A1A1A),
                               ),
-                              color: const Color(0xFFF2E6DC),
+                              color: const Color(0xFFF7D7C2),
                               isActive: widget.presenter.terminatingActive,
                               onActivateChanged:
                                   widget.presenter.setTerminatingActive,
@@ -322,7 +418,7 @@ class _HangulScreenState extends State<HangulScreen> {
                               label: '',
                               labelStyle: const TextStyle(
                                 fontSize: 24,
-                                fontWeight: FontWeight.w700,
+                                fontWeight: FontWeight.w500,
                                 color: Color(0xFF1A1A1A),
                               ),
                               color: Colors.white,
@@ -331,18 +427,17 @@ class _HangulScreenState extends State<HangulScreen> {
                               showControls: false,
                               labelAlignment: Alignment.topLeft,
                               labelTextAlign: TextAlign.left,
-                              labelPadding:
-                                  const EdgeInsets.only(left: 12, right: 12),
+                              labelPadding: EdgeInsets.zero,
                               labelWidget: RichText(
                                 text: TextSpan(
                                   style: const TextStyle(
                                     fontSize: 24,
-                                    fontWeight: FontWeight.w700,
+                                    fontWeight: FontWeight.w500,
                                   ),
                                   children: pronunciationSpans,
                                 ),
                               ),
-                              glyphTopOffset: 16,
+                              glyphTopOffset: 0,
                             ),
                           ),
                         ],

@@ -35,7 +35,7 @@ class VowelYamlLoader {
   }
 
   Future<List<String>> loadVowelsByTeachingStageAndOrientation(
-    String teachingStage,
+    int teachingStage,
     String orientation,
   ) async {
     try {
@@ -51,11 +51,11 @@ class VowelYamlLoader {
     }
   }
 
-  Future<Map<String, String>> loadVowelPronunciations() async {
+  Future<Map<String, String>> loadVowelPronunciations(String accent) async {
     try {
       final String yamlText =
           await rootBundle.loadString('assets/data/vowels.yaml');
-      return loadVowelPronunciationsFromString(yamlText);
+      return loadVowelPronunciationsFromString(yamlText, accent);
     } catch (error) {
       throw mapYamlLoadError(error);
     }
@@ -115,7 +115,7 @@ class VowelYamlLoader {
 
   List<String> loadVowelsByTeachingStageAndOrientationFromString(
     String yamlText,
-    String teachingStage,
+    int teachingStage,
     String orientation,
   ) {
     final YamlMap doc = loadYaml(yamlText) as YamlMap;
@@ -124,8 +124,8 @@ class VowelYamlLoader {
     final List<String> filtered = [];
     for (final entry in vowels) {
       final YamlMap vowel = entry as YamlMap;
-      if (vowel['teaching_stage'] == teachingStage &&
-          vowel['stem_orientation'] == orientation) {
+      if (_teachingStageMatches(vowel['teaching_stage'], teachingStage) &&
+          _stemOrientationMatches(vowel['stem_orientation'], orientation)) {
         filtered.add(vowel['glyph'] as String);
       }
     }
@@ -140,7 +140,10 @@ class VowelYamlLoader {
     return filtered;
   }
 
-  Map<String, String> loadVowelPronunciationsFromString(String yamlText) {
+  Map<String, String> loadVowelPronunciationsFromString(
+    String yamlText,
+    String accent,
+  ) {
     final YamlMap doc = loadYaml(yamlText) as YamlMap;
     final YamlList vowels = doc['vowels'] as YamlList;
 
@@ -148,9 +151,18 @@ class VowelYamlLoader {
     for (final entry in vowels) {
       final YamlMap vowel = entry as YamlMap;
       final String glyph = vowel['glyph'] as String;
+      final YamlMap? rrSets = vowel['rr_sets'] as YamlMap?;
+      final YamlMap? selected = rrSets?[accent] as YamlMap?;
+      final YamlMap? british = rrSets?['british'] as YamlMap?;
       final YamlMap? rr = vowel['rr'] as YamlMap?;
-      final String? recommended = rr?['recommended'] as String?;
-      final String? targetSound = rr?['target_sound'] as String?;
+      final String? recommended =
+          (selected?['recommended'] as String?) ??
+              (british?['recommended'] as String?) ??
+              (rr?['recommended'] as String?);
+      final String? targetSound =
+          (selected?['target_sound'] as String?) ??
+              (british?['target_sound'] as String?) ??
+              (rr?['target_sound'] as String?);
       final String? hint = recommended ?? targetSound;
       if (hint != null && hint.isNotEmpty) {
         pronunciations[glyph] = hint;
@@ -165,5 +177,45 @@ class VowelYamlLoader {
     }
 
     return pronunciations;
+  }
+
+  bool _teachingStageMatches(Object? rawStage, int teachingStage) {
+    if (rawStage == null) {
+      return false;
+    }
+    if (rawStage is int) {
+      return rawStage == teachingStage;
+    }
+    if (rawStage is num) {
+      return rawStage.toInt() == teachingStage;
+    }
+    if (rawStage is String) {
+      final int? parsed = int.tryParse(rawStage);
+      if (parsed != null) {
+        return parsed == teachingStage;
+      }
+      return rawStage == 'starter' && teachingStage == 1;
+    }
+    return false;
+  }
+
+  bool _stemOrientationMatches(Object? rawOrientation, String orientation) {
+    if (rawOrientation == null) {
+      return false;
+    }
+    final String? raw = rawOrientation is String ? rawOrientation : null;
+    if (raw == null) {
+      return false;
+    }
+    if (raw == orientation) {
+      return true;
+    }
+    if (orientation == 'vertical') {
+      return raw == 'down';
+    }
+    if (orientation == 'horizontal') {
+      return raw == 'up';
+    }
+    return false;
   }
 }

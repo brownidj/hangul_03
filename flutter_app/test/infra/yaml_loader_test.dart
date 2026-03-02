@@ -6,29 +6,45 @@ import 'package:hangul_02/infra/vowel_yaml_loader.dart';
 const String _vowelsYaml = '''
 vowels:
   - glyph: "ㅏ"
-    vowel_type: core
-    rr:
-      recommended: "as in 'father'"
+    stem_orientation: down
+    teaching_stage: 1
+    rr_sets:
+      british:
+        recommended: "as in 'cat'"
   - glyph: "ㅐ"
-    vowel_type: mid_front
+    stem_orientation: down
+    teaching_stage: 2
+    rr_sets:
+      british:
+        recommended: "as in 'bed'"
   - glyph: "ㅣ"
-    vowel_type: core
-    rr:
-      target_sound: "ee; close front vowel"
+    stem_orientation: up
+    teaching_stage: 1
+    rr_sets:
+      british:
+        target_sound: "ee; close front vowel"
+  - glyph: "ㅗ"
+    stem_orientation: up
+    teaching_stage: 1
+    rr_sets:
+      british:
+        recommended: "as in 'goat'"
 ''';
 
 const String _consonantsYaml = '''
 consonants:
   - glyph: "ㄱ"
     teaching_stage: base
-    rr:
-      recommended: "as in the k of 'ski' (no puff of air)"
+    rr_sets:
+      british:
+        recommended: "as in the k of 'ski' (no puff of air)"
   - glyph: "ㄴ"
     teaching_stage: base
   - glyph: "ㅋ"
     teaching_stage: aspirated
-    rr:
-      target_sound: "aspirated velar stop; strong puff of air"
+    rr_sets:
+      british:
+        target_sound: "aspirated velar stop; strong puff of air"
 ''';
 
 const String _syllablesYaml = '''
@@ -44,17 +60,37 @@ syllables:
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('VowelYamlLoader returns only core vowels', () async {
+  test('VowelYamlLoader returns only stage 1 vertical vowels', () async {
     const loader = VowelYamlLoader();
-    final vowels = await loader.loadCoreVowelsFromString(_vowelsYaml);
-    expect(vowels, ['ㅏ', 'ㅣ']);
+    final vowels = loader.loadVowelsByTeachingStageAndOrientationFromString(
+      _vowelsYaml,
+      1,
+      'vertical',
+    );
+    expect(vowels, ['ㅏ']);
   });
 
   test('VowelYamlLoader returns pronunciation hints', () async {
     const loader = VowelYamlLoader();
-    final hints = loader.loadVowelPronunciationsFromString(_vowelsYaml);
-    expect(hints['ㅏ'], "as in 'father'");
+    final hints = loader.loadVowelPronunciationsFromString(_vowelsYaml, 'british');
+    expect(hints['ㅏ'], "as in 'cat'");
     expect(hints['ㅣ'], 'ee; close front vowel');
+  });
+
+  test('VowelYamlLoader maps up/down orientation to panels', () async {
+    const loader = VowelYamlLoader();
+    final vertical = loader.loadVowelsByTeachingStageAndOrientationFromString(
+      _vowelsYaml,
+      1,
+      'vertical',
+    );
+    final horizontal = loader.loadVowelsByTeachingStageAndOrientationFromString(
+      _vowelsYaml,
+      1,
+      'horizontal',
+    );
+    expect(vertical, ['ㅏ']);
+    expect(horizontal, ['ㅣ', 'ㅗ']);
   });
 
   test('ConsonantYamlLoader returns only base consonants', () async {
@@ -65,7 +101,8 @@ void main() {
 
   test('ConsonantYamlLoader returns pronunciation hints', () async {
     const loader = ConsonantYamlLoader();
-    final hints = loader.loadConsonantPronunciationsFromString(_consonantsYaml);
+    final hints =
+        loader.loadConsonantPronunciationsFromString(_consonantsYaml, 'british');
     expect(hints['ㄱ'], "as in the k of 'ski' (no puff of air)");
     expect(hints['ㅋ'], 'aspirated velar stop; strong puff of air');
   });
