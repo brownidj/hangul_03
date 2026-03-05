@@ -7,30 +7,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e30c4343-85d7-4d91-97c5-465f4970e188" name="Changes" comment="Added some of the data files">
-      <change afterPath="$PROJECT_DIR$/flutter_app/assets/images/icons/AU_flag.pxd" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/flutter_app/assets/images/icons/UK_flag.pxd" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/flutter_app/assets/images/icons/US_flag.pxd" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/flutter_app/assets/images/icons/flags.jpeg" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/flutter_app/assets/images/icons/logo.png" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/flutter_app/assets/images/splash_screens/portrait.png" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/libraries/Dart_Packages.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/libraries/Dart_Packages.xml" afterDir="false" />
+    <list default="true" id="e30c4343-85d7-4d91-97c5-465f4970e188" name="Changes" comment="Refactoring done">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/assets/data/syllables.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/assets/data/syllables.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/assets/data/vowels.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/assets/data/vowels.yaml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/flutter_app/lib/composition_root.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/composition_root.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/infra/vowel_yaml_loader.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/infra/vowel_yaml_loader.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/controllers/horizontal_vowel_controller.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/controllers/horizontal_vowel_controller.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/controllers/vertical_vowel_controller.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/controllers/vertical_vowel_controller.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_screen.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/layout_constants.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/layout_constants.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/panel.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/panel.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/coordinators/hangul_coordinator.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/coordinators/hangul_coordinator.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/presenters/hangul_presenter.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/presenters/hangul_presenter.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/macos/Flutter/GeneratedPluginRegistrant.swift" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/macos/Flutter/GeneratedPluginRegistrant.swift" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/pubspec.lock" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/pubspec.lock" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/pubspec.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/pubspec.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/test/infra/yaml_loader_test.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/test/infra/yaml_loader_test.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/test/ui/hangul_presenter_stage1_test.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/test/ui/hangul_presenter_stages_test.dart" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -162,7 +143,7 @@
       <workItem from="1772564563891" duration="1102000" />
       <workItem from="1772621599089" duration="227000" />
       <workItem from="1772622232318" duration="1322000" />
-      <workItem from="1772748337090" duration="2252000" />
+      <workItem from="1772748337090" duration="6357000" />
     </task>
     <task id="LOCAL-00001" summary="First proper commit">
       <option name="closed" value="true" />
@@ -212,7 +193,23 @@
       <option name="project" value="LOCAL" />
       <updated>1772418395292</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="Prior to refactoring to take anchor toggle state and stage navigation out">
+      <option name="closed" value="true" />
+      <created>1772750639950</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1772750639950</updated>
+    </task>
+    <task id="LOCAL-00008" summary="Refactoring done">
+      <option name="closed" value="true" />
+      <created>1772752316419</created>
+      <option name="number" value="00008" />
+      <option name="presentableId" value="LOCAL-00008" />
+      <option name="project" value="LOCAL" />
+      <updated>1772752316419</updated>
+    </task>
+    <option name="localTasksCounter" value="9" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -236,7 +233,9 @@
     <MESSAGE value="Added hints panel and .dart files" />
     <MESSAGE value="Updated pronunciation hints" />
     <MESSAGE value="Added some of the data files" />
-    <option name="LAST_COMMIT_MESSAGE" value="Added some of the data files" />
+    <MESSAGE value="Prior to refactoring to take anchor toggle state and stage navigation out" />
+    <MESSAGE value="Refactoring done" />
+    <option name="LAST_COMMIT_MESSAGE" value="Refactoring done" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/Hangul_02$main.coverage" NAME="main Coverage Results" MODIFIED="1772150549342" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />

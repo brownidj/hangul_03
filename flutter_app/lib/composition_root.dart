@@ -89,7 +89,7 @@ class _HangulAppState extends State<HangulApp> {
       vowelLoader: _vowelLoader,
       settingsStore: _settingsStore,
     );
-    _hangulCoordinator = HangulCoordinator(
+    _hangulCoordinator = HangulCoordinator.startup(
       verticalVowelController: _verticalVowelController,
       consonantController: _consonantController,
       playController: _playController,
