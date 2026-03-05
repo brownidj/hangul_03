@@ -12,6 +12,7 @@ dependencies:
   flutter_tts: ^4.0.2
   http: ^1.2.1
   path_provider: ^2.1.4
+  shared_preferences: ^2.2.3
   yaml: ^3.1.2
 
 dev_dependencies:
@@ -26,3 +27,7 @@ flutter:
     - assets/data/consonants.yaml
     - assets/data/syllables.yaml
     - assets/data/vowels.yaml
+    - assets/images/splash_screens/portrait.png
+    - assets/images/icons/AU_flag_icon.png
+    - assets/images/icons/UK_flag_icon.png
+    - assets/images/icons/US_flag_icon.png

@@ -41,9 +41,26 @@ class VowelYamlLoader {
     try {
       final String yamlText =
           await rootBundle.loadString('assets/data/vowels.yaml');
-      return loadVowelsByTeachingStageAndOrientationFromString(
+      return loadVowelsByTeachingStagesAndOrientationFromString(
         yamlText,
-        teachingStage,
+        [teachingStage],
+        orientation,
+      );
+    } catch (error) {
+      throw mapYamlLoadError(error);
+    }
+  }
+
+  Future<List<String>> loadVowelsByTeachingStagesAndOrientation(
+    List<int> teachingStages,
+    String orientation,
+  ) async {
+    try {
+      final String yamlText =
+          await rootBundle.loadString('assets/data/vowels.yaml');
+      return loadVowelsByTeachingStagesAndOrientationFromString(
+        yamlText,
+        teachingStages,
         orientation,
       );
     } catch (error) {
@@ -118,13 +135,26 @@ class VowelYamlLoader {
     int teachingStage,
     String orientation,
   ) {
+    return loadVowelsByTeachingStagesAndOrientationFromString(
+      yamlText,
+      [teachingStage],
+      orientation,
+    );
+  }
+
+  List<String> loadVowelsByTeachingStagesAndOrientationFromString(
+    String yamlText,
+    List<int> teachingStages,
+    String orientation,
+  ) {
     final YamlMap doc = loadYaml(yamlText) as YamlMap;
     final YamlList vowels = doc['vowels'] as YamlList;
 
+    final Set<int> stages = teachingStages.toSet();
     final List<String> filtered = [];
     for (final entry in vowels) {
       final YamlMap vowel = entry as YamlMap;
-      if (_teachingStageMatches(vowel['teaching_stage'], teachingStage) &&
+      if (_teachingStageMatchesAny(vowel['teaching_stage'], stages) &&
           _stemOrientationMatches(vowel['stem_orientation'], orientation)) {
         filtered.add(vowel['glyph'] as String);
       }
@@ -133,7 +163,7 @@ class VowelYamlLoader {
     if (filtered.isEmpty) {
       throw HangulError(
         HangulErrorCode.emptyDataset,
-        'No $teachingStage vowels found for stem orientation $orientation.',
+        'No ${stages.join(', ')} vowels found for stem orientation $orientation.',
       );
     }
 
@@ -215,6 +245,15 @@ class VowelYamlLoader {
     }
     if (orientation == 'horizontal') {
       return raw == 'up';
+    }
+    return false;
+  }
+
+  bool _teachingStageMatchesAny(Object? rawStage, Set<int> stages) {
+    for (final stage in stages) {
+      if (_teachingStageMatches(rawStage, stage)) {
+        return true;
+      }
     }
     return false;
   }

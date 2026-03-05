@@ -14,11 +14,14 @@ enum VerticalVowelLoadState {
 class VerticalVowelController extends ChangeNotifier {
   VerticalVowelController({
     required VowelYamlLoader loader,
-    this.teachingStage = 1,
-  }) : _loader = loader;
+    List<int>? teachingStages,
+    int? teachingStage,
+  })  : _loader = loader,
+        _teachingStages = teachingStages ??
+            (teachingStage != null ? [teachingStage] : const [1]);
 
   final VowelYamlLoader _loader;
-  final int teachingStage;
+  List<int> _teachingStages;
   GlyphCycle? _cycle;
   VerticalVowelLoadState _state = VerticalVowelLoadState.idle;
   HangulError? _error;
@@ -36,8 +39,8 @@ class VerticalVowelController extends ChangeNotifier {
 
     try {
       final List<String> stageVowels =
-          await _loader.loadVowelsByTeachingStageAndOrientation(
-        teachingStage,
+          await _loader.loadVowelsByTeachingStagesAndOrientation(
+        _teachingStages,
         'vertical',
       );
       _cycle = GlyphCycle(stageVowels);
@@ -56,6 +59,11 @@ class VerticalVowelController extends ChangeNotifier {
       );
       notifyListeners();
     }
+  }
+
+  Future<void> loadForStages(List<int> stages) async {
+    _teachingStages = stages;
+    await load();
   }
 
   bool next() {

@@ -4,11 +4,11 @@
 
 vowels:
   #--------------------
-  # starter: [ㅏ, ㅓ, ㅗ, ㅜ, ㅡ]
+  # starter: [ㅏ, ㅓ, ㅗ, ㅜ]
   #--------------------
   - glyph: "ㅏ"
     ipa: "a"
-    stem_orientation: down
+    stem_orientation: vertical
     branch_direction: right
     block_layout: left-right
     vowel_type: monophthong
@@ -31,7 +31,7 @@ vowels:
         recommended: "as in 'cat'"
   - glyph: "ㅓ"
     ipa: "ʌ"
-    stem_orientation: down
+    stem_orientation: vertical
     branch_direction: left
     block_layout: left-right
     vowel_type: monophthong
@@ -54,7 +54,7 @@ vowels:
         recommended: "as in 'strut'"
   - glyph: "ㅗ"
     ipa: "o"
-    stem_orientation: up
+    stem_orientation: horizontal
     branch_direction: right
     block_layout: left-right
     vowel_type: monophthong
@@ -77,7 +77,7 @@ vowels:
         recommended: "as in 'goat'"
   - glyph: "ㅜ"
     ipa: "u"
-    stem_orientation: up
+    stem_orientation: horizontal
     branch_direction: left
     block_layout: left-right
     vowel_type: monophthong
@@ -98,13 +98,40 @@ vowels:
         best_approx: "as in 'food'"
         alternative: "as in 'goose'"
         recommended: "as in 'food'"
-  - glyph: "ㅡ"
-    ipa: "ɯ"
-    stem_orientation: down
+
+  #--------------------
+  # modifier: [ㅣ, ㅡ]
+  #--------------------
+  - glyph: "ㅣ"
+    ipa: "i"
+    stem_orientation: vertical
     branch_direction: down
     block_layout: left-right
     vowel_type: monophthong
-    teaching_stage: 1
+    teaching_stage: 2
+    rr_sets:
+      british:
+        target_sound: "ee (FLEECE); close front vowel"
+        best_approx: "as in 'see'"
+        alternative: "as in 'machine'"
+        recommended: "as in 'see'"
+      american:
+        target_sound: "ee (FLEECE); close front vowel"
+        best_approx: "as in 'see'"
+        alternative: "as in 'machine'"
+        recommended: "as in 'see'"
+      australian:
+        target_sound: "ee (FLEECE); often more fronted in Australian English"
+        best_approx: "as in 'see'"
+        alternative: "as in 'ski'"
+        recommended: "as in 'see'"
+  - glyph: "ㅡ"
+    ipa: "ɯ"
+    stem_orientation: horizontal
+    branch_direction: down
+    block_layout: left-right
+    vowel_type: monophthong
+    teaching_stage: 2
     rr_sets:
       british:
         target_sound: "eu; close back unrounded (no English equivalent)"
@@ -122,32 +149,6 @@ vowels:
         alternative: "very short, relaxed vowel (no close English match)"
         recommended: "like 'oo' in 'food' but with lips relaxed (unrounded)"
 
-  #--------------------
-  # modifier: [ㅣ]
-  #--------------------
-  - glyph: "ㅣ"
-    ipa: "i"
-    stem_orientation: up
-    branch_direction: down
-    block_layout: left-right
-    vowel_type: monophthong
-    teaching_stage: 1
-    rr_sets:
-      british:
-        target_sound: "ee (FLEECE); close front vowel"
-        best_approx: "as in 'see'"
-        alternative: "as in 'machine'"
-        recommended: "as in 'see'"
-      american:
-        target_sound: "ee (FLEECE); close front vowel"
-        best_approx: "as in 'see'"
-        alternative: "as in 'machine'"
-        recommended: "as in 'see'"
-      australian:
-        target_sound: "ee (FLEECE); often more fronted in Australian English"
-        best_approx: "as in 'see'"
-        alternative: "as in 'ski'"
-        recommended: "as in 'see'"
 
   #--------------------
   # brightened: [ㅐ, ㅔ, ㅚ, ㅟ]

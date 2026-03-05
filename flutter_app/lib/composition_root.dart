@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'domain/accent.dart';
+import 'ui/control_scope.dart';
 import 'infra/audio_asset_player.dart';
 import 'infra/audio_cache_store.dart';
 import 'infra/audio_constants.dart';
@@ -7,6 +9,7 @@ import 'infra/audio_debug_logger.dart';
 import 'infra/consonant_yaml_loader.dart';
 import 'domain/audio_selection.dart';
 import 'infra/syllable_yaml_loader.dart';
+import 'infra/settings_store.dart';
 import 'infra/tts_backend_client.dart';
 import 'infra/tts_service.dart';
 import 'infra/vowel_yaml_loader.dart';
@@ -17,6 +20,7 @@ import 'ui/controllers/vertical_vowel_controller.dart';
 import 'ui/coordinators/hangul_coordinator.dart';
 import 'ui/effects/play_effects.dart';
 import 'ui/hangul_screen.dart';
+import 'ui/splash_screen.dart';
 import 'ui/presenters/hangul_presenter.dart';
 import 'ui/services/hangul_ui_service.dart';
 
@@ -28,6 +32,7 @@ class HangulApp extends StatefulWidget {
 }
 
 class _HangulAppState extends State<HangulApp> {
+  bool _showSplash = true;
   late final VerticalVowelController _verticalVowelController;
   late final ConsonantController _consonantController;
   late final HorizontalVowelController _horizontalVowelController;
@@ -39,10 +44,12 @@ class _HangulAppState extends State<HangulApp> {
   late final HangulCoordinator _hangulCoordinator;
   late final ConsonantYamlLoader _consonantLoader;
   late final VowelYamlLoader _vowelLoader;
+  late final SettingsStore _settingsStore;
 
   @override
   void initState() {
     super.initState();
+    _settingsStore = SettingsStore();
     _consonantLoader = const ConsonantYamlLoader();
     _vowelLoader = const VowelYamlLoader();
     _verticalVowelController = VerticalVowelController(loader: _vowelLoader);
@@ -80,6 +87,7 @@ class _HangulAppState extends State<HangulApp> {
       syllableLoader: const SyllableYamlLoader(),
       consonantLoader: _consonantLoader,
       vowelLoader: _vowelLoader,
+      settingsStore: _settingsStore,
     );
     _hangulCoordinator = HangulCoordinator(
       verticalVowelController: _verticalVowelController,
@@ -88,6 +96,26 @@ class _HangulAppState extends State<HangulApp> {
     );
     _hangulCoordinator.start();
     _horizontalVowelController.load();
+    _loadSettings();
+  }
+
+  Future<void> _loadSettings() async {
+    final accentKey = await _settingsStore.loadAccent();
+    final wpm = await _settingsStore.loadWpm();
+    final controlScopeKey = await _settingsStore.loadControlScope();
+    final Accent accent = Accent.values.firstWhere(
+      (value) => value.key == accentKey,
+      orElse: () => Accent.british,
+    );
+    final ControlScope controlScope = ControlScope.values.firstWhere(
+      (value) => value.name == controlScopeKey,
+      orElse: () => ControlScope.vowel,
+    );
+    _hangulPresenter.applySettings(
+      wpm: wpm ?? _audioSelection.selectedWpm,
+      accent: accent,
+      controlScope: controlScope,
+    );
   }
 
   @override
@@ -105,9 +133,17 @@ class _HangulAppState extends State<HangulApp> {
     return MaterialApp(
       title: 'Hangul_02',
       debugShowCheckedModeBanner: false,
-      home: HangulScreen(
-        presenter: _hangulPresenter,
-      ),
+      home: _showSplash
+          ? SplashScreen(
+              onStart: () {
+                setState(() {
+                  _showSplash = false;
+                });
+              },
+            )
+          : HangulScreen(
+              presenter: _hangulPresenter,
+            ),
     );
   }
 }

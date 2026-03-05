@@ -6,25 +6,25 @@ import 'package:hangul_02/infra/vowel_yaml_loader.dart';
 const String _vowelsYaml = '''
 vowels:
   - glyph: "ㅏ"
-    stem_orientation: down
+    stem_orientation: vertical
     teaching_stage: 1
     rr_sets:
       british:
         recommended: "as in 'cat'"
   - glyph: "ㅐ"
-    stem_orientation: down
+    stem_orientation: vertical
     teaching_stage: 2
     rr_sets:
       british:
         recommended: "as in 'bed'"
   - glyph: "ㅣ"
-    stem_orientation: up
-    teaching_stage: 1
+    stem_orientation: horizontal
+    teaching_stage: 2
     rr_sets:
       british:
         target_sound: "ee; close front vowel"
   - glyph: "ㅗ"
-    stem_orientation: up
+    stem_orientation: horizontal
     teaching_stage: 1
     rr_sets:
       british:
@@ -90,7 +90,7 @@ void main() {
       'horizontal',
     );
     expect(vertical, ['ㅏ']);
-    expect(horizontal, ['ㅣ', 'ㅗ']);
+    expect(horizontal, ['ㅗ']);
   });
 
   test('ConsonantYamlLoader returns only base consonants', () async {

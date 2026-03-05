@@ -7,12 +7,30 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e30c4343-85d7-4d91-97c5-465f4970e188" name="Changes" comment="Updated pronunciation hints">
-      <change afterPath="$PROJECT_DIR$/flutter_app/assets/data/consonants.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/flutter_app/assets/data/syllables.yaml" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/flutter_app/assets/data/vowels.yaml" afterDir="false" />
+    <list default="true" id="e30c4343-85d7-4d91-97c5-465f4970e188" name="Changes" comment="Added some of the data files">
+      <change afterPath="$PROJECT_DIR$/flutter_app/assets/images/icons/AU_flag.pxd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/flutter_app/assets/images/icons/UK_flag.pxd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/flutter_app/assets/images/icons/US_flag.pxd" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/flutter_app/assets/images/icons/flags.jpeg" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/flutter_app/assets/images/icons/logo.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/flutter_app/assets/images/splash_screens/portrait.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Dart_Packages.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/libraries/Dart_Packages.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/assets/data/syllables.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/assets/data/syllables.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/assets/data/vowels.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/assets/data/vowels.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/composition_root.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/composition_root.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/infra/vowel_yaml_loader.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/infra/vowel_yaml_loader.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/controllers/horizontal_vowel_controller.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/controllers/horizontal_vowel_controller.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/controllers/vertical_vowel_controller.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/controllers/vertical_vowel_controller.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/layout_constants.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/layout_constants.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/panel.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/panel.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/presenters/hangul_presenter.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/presenters/hangul_presenter.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/macos/Flutter/GeneratedPluginRegistrant.swift" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/macos/Flutter/GeneratedPluginRegistrant.swift" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/pubspec.lock" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/pubspec.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/pubspec.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/pubspec.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/test/infra/yaml_loader_test.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/test/infra/yaml_loader_test.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/test/ui/hangul_presenter_stage1_test.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/test/ui/hangul_presenter_stages_test.dart" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -20,7 +38,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="2792" />
+    <option name="cachedIndexableFilesCount" value="2982" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
@@ -66,7 +84,7 @@
     &quot;ai.playground.ignore.import.keys.banner.in.settings&quot;: &quot;true&quot;,
     &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/Users/david/PycharmProjects/Hangul_02&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/david/PycharmProjects/Hangul_02/flutter_app/assets/images/icons&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
@@ -80,6 +98,14 @@
   </component>
   <component name="RecapUselessUpdatesCounter">
     <option name="suspendCountdown" value="0" />
+  </component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/flutter_app/assets/images/icons" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/flutter_app/assets/images/splash_screens" />
+    </key>
   </component>
   <component name="RunManager">
     <configuration name="app" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
@@ -130,7 +156,13 @@
       <workItem from="1772143671382" duration="145000" />
       <workItem from="1772144246359" duration="2944000" />
       <workItem from="1772150089521" duration="28724000" />
-      <workItem from="1772405637387" duration="12696000" />
+      <workItem from="1772405637387" duration="35168000" />
+      <workItem from="1772491319259" duration="13000" />
+      <workItem from="1772491361518" duration="2759000" />
+      <workItem from="1772564563891" duration="1102000" />
+      <workItem from="1772621599089" duration="227000" />
+      <workItem from="1772622232318" duration="1322000" />
+      <workItem from="1772748337090" duration="2252000" />
     </task>
     <task id="LOCAL-00001" summary="First proper commit">
       <option name="closed" value="true" />
@@ -172,11 +204,30 @@
       <option name="project" value="LOCAL" />
       <updated>1772418092143</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="Added some of the data files">
+      <option name="closed" value="true" />
+      <created>1772418395292</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1772418395292</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="Vcs.Log.Tabs.Properties">
+    <option name="TAB_STATES">
+      <map>
+        <entry key="MAIN">
+          <value>
+            <State />
+          </value>
+        </entry>
+      </map>
+    </option>
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="First proper commit" />
@@ -184,7 +235,8 @@
     <MESSAGE value="Added hints panel" />
     <MESSAGE value="Added hints panel and .dart files" />
     <MESSAGE value="Updated pronunciation hints" />
-    <option name="LAST_COMMIT_MESSAGE" value="Updated pronunciation hints" />
+    <MESSAGE value="Added some of the data files" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added some of the data files" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/Hangul_02$main.coverage" NAME="main Coverage Results" MODIFIED="1772150549342" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
