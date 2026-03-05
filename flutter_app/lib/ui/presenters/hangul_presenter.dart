@@ -3,8 +3,6 @@ import 'package:flutter/foundation.dart';
 import '../../domain/audio_selection.dart';
 import '../../domain/accent.dart';
 import '../../domain/hangul_errors.dart';
-import '../../domain/play_mode.dart';
-import '../../domain/syllable_catalog.dart';
 import '../../domain/teaching_stage.dart';
 import '../../infra/consonant_yaml_loader.dart';
 import '../../infra/syllable_yaml_loader.dart';
@@ -13,9 +11,11 @@ import '../../infra/vowel_yaml_loader.dart';
 import '../controllers/horizontal_vowel_controller.dart';
 import '../controllers/consonant_controller.dart';
 import '../controllers/pronunciation_hint_controller.dart';
+import '../controllers/anchor_toggle_state.dart';
 import '../controllers/stage_navigation_state.dart';
 import '../controllers/stage_controller.dart';
 import '../controllers/vertical_vowel_controller.dart';
+import '../services/hangul_glyph_service.dart';
 import '../services/hangul_ui_service.dart';
 import '../control_scope.dart';
 
@@ -32,6 +32,7 @@ class HangulPresenter extends ChangeNotifier {
     required SettingsStore settingsStore,
   }) {
     _syllableLoader = syllableLoader;
+    _glyphService = HangulGlyphService(loader: _syllableLoader);
     _settingsStore = settingsStore;
     _pronunciationHintController = PronunciationHintController(
       consonantLoader: consonantLoader,
@@ -39,6 +40,7 @@ class HangulPresenter extends ChangeNotifier {
     );
     _pronunciationHintController.addListener(_onPronunciationHintChanged);
     _stageController.addListener(_onStageChanged);
+    _anchorToggles.addListener(_onAnchorTogglesChanged);
     verticalVowelController.addListener(_onControllerChanged);
     consonantController.addListener(_onControllerChanged);
     horizontalVowelController.addListener(_onControllerChanged);
@@ -50,6 +52,7 @@ class HangulPresenter extends ChangeNotifier {
   final HangulUIService uiService;
   final AudioSelection audioSelection;
   late final SyllableYamlLoader _syllableLoader;
+  late final HangulGlyphService _glyphService;
   late final SettingsStore _settingsStore;
   late final PronunciationHintController _pronunciationHintController;
   final StageController _stageController = StageController(
@@ -58,26 +61,23 @@ class HangulPresenter extends ChangeNotifier {
       TeachingStage(name: 'More stems', teachingStages: [1, 2]),
     ],
   );
-  SyllableCatalog? _catalog;
-  bool _catalogLoading = false;
   String _hangulGlyph = '';
   final StageNavigationState _stageNav = StageNavigationState();
+  final AnchorToggleState _anchorToggles = AnchorToggleState();
 
   bool _leadingActive = true;
   bool _terminatingActive = false;
   ControlScope _controlScope = ControlScope.vowel;
   bool _suppressConsonantReset = false;
-  bool _leadingAnchorSelected = false;
-  bool _verticalVowelAnchorSelected = false;
-  bool _horizontalVowelAnchorSelected = false;
 
   bool get leadingActive => _leadingActive;
   bool get verticalVowelActive => _stageNav.verticalVowelActive;
   bool get horizontalVowelActive => _stageNav.horizontalVowelActive;
   bool get terminatingActive => _terminatingActive;
-  bool get leadingAnchorSelected => _leadingAnchorSelected;
-  bool get verticalVowelAnchorSelected => _verticalVowelAnchorSelected;
-  bool get horizontalVowelAnchorSelected => _horizontalVowelAnchorSelected;
+  bool get leadingAnchorSelected => _anchorToggles.leadingSelected;
+  bool get verticalVowelAnchorSelected => _anchorToggles.verticalVowelSelected;
+  bool get horizontalVowelAnchorSelected =>
+      _anchorToggles.horizontalVowelSelected;
 
   bool get isLoading =>
       verticalVowelController.state == VerticalVowelLoadState.loading ||
@@ -144,24 +144,27 @@ class HangulPresenter extends ChangeNotifier {
   }
 
   void toggleLeadingAnchor() {
-    final bool next = !_leadingAnchorSelected;
-    _leadingAnchorSelected = next;
-    if (next) {
-      _verticalVowelAnchorSelected = false;
-      _horizontalVowelAnchorSelected = false;
-    }
-    notifyListeners();
+    _anchorToggles.toggleLeading();
   }
 
   void toggleVerticalVowelAnchor() {
-    _verticalVowelAnchorSelected = !_verticalVowelAnchorSelected;
-    _leadingAnchorSelected = false;
-    notifyListeners();
+    _anchorToggles.toggleVerticalVowel();
   }
 
   void toggleHorizontalVowelAnchor() {
-    _horizontalVowelAnchorSelected = !_horizontalVowelAnchorSelected;
-    _leadingAnchorSelected = false;
+    _anchorToggles.toggleHorizontalVowel();
+  }
+
+  void _onAnchorTogglesChanged() {
+    _settingsStore.saveLeadingAnchorSelected(
+      _anchorToggles.leadingSelected,
+    );
+    _settingsStore.saveVerticalVowelAnchorSelected(
+      _anchorToggles.verticalVowelSelected,
+    );
+    _settingsStore.saveHorizontalVowelAnchorSelected(
+      _anchorToggles.horizontalVowelSelected,
+    );
     notifyListeners();
   }
 
@@ -205,6 +208,9 @@ class HangulPresenter extends ChangeNotifier {
     required int wpm,
     required Accent accent,
     ControlScope? controlScope,
+    bool? leadingAnchorSelected,
+    bool? verticalVowelAnchorSelected,
+    bool? horizontalVowelAnchorSelected,
   }) {
     if (audioSelection.selectedWpm != wpm) {
       audioSelection.selectedWpm = wpm;
@@ -213,6 +219,15 @@ class HangulPresenter extends ChangeNotifier {
     if (controlScope != null) {
       _controlScope = controlScope;
       _stageNav.resetForControlScopeChange();
+    }
+    if (leadingAnchorSelected != null &&
+        verticalVowelAnchorSelected != null &&
+        horizontalVowelAnchorSelected != null) {
+      _anchorToggles.setSelections(
+        leadingSelected: leadingAnchorSelected,
+        verticalVowelSelected: verticalVowelAnchorSelected,
+        horizontalVowelSelected: horizontalVowelAnchorSelected,
+      );
     }
     notifyListeners();
   }
@@ -238,14 +253,22 @@ class HangulPresenter extends ChangeNotifier {
   }
 
   void onPreviousStage() {
-    if (_stageController.previous()) {
-      _resetStageState();
+    if (_stageNav.onPreviousStage(
+      stageController: _stageController,
+      verticalController: verticalVowelController,
+      horizontalController: horizontalVowelController,
+    )) {
+      notifyListeners();
     }
   }
 
   void onNextStage() {
-    if (_stageController.next()) {
-      _resetStageState();
+    if (_stageNav.onNextStage(
+      stageController: _stageController,
+      verticalController: verticalVowelController,
+      horizontalController: horizontalVowelController,
+    )) {
+      notifyListeners();
     }
   }
 
@@ -302,97 +325,56 @@ class HangulPresenter extends ChangeNotifier {
   }
 
   void _updateHangulGlyph() {
-    if (_catalog == null) {
-      _loadCatalog();
-      return;
-    }
-    final bool vowelActive =
-        _stageNav.verticalVowelActive || _stageNav.horizontalVowelActive;
-    final PlayMode mode = resolvePlayMode(
+    _hangulGlyph = _glyphService.getGlyph(
+      consonant: consonantController.currentConsonant,
+      verticalVowel: verticalVowelController.currentVowel,
+      horizontalVowel: horizontalVowelController.currentVowel,
       leadingActive: _leadingActive,
-      vowelActive: vowelActive,
+      verticalVowelActive: _stageNav.verticalVowelActive,
+      horizontalVowelActive: _stageNav.horizontalVowelActive,
     );
-    if (mode == PlayMode.syllable) {
-      final String vowel = _stageNav.horizontalVowelActive
-          ? horizontalVowelController.currentVowel
-          : verticalVowelController.currentVowel;
-      _hangulGlyph = _catalog!.glyphFor(
-            consonant: consonantController.currentConsonant,
-            vowel: vowel,
-          ) ??
-          '';
-      return;
+    if (_glyphService.needsCatalog(
+      leadingActive: _leadingActive,
+      verticalVowelActive: _stageNav.verticalVowelActive,
+      horizontalVowelActive: _stageNav.horizontalVowelActive,
+    )) {
+      _ensureGlyphCatalogLoaded();
     }
-    if (mode == PlayMode.leadingOnly) {
-      _hangulGlyph = consonantController.currentConsonant;
-      return;
-    }
-    if (mode == PlayMode.vowelOnly) {
-      _hangulGlyph = _stageNav.horizontalVowelActive
-          ? horizontalVowelController.currentVowel
-          : verticalVowelController.currentVowel;
-      return;
-    }
-    _hangulGlyph = '';
   }
 
   void _onPronunciationHintChanged() {
     notifyListeners();
   }
 
-  Future<void> _loadCatalog() async {
-    if (_catalogLoading) {
-      return;
-    }
-    _catalogLoading = true;
-    try {
-      _catalog = await _syllableLoader.loadCatalog();
+  void _ensureGlyphCatalogLoaded() {
+    _glyphService.ensureCatalogLoaded().then((_) {
       _updateHangulGlyph();
       notifyListeners();
-    } catch (_) {
-      _catalog = null;
-    } finally {
-      _catalogLoading = false;
-    }
+    });
   }
 
   void _onStageChanged() {
-    _resetStageState();
+    _stageNav.onStageChanged(
+      stageController: _stageController,
+      verticalController: verticalVowelController,
+      horizontalController: horizontalVowelController,
+    );
     notifyListeners();
   }
 
-  void _resetStageState() {
-    _stageNav.resetForStageChange();
-    _reloadStageVowels();
-  }
-
-  void _reloadStageVowels() {
-    final List<int> stages = _stageController.teachingStages;
-    verticalVowelController.loadForStages(stages);
-    horizontalVowelController.loadForStages(stages);
-  }
-
   void onNextStage1() {
-    _stageNav.onNextStage1(uiService);
-    if (_stageNav.playHasBeenClicked) {
-      uiService.onPlayTapped(
-        leadingActive: _leadingActive,
-        verticalVowelActive: _stageNav.verticalVowelActive,
-        horizontalVowelActive: _stageNav.horizontalVowelActive,
-      );
-    }
+    _stageNav.onNextStage1WithPlay(
+      uiService,
+      leadingActive: _leadingActive,
+    );
     notifyListeners();
   }
 
   void onPreviousStage1() {
-    _stageNav.onPreviousStage1(uiService);
-    if (_stageNav.playHasBeenClicked) {
-      uiService.onPlayTapped(
-        leadingActive: _leadingActive,
-        verticalVowelActive: _stageNav.verticalVowelActive,
-        horizontalVowelActive: _stageNav.horizontalVowelActive,
-      );
-    }
+    _stageNav.onPreviousStage1WithPlay(
+      uiService,
+      leadingActive: _leadingActive,
+    );
     notifyListeners();
   }
 
@@ -416,6 +398,7 @@ class HangulPresenter extends ChangeNotifier {
   void dispose() {
     _pronunciationHintController.removeListener(_onPronunciationHintChanged);
     _stageController.removeListener(_onStageChanged);
+    _anchorToggles.removeListener(_onAnchorTogglesChanged);
     verticalVowelController.removeListener(_onControllerChanged);
     consonantController.removeListener(_onControllerChanged);
     horizontalVowelController.removeListener(_onControllerChanged);

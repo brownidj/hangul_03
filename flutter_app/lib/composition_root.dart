@@ -103,6 +103,12 @@ class _HangulAppState extends State<HangulApp> {
     final accentKey = await _settingsStore.loadAccent();
     final wpm = await _settingsStore.loadWpm();
     final controlScopeKey = await _settingsStore.loadControlScope();
+    final leadingAnchorSelected =
+        await _settingsStore.loadLeadingAnchorSelected();
+    final verticalVowelAnchorSelected =
+        await _settingsStore.loadVerticalVowelAnchorSelected();
+    final horizontalVowelAnchorSelected =
+        await _settingsStore.loadHorizontalVowelAnchorSelected();
     final Accent accent = Accent.values.firstWhere(
       (value) => value.key == accentKey,
       orElse: () => Accent.british,
@@ -115,6 +121,9 @@ class _HangulAppState extends State<HangulApp> {
       wpm: wpm ?? _audioSelection.selectedWpm,
       accent: accent,
       controlScope: controlScope,
+      leadingAnchorSelected: leadingAnchorSelected ?? true,
+      verticalVowelAnchorSelected: verticalVowelAnchorSelected ?? false,
+      horizontalVowelAnchorSelected: horizontalVowelAnchorSelected ?? false,
     );
   }
 

@@ -38,6 +38,18 @@ class _FakeSettingsStore extends SettingsStore {
 
   @override
   Future<void> saveWpm(int wpm) async {}
+
+  @override
+  Future<void> saveControlScope(String scope) async {}
+
+  @override
+  Future<void> saveLeadingAnchorSelected(bool selected) async {}
+
+  @override
+  Future<void> saveVerticalVowelAnchorSelected(bool selected) async {}
+
+  @override
+  Future<void> saveHorizontalVowelAnchorSelected(bool selected) async {}
 }
 
 class _FakeSyllableYamlLoader extends SyllableYamlLoader {
