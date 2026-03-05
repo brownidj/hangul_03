@@ -1,0 +1,123 @@
+import 'package:flutter/foundation.dart';
+
+import '../../domain/accent.dart';
+import '../../infra/consonant_yaml_loader.dart';
+import '../../infra/vowel_yaml_loader.dart';
+
+class PronunciationHintController extends ChangeNotifier {
+  PronunciationHintController({
+    required ConsonantYamlLoader consonantLoader,
+    required VowelYamlLoader vowelLoader,
+    Accent accent = Accent.british,
+  })  : _consonantLoader = consonantLoader,
+        _vowelLoader = vowelLoader,
+        _accent = accent;
+
+  final ConsonantYamlLoader _consonantLoader;
+  final VowelYamlLoader _vowelLoader;
+  Accent _accent;
+  String _consonantHintText = '';
+  String _vowelHintText = '';
+  Map<String, String>? _consonantPronunciations;
+  Map<String, String>? _vowelPronunciations;
+  bool _pronunciationsLoading = false;
+
+  bool _leadingActive = false;
+  bool _vowelActive = false;
+  bool _horizontalVowelActive = false;
+  String _consonant = '';
+  String _verticalVowel = '';
+  String _horizontalVowel = '';
+
+  String get consonantHintText => _consonantHintText;
+  String get vowelHintText => _vowelHintText;
+  Accent get accent => _accent;
+
+  void setAccent(Accent value) {
+    if (_accent == value) {
+      return;
+    }
+    _accent = value;
+    _consonantPronunciations = null;
+    _vowelPronunciations = null;
+    _refreshHints();
+  }
+
+  void updateContext({
+    required bool leadingActive,
+    required bool vowelActive,
+    required bool horizontalVowelActive,
+    required String consonant,
+    required String verticalVowel,
+    required String horizontalVowel,
+  }) {
+    _leadingActive = leadingActive;
+    _vowelActive = vowelActive;
+    _horizontalVowelActive = horizontalVowelActive;
+    _consonant = consonant;
+    _verticalVowel = verticalVowel;
+    _horizontalVowel = horizontalVowel;
+    _refreshHints();
+  }
+
+  void _refreshHints() {
+    if (_consonantPronunciations == null || _vowelPronunciations == null) {
+      _loadPronunciations();
+      return;
+    }
+    _consonantHintText = '';
+    _vowelHintText = '';
+    if (_leadingActive) {
+      final String? consonantHint = _consonantPronunciations![_consonant];
+      if (consonantHint != null && consonantHint.isNotEmpty) {
+        _consonantHintText = '${_consonant}: ${_formatHint(consonantHint)}';
+      }
+    }
+    if (_vowelActive) {
+      final String vowel =
+          _horizontalVowelActive ? _horizontalVowel : _verticalVowel;
+      final String? vowelHint = _vowelPronunciations![vowel];
+      if (vowelHint != null && vowelHint.isNotEmpty) {
+        _vowelHintText = '$vowel: ${_formatHint(vowelHint)}';
+      }
+    }
+    notifyListeners();
+  }
+
+  Future<void> _loadPronunciations() async {
+    if (_pronunciationsLoading) {
+      return;
+    }
+    _pronunciationsLoading = true;
+    try {
+      final results = await Future.wait([
+        _consonantLoader.loadConsonantPronunciations(_accent.key),
+        _vowelLoader.loadVowelPronunciations(_accent.key),
+      ]);
+      _consonantPronunciations = results[0] as Map<String, String>;
+      _vowelPronunciations = results[1] as Map<String, String>;
+      _refreshHints();
+    } catch (_) {
+      _consonantPronunciations = null;
+      _vowelPronunciations = null;
+    } finally {
+      _pronunciationsLoading = false;
+    }
+  }
+
+  String _formatHint(String hint) {
+    String normalized = hint.trim();
+    if (normalized.endsWith('.')) {
+      normalized = normalized.substring(0, normalized.length - 1);
+    }
+    normalized = normalized.replaceAll("'", '');
+    if (normalized.startsWith('as in ')) {
+      return normalized;
+    }
+    final int idx = normalized.indexOf('as in ');
+    if (idx >= 0) {
+      return normalized.substring(idx);
+    }
+    return 'as in $normalized';
+  }
+}

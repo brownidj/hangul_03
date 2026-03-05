@@ -68,6 +68,7 @@ class HangulPresenter extends ChangeNotifier {
       pronunciationHintController: _pronunciationHintController,
       glyphService: _glyphService,
       onGlyphUpdated: (glyph) => _hangulGlyph = glyph,
+      onStateUpdated: notifyListeners,
     );
     _playFlow = PlayFlowController(
       stageFlow: _stageFlow,

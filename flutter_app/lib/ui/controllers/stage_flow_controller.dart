@@ -1,0 +1,146 @@
+import 'package:flutter/foundation.dart';
+
+import '../../domain/teaching_stage.dart';
+import '../services/hangul_ui_service.dart';
+import 'horizontal_vowel_controller.dart';
+import 'stage_controller.dart';
+import 'stage_navigation_state.dart';
+import 'vertical_vowel_controller.dart';
+
+class StageFlowController extends ChangeNotifier {
+  StageFlowController({
+    required VerticalVowelController verticalController,
+    required HorizontalVowelController horizontalController,
+    required HangulUIService uiService,
+    List<TeachingStage> stages = const [
+      TeachingStage(name: "Let's start!", teachingStages: [1]),
+      TeachingStage(name: 'More stems', teachingStages: [1, 2]),
+    ],
+  })  : _verticalController = verticalController,
+        _horizontalController = horizontalController,
+        _uiService = uiService,
+        _stageController = StageController(stages: stages) {
+    _stageController.addListener(_onStageChanged);
+  }
+
+  final VerticalVowelController _verticalController;
+  final HorizontalVowelController _horizontalController;
+  final HangulUIService _uiService;
+  final StageController _stageController;
+  final StageNavigationState _nav = StageNavigationState();
+
+  bool get verticalVowelActive => _nav.verticalVowelActive;
+  bool get horizontalVowelActive => _nav.horizontalVowelActive;
+  bool get stage1NavEnabled => _nav.stage1NavEnabled;
+  bool get playHasBeenClicked => _nav.playHasBeenClicked;
+
+  String get stageName => _stageController.stageName;
+  bool get stagePreviousEnabled => _stageController.hasPrevious;
+  bool get stageNextEnabled => _stageController.hasNext;
+
+  void resetForControlScopeChange() {
+    _nav.resetForControlScopeChange();
+    notifyListeners();
+  }
+
+  void setVerticalVowelActive(bool value) {
+    if (_nav.verticalVowelActive == value) {
+      return;
+    }
+    _nav.verticalVowelActive = value;
+    notifyListeners();
+  }
+
+  void setHorizontalVowelActive(bool value) {
+    if (_nav.horizontalVowelActive == value) {
+      return;
+    }
+    _nav.horizontalVowelActive = value;
+    notifyListeners();
+  }
+
+  void handleConsonantChanged(String consonant) {
+    _nav.handleConsonantChanged(consonant);
+  }
+
+  void autoActivateVowels() {
+    _nav.autoActivateVowels(
+      verticalController: _verticalController,
+      horizontalController: _horizontalController,
+    );
+  }
+
+  void onPlayTapped(String consonant) {
+    _nav.onPlayTapped(consonant);
+    notifyListeners();
+  }
+
+  void onNextStage() {
+    if (_nav.onNextStage(
+      stageController: _stageController,
+      verticalController: _verticalController,
+      horizontalController: _horizontalController,
+    )) {
+      notifyListeners();
+    }
+  }
+
+  void onPreviousStage() {
+    if (_nav.onPreviousStage(
+      stageController: _stageController,
+      verticalController: _verticalController,
+      horizontalController: _horizontalController,
+    )) {
+      notifyListeners();
+    }
+  }
+
+  void onNextStage1({required bool leadingActive}) {
+    _nav.onNextStage1WithPlay(
+      _uiService,
+      leadingActive: leadingActive,
+    );
+    notifyListeners();
+  }
+
+  void onPreviousStage1({required bool leadingActive}) {
+    _nav.onPreviousStage1WithPlay(
+      _uiService,
+      leadingActive: leadingActive,
+    );
+    notifyListeners();
+  }
+
+  void onNextVerticalVowel() {
+    _nav.onNextVerticalVowel(_uiService);
+    notifyListeners();
+  }
+
+  void onPreviousVerticalVowel() {
+    _nav.onPreviousVerticalVowel(_uiService);
+  }
+
+  void onNextHorizontalVowel() {
+    _nav.onNextHorizontalVowel(_uiService);
+    notifyListeners();
+  }
+
+  void onPreviousHorizontalVowel() {
+    _nav.onPreviousHorizontalVowel(_uiService);
+  }
+
+  void _onStageChanged() {
+    _nav.onStageChanged(
+      stageController: _stageController,
+      verticalController: _verticalController,
+      horizontalController: _horizontalController,
+    );
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _stageController.removeListener(_onStageChanged);
+    super.dispose();
+  }
+}

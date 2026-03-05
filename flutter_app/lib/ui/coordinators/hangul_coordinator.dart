@@ -25,8 +25,8 @@ class HangulCoordinator {
         _pronunciationHintController = null,
         _stateCoordinator = null,
         _playFlowController = null,
-        _onAnyChange = null,
-        _leadingActiveProvider = null;
+        _panelActivationController = null,
+        _onAnyChange = null;
 
   const HangulCoordinator.presenter({
     required ConsonantController consonantController,
