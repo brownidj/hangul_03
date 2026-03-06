@@ -82,9 +82,7 @@ class HangulPanelsLayout extends StatelessWidget {
                                         ? PanelPalette.leadingHit
                                         : PanelPalette.leadingBase,
                                     showControls:
-                                        presenter.verticalVowelAnchorSelected ||
-                                            presenter
-                                                .horizontalVowelAnchorSelected,
+                                        presenter.leadingAnchorSelected,
                                     onPrevious: presenter.onPreviousConsonant,
                                     onNext: presenter.onNextConsonant,
                                     isActive: presenter.leadingActive,
@@ -118,14 +116,27 @@ class HangulPanelsLayout extends StatelessWidget {
                                     isActive: presenter.horizontalVowelActive,
                                     onActivateChanged:
                                         presenter.setHorizontalVowelActive,
-                                    showControls: false,
+                                    showControls:
+                                        presenter.horizontalVowelActive &&
+                                            (presenter
+                                                    .verticalVowelAnchorSelected ||
+                                                presenter
+                                                    .horizontalVowelAnchorSelected),
                                     showActivation: false,
                                     showAnchor: true,
-                                    anchorSelected: presenter
-                                            .horizontalVowelAnchorSelected &&
-                                        presenter.horizontalVowelActive,
+                                    anchorSelected:
+                                        presenter.horizontalVowelActive &&
+                                            (presenter
+                                                    .verticalVowelAnchorSelected ||
+                                                presenter
+                                                    .horizontalVowelAnchorSelected),
                                     anchorEnabled:
-                                        !presenter.verticalVowelActive,
+                                        !presenter.verticalVowelActive ||
+                                            (presenter.horizontalVowelActive &&
+                                                (presenter
+                                                        .verticalVowelAnchorSelected ||
+                                                    presenter
+                                                        .horizontalVowelAnchorSelected)),
                                     onAnchorPressed:
                                         presenter.toggleHorizontalVowelAnchor,
                                     glyphTopOffset: -12,
@@ -156,13 +167,27 @@ class HangulPanelsLayout extends StatelessWidget {
                                     isActive: presenter.verticalVowelActive,
                                     onActivateChanged:
                                         presenter.setVerticalVowelActive,
-                                    showControls: false,
+                                    showControls:
+                                        presenter.verticalVowelActive &&
+                                            (presenter
+                                                    .verticalVowelAnchorSelected ||
+                                                presenter
+                                                    .horizontalVowelAnchorSelected),
                                     showActivation: false,
                                     showAnchor: true,
                                     anchorSelected:
-                                        presenter.verticalVowelAnchorSelected,
+                                        presenter.verticalVowelActive &&
+                                            (presenter
+                                                    .verticalVowelAnchorSelected ||
+                                                presenter
+                                                    .horizontalVowelAnchorSelected),
                                     anchorEnabled:
-                                        !presenter.horizontalVowelActive,
+                                        !presenter.horizontalVowelActive ||
+                                            (presenter.verticalVowelActive &&
+                                                (presenter
+                                                        .verticalVowelAnchorSelected ||
+                                                    presenter
+                                                        .horizontalVowelAnchorSelected)),
                                     onAnchorPressed:
                                         presenter.toggleVerticalVowelAnchor,
                                     glyphTopOffset: 18,

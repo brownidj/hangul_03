@@ -43,6 +43,11 @@ class StageFlowController extends ChangeNotifier {
     notifyListeners();
   }
 
+  void resetPlayState() {
+    _nav.resetForControlScopeChange();
+    notifyListeners();
+  }
+
   void setVerticalVowelActive(bool value) {
     if (_nav.verticalVowelActive == value) {
       return;

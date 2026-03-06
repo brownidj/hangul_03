@@ -8,11 +8,9 @@ class HangulControlsRow extends StatelessWidget {
   const HangulControlsRow({
     super.key,
     required this.presenter,
-    required this.scope,
   });
 
   final HangulPresenter presenter;
-  final ControlScope scope;
 
   @override
   Widget build(BuildContext context) {
@@ -26,12 +24,15 @@ class HangulControlsRow extends StatelessWidget {
       key: const Key('controls_row'),
       children: [
         FilledButton(
-          onPressed: scope == ControlScope.vowel
+          onPressed: presenter.leadingAnchorSelected
               ? (presenter.stage1NavEnabled ? presenter.onPreviousStage1 : null)
-              : () {
-                  presenter.onPreviousConsonant();
-                  playIfRepeat();
-                },
+              : (presenter.verticalVowelAnchorSelected ||
+                      presenter.horizontalVowelAnchorSelected)
+                  ? () {
+                      presenter.onPreviousConsonant();
+                      playIfRepeat();
+                    }
+                  : null,
           style: FilledButton.styleFrom(
             backgroundColor: const Color(0xFFF7F7F7),
             foregroundColor: PanelPalette.text,
@@ -51,12 +52,15 @@ class HangulControlsRow extends StatelessWidget {
         ),
         const SizedBox(width: 12),
         FilledButton(
-          onPressed: scope == ControlScope.vowel
+          onPressed: presenter.leadingAnchorSelected
               ? (presenter.stage1NavEnabled ? presenter.onNextStage1 : null)
-              : () {
-                  presenter.onNextConsonant();
-                  playIfRepeat();
-                },
+              : (presenter.verticalVowelAnchorSelected ||
+                      presenter.horizontalVowelAnchorSelected)
+                  ? () {
+                      presenter.onNextConsonant();
+                      playIfRepeat();
+                    }
+                  : null,
           style: FilledButton.styleFrom(
             backgroundColor: const Color(0xFFF7F7F7),
             foregroundColor: PanelPalette.text,

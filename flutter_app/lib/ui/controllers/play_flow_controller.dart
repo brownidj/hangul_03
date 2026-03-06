@@ -17,10 +17,16 @@ class PlayFlowController extends ChangeNotifier {
 
   bool get suppressConsonantReset => _suppressConsonantReset;
 
-  void withConsonantChangeSuppressed(ControlScope scope, bool playHasBeenClicked,
-      VoidCallback action) {
-    final bool preservePlayState =
-        scope == ControlScope.consonant && playHasBeenClicked;
+  void withConsonantChangeSuppressed(
+    ControlScope scope,
+    bool playHasBeenClicked,
+    VoidCallback action, {
+    bool forceReset = false,
+    bool preserveWhenAnchored = false,
+  }) {
+    final bool preservePlayState = !forceReset &&
+        playHasBeenClicked &&
+        (scope == ControlScope.consonant || preserveWhenAnchored);
     if (preservePlayState) {
       _suppressConsonantReset = true;
     }

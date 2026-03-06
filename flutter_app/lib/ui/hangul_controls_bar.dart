@@ -23,7 +23,6 @@ class HangulControlsBar extends StatelessWidget {
         const Spacer(),
         HangulControlsRow(
           presenter: presenter,
-          scope: presenter.controlScope,
         ),
       ],
     );

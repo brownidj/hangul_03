@@ -115,14 +115,14 @@ class _HangulAppState extends State<HangulApp> {
     );
     final ControlScope controlScope = ControlScope.values.firstWhere(
       (value) => value.name == controlScopeKey,
-      orElse: () => ControlScope.vowel,
+      orElse: () => ControlScope.consonant,
     );
     _hangulPresenter.applySettings(
       wpm: wpm ?? _audioSelection.selectedWpm,
       accent: accent,
       controlScope: controlScope,
-      leadingAnchorSelected: leadingAnchorSelected ?? false,
-      verticalVowelAnchorSelected: verticalVowelAnchorSelected ?? true,
+      leadingAnchorSelected: leadingAnchorSelected ?? true,
+      verticalVowelAnchorSelected: verticalVowelAnchorSelected ?? false,
       horizontalVowelAnchorSelected: horizontalVowelAnchorSelected ?? false,
     );
   }

@@ -235,6 +235,9 @@ class HangulPresenter extends ChangeNotifier {
       controlScope,
       playHasBeenClicked,
       uiService.onNextConsonant,
+      forceReset: leadingAnchorSelected,
+      preserveWhenAnchored:
+          verticalVowelAnchorSelected || horizontalVowelAnchorSelected,
     );
   }
 
@@ -243,6 +246,9 @@ class HangulPresenter extends ChangeNotifier {
       controlScope,
       playHasBeenClicked,
       uiService.onPreviousConsonant,
+      forceReset: leadingAnchorSelected,
+      preserveWhenAnchored:
+          verticalVowelAnchorSelected || horizontalVowelAnchorSelected,
     );
   }
 
@@ -258,20 +264,32 @@ class HangulPresenter extends ChangeNotifier {
 
   void onNextVerticalVowel() {
     _stageFlow.onNextVerticalVowel();
+    if (verticalVowelAnchorSelected || horizontalVowelAnchorSelected) {
+      _stageFlow.resetPlayState();
+    }
     notifyListeners();
   }
 
   void onPreviousVerticalVowel() {
     _stageFlow.onPreviousVerticalVowel();
+    if (verticalVowelAnchorSelected || horizontalVowelAnchorSelected) {
+      _stageFlow.resetPlayState();
+    }
   }
 
   void onNextHorizontalVowel() {
     _stageFlow.onNextHorizontalVowel();
+    if (verticalVowelAnchorSelected || horizontalVowelAnchorSelected) {
+      _stageFlow.resetPlayState();
+    }
     notifyListeners();
   }
 
   void onPreviousHorizontalVowel() {
     _stageFlow.onPreviousHorizontalVowel();
+    if (verticalVowelAnchorSelected || horizontalVowelAnchorSelected) {
+      _stageFlow.resetPlayState();
+    }
   }
 
   void onPlayTapped() {

@@ -77,7 +77,7 @@ class HangulCoordinator {
       return;
     }
     _pronunciationHintController?.addListener(_onAnyChange!);
-    _anchorToggleController?.addListener(_onAnyChange!);
+    _anchorToggleController?.addListener(_onAnchorTogglesChanged);
     _controlScopeController?.addListener(_onAnyChange!);
     _stageFlowController?.addListener(_onAnyChange!);
     _panelActivationController?.addListener(_onPanelActivationChanged);
@@ -91,7 +91,7 @@ class HangulCoordinator {
       return;
     }
     _pronunciationHintController?.removeListener(_onAnyChange!);
-    _anchorToggleController?.removeListener(_onAnyChange!);
+    _anchorToggleController?.removeListener(_onAnchorTogglesChanged);
     _controlScopeController?.removeListener(_onAnyChange!);
     _stageFlowController?.removeListener(_onAnyChange!);
     _panelActivationController?.removeListener(_onPanelActivationChanged);
@@ -117,5 +117,14 @@ class HangulCoordinator {
 
   void _onPanelActivationChanged() {
     onInputsChanged();
+  }
+
+  void _onAnchorTogglesChanged() {
+    if (_anchorToggleController != null &&
+        (_anchorToggleController!.verticalVowelSelected ||
+            _anchorToggleController!.horizontalVowelSelected)) {
+      _stageFlowController?.resetPlayState();
+    }
+    _onAnyChange?.call();
   }
 }
