@@ -81,7 +81,12 @@ class HangulPanelsLayout extends StatelessWidget {
                                     color: presenter.leadingActive
                                         ? PanelPalette.leadingHit
                                         : PanelPalette.leadingBase,
-                                    showControls: false,
+                                    showControls:
+                                        presenter.verticalVowelAnchorSelected ||
+                                            presenter
+                                                .horizontalVowelAnchorSelected,
+                                    onPrevious: presenter.onPreviousConsonant,
+                                    onNext: presenter.onNextConsonant,
                                     isActive: presenter.leadingActive,
                                     onActivateChanged:
                                         presenter.setLeadingActive,

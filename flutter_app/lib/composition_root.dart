@@ -121,8 +121,8 @@ class _HangulAppState extends State<HangulApp> {
       wpm: wpm ?? _audioSelection.selectedWpm,
       accent: accent,
       controlScope: controlScope,
-      leadingAnchorSelected: leadingAnchorSelected ?? true,
-      verticalVowelAnchorSelected: verticalVowelAnchorSelected ?? false,
+      leadingAnchorSelected: leadingAnchorSelected ?? false,
+      verticalVowelAnchorSelected: verticalVowelAnchorSelected ?? true,
       horizontalVowelAnchorSelected: horizontalVowelAnchorSelected ?? false,
     );
   }

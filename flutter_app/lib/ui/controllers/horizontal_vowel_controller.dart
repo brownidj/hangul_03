@@ -44,9 +44,6 @@ class HorizontalVowelController extends ChangeNotifier {
         'horizontal',
       );
       _cycle = GlyphCycle(stageVowels);
-      if (kDebugMode) {
-        debugPrint('Horizontal vowels: $stageVowels');
-      }
       _state = HorizontalVowelLoadState.ready;
       notifyListeners();
     } on HangulError catch (error) {

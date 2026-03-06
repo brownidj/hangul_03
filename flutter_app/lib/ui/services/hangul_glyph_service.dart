@@ -18,7 +18,7 @@ class HangulGlyphService {
     _catalogLoading = true;
     try {
       _catalog = await _loader.loadCatalog();
-    } catch (_) {
+    } on Exception {
       _catalog = null;
     } finally {
       _catalogLoading = false;

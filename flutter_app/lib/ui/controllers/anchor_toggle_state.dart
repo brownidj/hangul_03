@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 
 class AnchorToggleState extends ChangeNotifier {
-  bool _leadingSelected = true;
-  bool _verticalVowelSelected = false;
+  bool _leadingSelected = false;
+  bool _verticalVowelSelected = true;
   bool _horizontalVowelSelected = false;
 
   bool get leadingSelected => _leadingSelected;

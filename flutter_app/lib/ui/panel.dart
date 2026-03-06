@@ -117,33 +117,38 @@ class Panel extends StatelessWidget {
                         shape: const CircleBorder(),
                       ),
                     ),
-                  if (showAnchor && isActive && showControls)
-                    const SizedBox(width: 8),
-                  if (isActive && showControls) ...[
-                    FilledButton(
-                      onPressed: onPrevious ?? () {},
-                      style: FilledButton.styleFrom(
-                        backgroundColor: const Color(0xFFF7F7F7),
-                        foregroundColor: const Color(0xFF1F2937),
-                        minimumSize: const Size(40, 32),
-                        padding: EdgeInsets.zero,
-                        shape: const StadiumBorder(),
-                      ),
-                      child: const Icon(Icons.chevron_left),
+                ],
+              ),
+            ),
+          if (isActive && showControls)
+            Positioned(
+              top: 6,
+              right: 6,
+              child: Row(
+                children: [
+                  FilledButton(
+                    onPressed: onPrevious ?? () {},
+                    style: FilledButton.styleFrom(
+                      backgroundColor: const Color(0xFFF7F7F7),
+                      foregroundColor: const Color(0xFF1F2937),
+                      minimumSize: const Size(40, 32),
+                      padding: EdgeInsets.zero,
+                      shape: const StadiumBorder(),
                     ),
-                    const SizedBox(width: 8),
-                    FilledButton(
-                      onPressed: onNext ?? () {},
-                      style: FilledButton.styleFrom(
-                        backgroundColor: const Color(0xFFF7F7F7),
-                        foregroundColor: const Color(0xFF1F2937),
-                        minimumSize: const Size(40, 32),
-                        padding: EdgeInsets.zero,
-                        shape: const StadiumBorder(),
-                      ),
-                      child: const Icon(Icons.chevron_right),
+                    child: const Icon(Icons.chevron_left),
+                  ),
+                  const SizedBox(width: 8),
+                  FilledButton(
+                    onPressed: onNext ?? () {},
+                    style: FilledButton.styleFrom(
+                      backgroundColor: const Color(0xFFF7F7F7),
+                      foregroundColor: const Color(0xFF1F2937),
+                      minimumSize: const Size(40, 32),
+                      padding: EdgeInsets.zero,
+                      shape: const StadiumBorder(),
                     ),
-                  ],
+                    child: const Icon(Icons.chevron_right),
+                  ),
                 ],
               ),
             ),

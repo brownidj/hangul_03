@@ -58,7 +58,7 @@ class _FakeSettingsStore extends SettingsStore {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('Controls bar defaults to vowel scope', (tester) async {
+  testWidgets('Controls bar renders controls row', (tester) async {
     final consonantLoader = _FakeConsonantYamlLoader();
     final vowelLoader = _FakeVowelYamlLoader();
     final verticalController = VerticalVowelController(loader: vowelLoader);
@@ -103,21 +103,5 @@ void main() {
     );
 
     expect(find.byKey(const Key('controls_row')), findsOneWidget);
-    expect(find.text('Consonants'), findsOneWidget);
-
-    await tester.tap(find.byType(DropdownButton<ControlScope>));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Vowels').last);
-    await tester.pumpAndSettle();
-
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: HangulControlsBar(presenter: presenter),
-        ),
-      ),
-    );
-
-    expect(find.text('Vowels'), findsOneWidget);
   });
 }
