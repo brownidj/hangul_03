@@ -2,24 +2,30 @@ import 'package:flutter/foundation.dart';
 
 import '../../domain/accent.dart';
 import '../../infra/consonant_yaml_loader.dart';
+import '../../infra/syllable_yaml_loader.dart';
 import '../../infra/vowel_yaml_loader.dart';
 
 class PronunciationHintController extends ChangeNotifier {
   PronunciationHintController({
     required ConsonantYamlLoader consonantLoader,
     required VowelYamlLoader vowelLoader,
+    required SyllableYamlLoader syllableLoader,
     Accent accent = Accent.british,
   })  : _consonantLoader = consonantLoader,
         _vowelLoader = vowelLoader,
+        _syllableLoader = syllableLoader,
         _accent = accent;
 
   final ConsonantYamlLoader _consonantLoader;
   final VowelYamlLoader _vowelLoader;
+  final SyllableYamlLoader _syllableLoader;
   Accent _accent;
   String _consonantHintText = '';
   String _vowelHintText = '';
+  String _syllableHintText = '';
   Map<String, String>? _consonantPronunciations;
   Map<String, String>? _vowelPronunciations;
+  Map<String, String>? _syllableTransliterations;
   bool _pronunciationsLoading = false;
 
   bool _leadingActive = false;
@@ -30,6 +36,7 @@ class PronunciationHintController extends ChangeNotifier {
   String _horizontalVowel = '';
 
   String get consonantHintText => _consonantHintText;
+  String get syllableHintText => _syllableHintText;
   String get vowelHintText => _vowelHintText;
   Accent get accent => _accent;
 
@@ -40,6 +47,7 @@ class PronunciationHintController extends ChangeNotifier {
     _accent = value;
     _consonantPronunciations = null;
     _vowelPronunciations = null;
+    _syllableTransliterations = null;
     _refreshHints();
   }
 
@@ -61,16 +69,28 @@ class PronunciationHintController extends ChangeNotifier {
   }
 
   void _refreshHints() {
-    if (_consonantPronunciations == null || _vowelPronunciations == null) {
+    if (_consonantPronunciations == null ||
+        _vowelPronunciations == null ||
+        _syllableTransliterations == null) {
       _loadPronunciations();
       return;
     }
     _consonantHintText = '';
+    _syllableHintText = '';
     _vowelHintText = '';
     if (_leadingActive) {
       final String? consonantHint = _consonantPronunciations![_consonant];
       if (consonantHint != null && consonantHint.isNotEmpty) {
         _consonantHintText = '${_consonant}: ${_formatHint(consonantHint)}';
+      }
+    }
+    if (_leadingActive && _vowelActive) {
+      final String vowel =
+          _horizontalVowelActive ? _horizontalVowel : _verticalVowel;
+      final String key = '$_consonant|$vowel';
+      final String? hint = _syllableTransliterations![key];
+      if (hint != null && hint.isNotEmpty) {
+        _syllableHintText = 'Approximatly: ${hint.trim()}';
       }
     }
     if (_vowelActive) {
@@ -93,13 +113,16 @@ class PronunciationHintController extends ChangeNotifier {
       final results = await Future.wait([
         _consonantLoader.loadConsonantPronunciations(_accent.key),
         _vowelLoader.loadVowelPronunciations(_accent.key),
+        _syllableLoader.loadSyllableTransliterations(_accent.key),
       ]);
       _consonantPronunciations = results[0] as Map<String, String>;
       _vowelPronunciations = results[1] as Map<String, String>;
+      _syllableTransliterations = results[2] as Map<String, String>;
       _refreshHints();
     } catch (_) {
       _consonantPronunciations = null;
       _vowelPronunciations = null;
+      _syllableTransliterations = null;
     } finally {
       _pronunciationsLoading = false;
     }

@@ -56,6 +56,13 @@ class _FakeSyllableYamlLoader extends SyllableYamlLoader {
 
   @override
   Future<SyllableCatalog> loadCatalog() async => _catalog;
+
+  @override
+  Future<Map<String, String>> loadSyllableTransliterations(
+    String accent,
+  ) async {
+    return {};
+  }
 }
 
 class _FakeSettingsStore extends SettingsStore {
@@ -104,14 +111,16 @@ void main() {
       horizontalController: horizontalController,
       uiService: uiService,
     );
+    final syllableLoader = _FakeSyllableYamlLoader(
+      SyllableCatalog({SyllableCatalog.keyOf('ㄱ', 'ㅏ'): '가'}),
+    );
     final hintController = PronunciationHintController(
       consonantLoader: _FakeConsonantYamlLoader(),
       vowelLoader: vowelLoader,
+      syllableLoader: syllableLoader,
     );
     final glyphService = HangulGlyphService(
-      loader: _FakeSyllableYamlLoader(
-        SyllableCatalog({SyllableCatalog.keyOf('ㄱ', 'ㅏ'): '가'}),
-      ),
+      loader: syllableLoader,
     );
     final stateCoordinator = HangulStateCoordinator(
       stageFlow: stageFlow,

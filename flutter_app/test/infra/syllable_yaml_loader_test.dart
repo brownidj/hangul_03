@@ -8,7 +8,7 @@ import 'package:yaml/yaml.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('Stage 1 syllables include rr_spellingish for each accent', () async {
+  test('Stage 1 syllables include 음역_eum-yeok for each accent', () async {
     final String vowelsYaml = File('assets/data/vowels.yaml').readAsStringSync();
     final String consonantsYaml =
         File('assets/data/consonants.yaml').readAsStringSync();
@@ -51,23 +51,23 @@ void main() {
 
     for (final YamlMap syllable in stage1Entries) {
       final String glyph = syllable['glyph'] as String;
-      final YamlMap? spellingish = syllable['rr_spellingish'] as YamlMap?;
+      final YamlMap? spellingish = syllable['음역_eum-yeok'] as YamlMap?;
       expect(
         spellingish,
         isNotNull,
-        reason: 'Missing rr_spellingish for $glyph',
+        reason: 'Missing 음역_eum-yeok for $glyph',
       );
       for (final String accent in ['british', 'american', 'australian']) {
         final String? value = spellingish?[accent] as String?;
         expect(
           value,
           isNotNull,
-          reason: 'Missing rr_spellingish.$accent for $glyph',
+          reason: 'Missing 음역_eum-yeok.$accent for $glyph',
         );
         expect(
           value!.trim(),
           isNotEmpty,
-          reason: 'Empty rr_spellingish.$accent for $glyph',
+          reason: 'Empty 음역_eum-yeok.$accent for $glyph',
         );
       }
     }
@@ -80,9 +80,9 @@ void main() {
       final YamlMap? syllable = byGlyph[glyph];
       expect(syllable, isNotNull, reason: 'Missing syllable $glyph');
       expect(
-        syllable?['rr_spellingish'],
+        syllable?['음역_eum-yeok'],
         isNotNull,
-        reason: 'Missing rr_spellingish for $glyph',
+        reason: 'Missing 음역_eum-yeok for $glyph',
       );
     }
   });

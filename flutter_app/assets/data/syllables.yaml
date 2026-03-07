@@ -17,10 +17,10 @@ syllables:
   block_type: A_RightBranch
   ipa: ka
   tag: allowed
-  rr_spellingish:
-    british: ga
-    american: ga
-    australian: ga
+  음역_eum-yeok:
+    british: ka, like "cat" (UK). Not "car".
+    american: ka, like "cat" (US). Not "car".
+    australian: ka, like "cat" (AU). Not "car".
 - glyph: 갸
   consonant: ㄱ
   vowel: ㅑ
@@ -33,10 +33,10 @@ syllables:
   block_type: A_RightBranch
   ipa: kʌ
   tag: allowed
-  rr_spellingish:
-    british: geo
-    american: geo
-    australian: geo
+  음역_eum-yeok:
+    british: keo, like "strut" (UK). Not "her".
+    american: keo, like "strut" (US). Not "her".
+    australian: keo, like "strut" (AU). Not "her".
 - glyph: 겨
   consonant: ㄱ
   vowel: ㅕ
@@ -49,6 +49,10 @@ syllables:
   block_type: A_RightBranch
   ipa: ki
   tag: allowed
+  음역_eum-yeok:
+    british: ki, like "see" (UK)
+    american: ki, like "see" (US)
+    australian: ki, like "see" (AU)
 - glyph: 개
   consonant: ㄱ
   vowel: ㅐ
@@ -91,10 +95,10 @@ syllables:
   block_type: B_TopBranch
   ipa: ko
   tag: allowed
-  rr_spellingish:
-    british: go
-    american: go
-    australian: go
+  음역_eum-yeok:
+    british: ko, like "goat" (UK)
+    american: ko, like "go" (US)
+    australian: ko, like "goat" (AU)
 - glyph: 교
   consonant: ㄱ
   vowel: ㅛ
@@ -113,10 +117,10 @@ syllables:
   block_type: C_BottomBranch
   ipa: ku
   tag: allowed
-  rr_spellingish:
-    british: gu
-    american: gu
-    australian: gu
+  음역_eum-yeok:
+    british: ku, like "food", but keep it more back and strongly rounded (UK)
+    american: ku, like "food" (US)
+    australian: ku, like "food", but not as fronted as in Australian English (AU)
 - glyph: 규
   consonant: ㄱ
   vowel: ㅠ
@@ -141,10 +145,10 @@ syllables:
   block_type: D_Horizontal
   ipa: kɯ
   tag: allowed
-  rr_spellingish:
-    british: geu
-    american: geu
-    australian: geu
+  음역_eum-yeok:
+    british: keu, like "oo" in "food" but with lips relaxed (unrounded) (UK)
+    american: keu, like "oo" in "food" but with lips relaxed (unrounded) (US)
+    australian: keu, like "oo" in "food" but with lips relaxed (unrounded) (AU)
 - glyph: 긔
   consonant: ㄱ
   vowel: ㅢ
@@ -397,10 +401,10 @@ syllables:
   block_type: A_RightBranch
   ipa: na
   tag: allowed
-  rr_spellingish:
-    british: na
-    american: na
-    australian: na
+  음역_eum-yeok:
+    british: na, like "cat" (UK). Not "car".
+    american: na, like "cat" (US). Not "car".
+    australian: na, like "cat" (AU). Not "car".
 - glyph: 냐
   consonant: ㄴ
   vowel: ㅑ
@@ -413,10 +417,10 @@ syllables:
   block_type: A_RightBranch
   ipa: nʌ
   tag: allowed
-  rr_spellingish:
-    british: neo
-    american: neo
-    australian: neo
+  음역_eum-yeok:
+    british: neo, like "strut" (UK). Not "her".
+    american: neo, like "strut" (US). Not "her".
+    australian: neo, like "strut" (AU). Not "her".
 - glyph: 녀
   consonant: ㄴ
   vowel: ㅕ
@@ -471,10 +475,10 @@ syllables:
   block_type: B_TopBranch
   ipa: 'no'
   tag: allowed
-  rr_spellingish:
-    british: 'no'
-    american: 'no'
-    australian: 'no'
+  음역_eum-yeok:
+    british: no, like "goat" (UK)
+    american: no, like "go" (US)
+    australian: no, like "goat" (AU)
 - glyph: 뇨
   consonant: ㄴ
   vowel: ㅛ
@@ -493,10 +497,10 @@ syllables:
   block_type: C_BottomBranch
   ipa: nu
   tag: allowed
-  rr_spellingish:
-    british: nu
-    american: nu
-    australian: nu
+  음역_eum-yeok:
+    british: nu, like "food", but keep it more back and strongly rounded (UK)
+    american: nu, like "food" (US)
+    australian: nu, like "food", but not as fronted as in Australian English (AU)
 - glyph: 뉴
   consonant: ㄴ
   vowel: ㅠ
@@ -521,10 +525,10 @@ syllables:
   block_type: D_Horizontal
   ipa: nɯ
   tag: allowed
-  rr_spellingish:
-    british: neu
-    american: neu
-    australian: neu
+  음역_eum-yeok:
+    british: neu, like "oo" in "food" but with lips relaxed (unrounded) (UK)
+    american: neu, like "oo" in "food" but with lips relaxed (unrounded) (US)
+    australian: neu, like "oo" in "food" but with lips relaxed (unrounded) (AU)
 - glyph: 늬
   consonant: ㄴ
   vowel: ㅢ
@@ -537,10 +541,10 @@ syllables:
   block_type: A_RightBranch
   ipa: ta
   tag: allowed
-  rr_spellingish:
-    british: da
-    american: da
-    australian: da
+  음역_eum-yeok:
+    british: ta, like "cat" (UK). Not "car".
+    american: ta, like "cat" (US). Not "car".
+    australian: ta, like "cat" (AU). Not "car".
 - glyph: 댜
   consonant: ㄷ
   vowel: ㅑ
@@ -553,10 +557,10 @@ syllables:
   block_type: A_RightBranch
   ipa: tʌ
   tag: allowed
-  rr_spellingish:
-    british: deo
-    american: deo
-    australian: deo
+  음역_eum-yeok:
+    british: teo, like "strut" (UK). Not "her".
+    american: teo, like "strut" (US). Not "her".
+    australian: teo, like "strut" (AU). Not "her".
 - glyph: 뎌
   consonant: ㄷ
   vowel: ㅕ
@@ -611,10 +615,10 @@ syllables:
   block_type: B_TopBranch
   ipa: to
   tag: allowed
-  rr_spellingish:
-    british: do
-    american: do
-    australian: do
+  음역_eum-yeok:
+    british: to, like "goat" (UK)
+    american: to, like "go" (US)
+    australian: to, like "goat" (AU)
 - glyph: 됴
   consonant: ㄷ
   vowel: ㅛ
@@ -633,10 +637,10 @@ syllables:
   block_type: C_BottomBranch
   ipa: tu
   tag: allowed
-  rr_spellingish:
-    british: du
-    american: du
-    australian: du
+  음역_eum-yeok:
+    british: tu, like "food", but keep it more back and strongly rounded (UK)
+    american: tu, like "food" (US)
+    australian: tu, like "food", but not as fronted as in Australian English (AU)
 - glyph: 듀
   consonant: ㄷ
   vowel: ㅠ
@@ -661,10 +665,10 @@ syllables:
   block_type: D_Horizontal
   ipa: tɯ
   tag: allowed
-  rr_spellingish:
-    british: deu
-    american: deu
-    australian: deu
+  음역_eum-yeok:
+    british: teu, like "oo" in "food" but with lips relaxed (unrounded) (UK)
+    american: teu, like "oo" in "food" but with lips relaxed (unrounded) (US)
+    australian: teu, like "oo" in "food" but with lips relaxed (unrounded) (AU)
 - glyph: 듸
   consonant: ㄷ
   vowel: ㅢ
@@ -917,10 +921,10 @@ syllables:
   block_type: A_RightBranch
   ipa: ɾ ~ la
   tag: allowed
-  rr_spellingish:
-    british: ra
-    american: ra
-    australian: ra
+  음역_eum-yeok:
+    british: ra/la, like "cat" (UK). Not "car".
+    american: ra/la, like "cat" (US). Not "car".
+    australian: ra/la, like "cat" (AU). Not "car".
 - glyph: 랴
   consonant: ㄹ
   vowel: ㅑ
@@ -933,10 +937,10 @@ syllables:
   block_type: A_RightBranch
   ipa: ɾ ~ lʌ
   tag: allowed
-  rr_spellingish:
-    british: reo
-    american: reo
-    australian: reo
+  음역_eum-yeok:
+    british: reo/leo, like "strut" (UK). Not "her".
+    american: reo/leo, like "strut" (US). Not "her".
+    australian: reo/leo, like "strut" (AU). Not "her".
 - glyph: 려
   consonant: ㄹ
   vowel: ㅕ
@@ -991,10 +995,10 @@ syllables:
   block_type: B_TopBranch
   ipa: ɾ ~ lo
   tag: allowed
-  rr_spellingish:
-    british: ro
-    american: ro
-    australian: ro
+  음역_eum-yeok:
+    british: ro/lo, like "goat" (UK)
+    american: ro/lo, like "go" (US)
+    australian: ro/lo, like "goat" (AU)
 - glyph: 료
   consonant: ㄹ
   vowel: ㅛ
@@ -1013,10 +1017,10 @@ syllables:
   block_type: C_BottomBranch
   ipa: ɾ ~ lu
   tag: allowed
-  rr_spellingish:
-    british: ru
-    american: ru
-    australian: ru
+  음역_eum-yeok:
+    british: ru/lu, like "food", but keep it more back and strongly rounded (UK)
+    american: ru/lu, like "food" (US)
+    australian: ru/lu, like "food", but not as fronted as in Australian English (AU)
 - glyph: 류
   consonant: ㄹ
   vowel: ㅠ
@@ -1041,10 +1045,10 @@ syllables:
   block_type: D_Horizontal
   ipa: ɾ ~ lɯ
   tag: allowed
-  rr_spellingish:
-    british: reu
-    american: reu
-    australian: reu
+  음역_eum-yeok:
+    british: reu/leu, like "oo" in "food" but with lips relaxed (unrounded) (UK)
+    american: reu/leu, like "oo" in "food" but with lips relaxed (unrounded) (US)
+    australian: reu/leu, like "oo" in "food" but with lips relaxed (unrounded) (AU)
 - glyph: 릐
   consonant: ㄹ
   vowel: ㅢ
@@ -1057,10 +1061,10 @@ syllables:
   block_type: A_RightBranch
   ipa: ma
   tag: allowed
-  rr_spellingish:
-    british: ma
-    american: ma
-    australian: ma
+  음역_eum-yeok:
+    british: ma, like "cat" (UK). Not "car".
+    american: ma, like "cat" (US). Not "car".
+    australian: ma, like "cat" (AU). Not "car".
 - glyph: 먀
   consonant: ㅁ
   vowel: ㅑ
@@ -1073,10 +1077,10 @@ syllables:
   block_type: A_RightBranch
   ipa: mʌ
   tag: allowed
-  rr_spellingish:
-    british: meo
-    american: meo
-    australian: meo
+  음역_eum-yeok:
+    british: meo, like "strut" (UK). Not "her".
+    american: meo, like "strut" (US). Not "her".
+    australian: meo, like "strut" (AU). Not "her".
 - glyph: 며
   consonant: ㅁ
   vowel: ㅕ
@@ -1131,10 +1135,10 @@ syllables:
   block_type: B_TopBranch
   ipa: mo
   tag: allowed
-  rr_spellingish:
-    british: mo
-    american: mo
-    australian: mo
+  음역_eum-yeok:
+    british: mo, like "goat" (UK)
+    american: mo, like "go" (US)
+    australian: mo, like "goat" (AU)
 - glyph: 묘
   consonant: ㅁ
   vowel: ㅛ
@@ -1153,10 +1157,10 @@ syllables:
   block_type: C_BottomBranch
   ipa: mu
   tag: allowed
-  rr_spellingish:
-    british: mu
-    american: mu
-    australian: mu
+  음역_eum-yeok:
+    british: mu, like "food", but keep it more back and strongly rounded (UK)
+    american: mu, like "food" (US)
+    australian: mu, like "food", but not as fronted as in Australian English (AU)
 - glyph: 뮤
   consonant: ㅁ
   vowel: ㅠ
@@ -1181,10 +1185,10 @@ syllables:
   block_type: D_Horizontal
   ipa: mɯ
   tag: allowed
-  rr_spellingish:
-    british: meu
-    american: meu
-    australian: meu
+  음역_eum-yeok:
+    british: meu, like "oo" in "food" but with lips relaxed (unrounded) (UK)
+    american: meu, like "oo" in "food" but with lips relaxed (unrounded) (US)
+    australian: meu, like "oo" in "food" but with lips relaxed (unrounded) (AU)
 - glyph: 믜
   consonant: ㅁ
   vowel: ㅢ
@@ -1197,10 +1201,10 @@ syllables:
   block_type: A_RightBranch
   ipa: pa
   tag: allowed
-  rr_spellingish:
-    british: ba
-    american: ba
-    australian: ba
+  음역_eum-yeok:
+    british: pa, like "cat" (UK). Not "car".
+    american: pa, like "cat" (US). Not "car".
+    australian: pa, like "cat" (AU). Not "car".
 - glyph: 뱌
   consonant: ㅂ
   vowel: ㅑ
@@ -1213,10 +1217,10 @@ syllables:
   block_type: A_RightBranch
   ipa: pʌ
   tag: allowed
-  rr_spellingish:
-    british: beo
-    american: beo
-    australian: beo
+  음역_eum-yeok:
+    british: peo, like "strut" (UK). Not "her".
+    american: peo, like "strut" (US). Not "her".
+    australian: peo, like "strut" (AU). Not "her".
 - glyph: 벼
   consonant: ㅂ
   vowel: ㅕ
@@ -1271,10 +1275,10 @@ syllables:
   block_type: B_TopBranch
   ipa: po
   tag: allowed
-  rr_spellingish:
-    british: bo
-    american: bo
-    australian: bo
+  음역_eum-yeok:
+    british: po, like "goat" (UK)
+    american: po, like "go" (US)
+    australian: po, like "goat" (AU)
 - glyph: 뵤
   consonant: ㅂ
   vowel: ㅛ
@@ -1293,10 +1297,10 @@ syllables:
   block_type: C_BottomBranch
   ipa: pu
   tag: allowed
-  rr_spellingish:
-    british: bu
-    american: bu
-    australian: bu
+  음역_eum-yeok:
+    british: pu, like "food", but keep it more back and strongly rounded (UK)
+    american: pu, like "food" (US)
+    australian: pu, like "food", but not as fronted as in Australian English (AU)
 - glyph: 뷰
   consonant: ㅂ
   vowel: ㅠ
@@ -1321,10 +1325,10 @@ syllables:
   block_type: D_Horizontal
   ipa: pɯ
   tag: allowed
-  rr_spellingish:
-    british: beu
-    american: beu
-    australian: beu
+  음역_eum-yeok:
+    british: peu, like "oo" in "food" but with lips relaxed (unrounded) (UK)
+    american: peu, like "oo" in "food" but with lips relaxed (unrounded) (US)
+    australian: peu, like "oo" in "food" but with lips relaxed (unrounded) (AU)
 - glyph: 븨
   consonant: ㅂ
   vowel: ㅢ
@@ -1577,10 +1581,10 @@ syllables:
   block_type: A_RightBranch
   ipa: sa
   tag: allowed
-  rr_spellingish:
-    british: sa
-    american: sa
-    australian: sa
+  음역_eum-yeok:
+    british: sa, like "cat" (UK). Not "car".
+    american: sa, like "cat" (US). Not "car".
+    australian: sa, like "cat" (AU). Not "car".
 - glyph: 샤
   consonant: ㅅ
   vowel: ㅑ
@@ -1593,10 +1597,10 @@ syllables:
   block_type: A_RightBranch
   ipa: sʌ
   tag: allowed
-  rr_spellingish:
-    british: seo
-    american: seo
-    australian: seo
+  음역_eum-yeok:
+    british: seo, like "strut" (UK). Not "her".
+    american: seo, like "strut" (US). Not "her".
+    australian: seo, like "strut" (AU). Not "her".
 - glyph: 셔
   consonant: ㅅ
   vowel: ㅕ
@@ -1651,10 +1655,10 @@ syllables:
   block_type: B_TopBranch
   ipa: so
   tag: allowed
-  rr_spellingish:
-    british: so
-    american: so
-    australian: so
+  음역_eum-yeok:
+    british: so, like "goat" (UK)
+    american: so, like "go" (US)
+    australian: so, like "goat" (AU)
 - glyph: 쇼
   consonant: ㅅ
   vowel: ㅛ
@@ -1673,10 +1677,10 @@ syllables:
   block_type: C_BottomBranch
   ipa: su
   tag: allowed
-  rr_spellingish:
-    british: su
-    american: su
-    australian: su
+  음역_eum-yeok:
+    british: su, like "food", but keep it more back and strongly rounded (UK)
+    american: su, like "food" (US)
+    australian: su, like "food", but not as fronted as in Australian English (AU)
 - glyph: 슈
   consonant: ㅅ
   vowel: ㅠ
@@ -1701,10 +1705,10 @@ syllables:
   block_type: D_Horizontal
   ipa: sɯ
   tag: allowed
-  rr_spellingish:
-    british: seu
-    american: seu
-    australian: seu
+  음역_eum-yeok:
+    british: seu, like "oo" in "food" but with lips relaxed (unrounded) (UK)
+    american: seu, like "oo" in "food" but with lips relaxed (unrounded) (US)
+    australian: seu, like "oo" in "food" but with lips relaxed (unrounded) (AU)
 - glyph: 싀
   consonant: ㅅ
   vowel: ㅢ
@@ -1837,10 +1841,10 @@ syllables:
   block_type: A_RightBranch
   ipa: ∅ / ŋa
   tag: allowed
-  rr_spellingish:
-    british: a
-    american: a
-    australian: a
+  음역_eum-yeok:
+    british: a, like "cat" (UK). Not "car".
+    american: a, like "cat" (US). Not "car".
+    australian: a, like "cat" (AU). Not "car".
 - glyph: 야
   consonant: ㅇ
   vowel: ㅑ
@@ -1853,10 +1857,10 @@ syllables:
   block_type: A_RightBranch
   ipa: ∅ / ŋʌ
   tag: allowed
-  rr_spellingish:
-    british: eo
-    american: eo
-    australian: eo
+  음역_eum-yeok:
+    british: eo, like "strut" (UK). Not "her".
+    american: eo, like "strut" (US). Not "her".
+    australian: eo, like "strut" (AU). Not "her".
 - glyph: 여
   consonant: ㅇ
   vowel: ㅕ
@@ -1911,10 +1915,10 @@ syllables:
   block_type: B_TopBranch
   ipa: ∅ / ŋo
   tag: allowed
-  rr_spellingish:
-    british: o
-    american: o
-    australian: o
+  음역_eum-yeok:
+    british: o, like "goat" (UK)
+    american: o, like "go" (US)
+    australian: o, like "goat" (AU)
 - glyph: 요
   consonant: ㅇ
   vowel: ㅛ
@@ -1933,10 +1937,10 @@ syllables:
   block_type: C_BottomBranch
   ipa: ∅ / ŋu
   tag: allowed
-  rr_spellingish:
-    british: u
-    american: u
-    australian: u
+  음역_eum-yeok:
+    british: u, like "food", but keep it more back and strongly rounded (UK)
+    american: u, like "food" (US)
+    australian: u, like "food", but not as fronted as in Australian English (AU)
 - glyph: 유
   consonant: ㅇ
   vowel: ㅠ

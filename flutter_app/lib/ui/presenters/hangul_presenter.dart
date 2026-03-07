@@ -54,6 +54,7 @@ class HangulPresenter extends ChangeNotifier {
     _pronunciationHintController = PronunciationHintController(
       consonantLoader: consonantLoader,
       vowelLoader: vowelLoader,
+      syllableLoader: syllableLoader,
     );
     _settingsController = SettingsController(
       settingsStore: _settingsStore,
@@ -145,6 +146,8 @@ class HangulPresenter extends ChangeNotifier {
   String get hangulGlyph => _hangulGlyph;
   String get consonantHintText =>
       _pronunciationHintController.consonantHintText;
+  String get syllableHintText =>
+      _pronunciationHintController.syllableHintText;
   String get vowelHintText => _pronunciationHintController.vowelHintText;
   Accent get accent => _pronunciationHintController.accent;
   ControlScope get controlScope => _controlScopeController.scope;

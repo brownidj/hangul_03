@@ -14,25 +14,29 @@ class HangulPronunciationHints extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<Widget> children = [];
-    if (presenter.consonantHintText.isNotEmpty) {
+    final bool hasConsonant = presenter.consonantHintText.isNotEmpty;
+    final bool hasSyllable = presenter.syllableHintText.isNotEmpty;
+    final bool hasVowel = presenter.vowelHintText.isNotEmpty;
+
+    void addHint(String text, Color color) {
       children.add(
         Container(
           width: double.infinity,
-          color: PanelPalette.leadingBase,
+          color: color,
           padding: const EdgeInsets.all(4),
           child: Text(
-            presenter.consonantHintText,
+            text,
             style: const TextStyle(
               color: Colors.black,
-              fontSize: 24,
+              fontSize: 23,
               fontWeight: FontWeight.w500,
             ),
           ),
         ),
       );
     }
-    if (presenter.consonantHintText.isNotEmpty &&
-        presenter.vowelHintText.isNotEmpty) {
+
+    void addDivider() {
       children.add(
         Container(
           height: 1,
@@ -40,22 +44,52 @@ class HangulPronunciationHints extends StatelessWidget {
         ),
       );
     }
-    if (presenter.vowelHintText.isNotEmpty) {
-      children.add(
-        Container(
-          width: double.infinity,
-          color: PanelPalette.vowelBase,
-          padding: const EdgeInsets.all(4),
-          child: Text(
-            presenter.vowelHintText,
-            style: const TextStyle(
-              color: Colors.black,
-              fontSize: 24,
-              fontWeight: FontWeight.w500,
+
+    if (hasSyllable) {
+      final String text = presenter.syllableHintText;
+      const String prefix = 'Approximatly: ';
+      if (text.startsWith(prefix) && text.length > prefix.length) {
+        children.add(
+          Container(
+            width: double.infinity,
+            color: PanelPalette.syllableHintBase,
+            padding: const EdgeInsets.all(4),
+            child: RichText(
+              text: TextSpan(
+                style: const TextStyle(
+                  color: Colors.black,
+                  fontSize: 24,
+                  fontWeight: FontWeight.w500,
+                ),
+                children: [
+                  const TextSpan(text: prefix),
+                  TextSpan(
+                    text: text.substring(prefix.length),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 26,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-        ),
-      );
+        );
+      } else {
+        addHint(text, PanelPalette.syllableHintBase);
+      }
+    }
+    if (hasSyllable && (hasConsonant || hasVowel)) {
+      addDivider();
+    }
+    if (hasConsonant) {
+      addHint(presenter.consonantHintText, PanelPalette.leadingBase);
+    }
+    if (hasSyllable && hasVowel) {
+      addDivider();
+    }
+    if (hasVowel) {
+      addHint(presenter.vowelHintText, PanelPalette.vowelBase);
     }
 
     return Column(

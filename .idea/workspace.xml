@@ -8,16 +8,17 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e30c4343-85d7-4d91-97c5-465f4970e188" name="Changes" comment="Prior to adding chevrons to the panels">
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Dart_Packages.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/libraries/Dart_Packages.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/composition_root.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/composition_root.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/controllers/anchor_toggle_state.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/controllers/anchor_toggle_state.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/controllers/play_flow_controller.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/controllers/play_flow_controller.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/controllers/stage_flow_controller.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/controllers/stage_flow_controller.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/coordinators/hangul_coordinator.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/coordinators/hangul_coordinator.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_controls_bar.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_controls_bar.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_controls_row.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_controls_row.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_panels_layout.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_panels_layout.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/assets/data/syllables.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/assets/data/syllables.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/infra/syllable_yaml_loader.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/infra/syllable_yaml_loader.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/controllers/pronunciation_hint_controller.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/controllers/pronunciation_hint_controller.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_pronunciation_hints.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_pronunciation_hints.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/panel_palette.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/panel_palette.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/presenters/hangul_presenter.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/presenters/hangul_presenter.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/test/infra/syllable_yaml_loader_test.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/test/infra/syllable_yaml_loader_test.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/test/ui/hangul_coordinator_panel_activation_test.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/test/ui/hangul_coordinator_panel_activation_test.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/test/ui/hangul_state_coordinator_test.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/test/ui/hangul_state_coordinator_test.dart" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -25,7 +26,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="2982" />
+    <option name="cachedIndexableFilesCount" value="2270" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
@@ -46,9 +47,6 @@
   <component name="McpProjectServerCommands">
     <commands />
     <urls />
-  </component>
-  <component name="PackageJsonUpdateNotifier">
-    <dismissed value="$PROJECT_DIR$/tts-function/package.json" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 0
@@ -71,7 +69,7 @@
     "SHELLCHECK.PATH": "/Users/david/Library/Application Support/JetBrains/PyCharm2025.3/plugins/Shell Script/shellcheck",
     "ai.playground.ignore.import.keys.banner.in.settings": "true",
     "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "recovery-branch-20260307",
     "last_opened_file_path": "/Users/david/PycharmProjects/Hangul_02/flutter_app/assets/images/icons",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
@@ -151,6 +149,7 @@
       <workItem from="1772621599089" duration="227000" />
       <workItem from="1772622232318" duration="1322000" />
       <workItem from="1772748337090" duration="13878000" />
+      <workItem from="1772864392394" duration="11332000" />
     </task>
     <task id="LOCAL-00001" summary="First proper commit">
       <option name="closed" value="true" />
