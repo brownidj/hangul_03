@@ -93,10 +93,26 @@ class FakeVowelYamlLoader extends VowelYamlLoader {
     List<String>? horizontalStage2,
     List<String>? stage3Vertical,
     List<String>? stage3Horizontal,
+    List<String>? stage5Vertical,
+    List<String>? stage5Horizontal,
+    List<String>? stage6Vertical,
+    List<String>? stage6Horizontal,
+    List<String>? stage7Vertical,
+    List<String>? stage7Horizontal,
+    List<String>? stage8Vertical,
+    List<String>? stage8Horizontal,
   })  : _verticalStage2 = verticalStage2 ?? const [],
         _horizontalStage2 = horizontalStage2 ?? const [],
         _stage3Vertical = stage3Vertical ?? const [],
-        _stage3Horizontal = stage3Horizontal ?? const [];
+        _stage3Horizontal = stage3Horizontal ?? const [],
+        _stage5Vertical = stage5Vertical ?? const [],
+        _stage5Horizontal = stage5Horizontal ?? const [],
+        _stage6Vertical = stage6Vertical ?? const [],
+        _stage6Horizontal = stage6Horizontal ?? const [],
+        _stage7Vertical = stage7Vertical ?? const [],
+        _stage7Horizontal = stage7Horizontal ?? const [],
+        _stage8Vertical = stage8Vertical ?? const [],
+        _stage8Horizontal = stage8Horizontal ?? const [];
 
   final List<String> vertical;
   final List<String> horizontal;
@@ -104,6 +120,14 @@ class FakeVowelYamlLoader extends VowelYamlLoader {
   final List<String> _horizontalStage2;
   final List<String> _stage3Vertical;
   final List<String> _stage3Horizontal;
+  final List<String> _stage5Vertical;
+  final List<String> _stage5Horizontal;
+  final List<String> _stage6Vertical;
+  final List<String> _stage6Horizontal;
+  final List<String> _stage7Vertical;
+  final List<String> _stage7Horizontal;
+  final List<String> _stage8Vertical;
+  final List<String> _stage8Horizontal;
 
   @override
   Future<List<String>> loadVowelsByTeachingStagesAndOrientation(
@@ -113,16 +137,32 @@ class FakeVowelYamlLoader extends VowelYamlLoader {
     final bool includesStage1 = teachingStages.contains(1);
     final bool includesStage2 = teachingStages.contains(2);
     final bool includesStage3 = teachingStages.contains(3);
+    final bool includesStage5 = teachingStages.contains(5);
+    final bool includesStage6 = teachingStages.contains(6);
+    final bool includesStage7 = teachingStages.contains(7);
+    final bool includesStage8 = teachingStages.contains(8);
     final List<String> stage1 =
         orientation == 'vertical' ? vertical : horizontal;
     final List<String> stage2 =
         orientation == 'vertical' ? _verticalStage2 : _horizontalStage2;
     final List<String> stage3 =
         orientation == 'vertical' ? _stage3Vertical : _stage3Horizontal;
+    final List<String> stage5 =
+        orientation == 'vertical' ? _stage5Vertical : _stage5Horizontal;
+    final List<String> stage6 =
+        orientation == 'vertical' ? _stage6Vertical : _stage6Horizontal;
+    final List<String> stage7 =
+        orientation == 'vertical' ? _stage7Vertical : _stage7Horizontal;
+    final List<String> stage8 =
+        orientation == 'vertical' ? _stage8Vertical : _stage8Horizontal;
     final List<String> combined = [
       if (includesStage1) ...stage1,
       if (includesStage2) ...stage2,
       if (includesStage3) ...stage3,
+      if (includesStage5) ...stage5,
+      if (includesStage6) ...stage6,
+      if (includesStage7) ...stage7,
+      if (includesStage8) ...stage8,
     ];
     if (combined.isNotEmpty) {
       return combined;
@@ -163,6 +203,14 @@ class HangulPresenterStageHarness {
     List<String>? horizontalStage2,
     List<String>? stage3Vertical,
     List<String>? stage3Horizontal,
+    List<String>? stage5Vertical,
+    List<String>? stage5Horizontal,
+    List<String>? stage6Vertical,
+    List<String>? stage6Horizontal,
+    List<String>? stage7Vertical,
+    List<String>? stage7Horizontal,
+    List<String>? stage8Vertical,
+    List<String>? stage8Horizontal,
     List<String>? baseConsonants,
     List<String>? aspiratedConsonants,
     required Map<String, String> catalogEntries,
@@ -173,6 +221,14 @@ class HangulPresenterStageHarness {
           horizontalStage2: horizontalStage2,
           stage3Vertical: stage3Vertical,
           stage3Horizontal: stage3Horizontal,
+          stage5Vertical: stage5Vertical,
+          stage5Horizontal: stage5Horizontal,
+          stage6Vertical: stage6Vertical,
+          stage6Horizontal: stage6Horizontal,
+          stage7Vertical: stage7Vertical,
+          stage7Horizontal: stage7Horizontal,
+          stage8Vertical: stage8Vertical,
+          stage8Horizontal: stage8Horizontal,
         ),
         consonantLoader = FakeConsonantYamlLoader(
           baseConsonants: baseConsonants ?? const ['ㄱ', 'ㄴ'],

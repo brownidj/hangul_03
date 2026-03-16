@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'presenters/hangul_presenter.dart';
 
-const String _brightenedVowelsStageName = 'Brightened vowels';
+const String _brightenedVowelsStageName = '3) Brightened vowels';
 const String _brightenedVowelsTooltipMessage =
     "Brightened vowels (high frequency): \n• We've added ㅐ, ㅔ "
     "(very common; many modern speakers merge them-fine, but we still teach "

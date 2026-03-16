@@ -47,20 +47,19 @@ void main() {
       matching: find.widgetWithIcon(FilledButton, Icons.chevron_left),
     );
 
-    expect(find.text("Let's start!"), findsOneWidget);
     expect(nextStageButton, findsOneWidget);
     expect(previousStageButton, findsOneWidget);
 
     await _moveToFirstStage(tester, previousStageButton);
-    expect(find.text("Let's start!"), findsOneWidget);
+    expect(find.text("1) Let's start!"), findsOneWidget);
 
     await tester.tap(nextStageButton);
     await tester.pumpAndSettle();
-    expect(find.text('More stems'), findsOneWidget);
+    expect(find.text('2) More stems'), findsOneWidget);
 
     await tester.tap(nextStageButton);
     await tester.pumpAndSettle();
-    expect(find.text('Brightened vowels'), findsOneWidget);
+    expect(find.text('3) Brightened vowels'), findsOneWidget);
 
     final Finder playButton = find.widgetWithText(FilledButton, 'Play');
     expect(playButton, findsOneWidget);
@@ -69,7 +68,7 @@ void main() {
 
     await tester.tap(previousStageButton);
     await tester.pumpAndSettle();
-    expect(find.text('More stems'), findsOneWidget);
+    expect(find.text('2) More stems'), findsOneWidget);
   });
 }
 
@@ -78,7 +77,7 @@ Future<void> _moveToFirstStage(
   Finder previousStageButton,
 ) async {
   for (var i = 0; i < 6; i++) {
-    if (find.text("Let's start!").evaluate().isNotEmpty) {
+    if (find.text("1) Let's start!").evaluate().isNotEmpty) {
       return;
     }
     await tester.tap(previousStageButton);

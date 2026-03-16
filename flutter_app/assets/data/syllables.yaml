@@ -27,6 +27,10 @@ syllables:
   block_type: A_RightBranch
   ipa: kja
   tag: allowed
+  음역_eum-yeok:
+    british: gya — g + ya (like 'g' in 'go' + 'ya')
+    american: gya — g + ya (like 'g' in 'go' + 'ya')
+    australian: gya — g + ya (like 'g' in 'go' + 'ya')
 - glyph: 거
   consonant: ㄱ
   vowel: ㅓ
@@ -43,6 +47,10 @@ syllables:
   block_type: A_RightBranch
   ipa: kjʌ
   tag: allowed
+  음역_eum-yeok:
+    british: gyeo — g + yeo ('yuh' as in 'young')
+    american: gyeo — g + yeo ('yuh' as in 'young')
+    australian: gyeo — g + yeo ('yuh' as in 'young')
 - glyph: 기
   consonant: ㄱ
   vowel: ㅣ
@@ -73,30 +81,57 @@ syllables:
     british: 'geh — ㄱ: unaspirated between g/k + ㅔ: like e in ''set'' (eh)'
     american: 'geh — ㄱ: unaspirated between g/k + ㅔ: like e in ''set'' (eh)'
     australian: 'geh — ㄱ: unaspirated between g/k + ㅔ: like e in ''set'' (eh)'
+- glyph: 걔
+  consonant: ㄱ
+  vowel: ㅒ
+  block_type: A_RightBranch
+  ipa: kjɛ
+  tag: allowed
+  음역_eum-yeok:
+    british: gyae — like 'gy' + short e (as in 'yes')
+    american: gyae — like 'gy' + short e (as in 'yes')
+    australian: gyae — like 'gy' + short e (as in 'yes')
 - glyph: 계
   consonant: ㄱ
   vowel: ㅖ
   block_type: A_RightBranch
   ipa: kje
   tag: allowed
+  음역_eum-yeok:
+    british: gyeh — like 'g' in 'get' + 'ye' in 'yes' (soft g, close to k + y)
+    american: gyeh — like 'g' in 'go' + 'ye' in 'yes' (voiced but not strongly aspirated)
+    australian: gyeh — like 'g' in 'go' + 'ye' in 'yes' (slightly palatalized y-sound)
 - glyph: 괘
   consonant: ㄱ
   vowel: ㅙ
   block_type: A_RightBranch
   ipa: kwɛ
   tag: allowed
+  음역_eum-yeok:
+    british: 'gwae — [kwɛ] approx. ''gw'' + ''eh'' (like ''wet'' with a w: ''gweh'') — BrE often a short/monophthongal sound.'
+    american: 'gwae — [kwɛ] approx. ''gw'' + ''eh'' (close to ''gway'' for some speakers but shorter: ''gweh'') — AmE may
+      be slightly diphthongal.'
+    australian: gwae — [kwɛ] approx. 'gw' + 'eh' (like BrE/AmE between 'gweh' and 'gway').
 - glyph: 괴
   consonant: ㄱ
   vowel: ㅚ
   block_type: A_RightBranch
   ipa: kwe~ø
   tag: allowed
+  음역_eum-yeok:
+    british: gwe — [kwe~ø] approx. 'gw' + 'ay' (like 'way' but shorter; BrE often more monophthongal).
+    american: gwe — [kwe~ø] approx. 'gw' + 'ay' (often heard as a slight diphthong, like 'gway').
+    australian: gwe — [kwe~ø] approx. 'gw' + 'ay' (AusE sits between BrE and AmE pronunciations).
 - glyph: 귀
   consonant: ㄱ
   vowel: ㅟ
   block_type: A_RightBranch
   ipa: kwi
   tag: allowed
+  음역_eum-yeok:
+    british: gwi — [kwi] approx. 'gw' + 'ee' (like 'we' in 'week' with a g before it).
+    american: gwi — [kwi] approx. 'gw' + 'ee' (like 'gwee' — clear 'ee' vowel).
+    australian: 'gwi — [kwi] approx. ''gw'' + ''ee'' (similar to BrE/AmE: ''gwee'').'
 - glyph: 고
   consonant: ㄱ
   vowel: ㅗ
@@ -113,12 +148,20 @@ syllables:
   block_type: B_TopBranch
   ipa: kjo
   tag: allowed
+  음역_eum-yeok:
+    british: gyo — g + yo (like 'yo' in 'yoga')
+    american: gyo — g + yo (like 'yo' in 'yoga')
+    australian: gyo — g + yo (like 'yo' in 'yoga')
 - glyph: 과
   consonant: ㄱ
   vowel: ㅘ
   block_type: B_TopBranch
   ipa: kwa
   tag: allowed
+  음역_eum-yeok:
+    british: gwa — g + 'wa' (wah) as in 'water' (say 'gwah')
+    american: gwa — g + 'wa' (wah) as in 'water' (say 'gwah')
+    australian: gwa — g + 'wa' (wah) as in 'water' (say 'gwah')
 - glyph: 구
   consonant: ㄱ
   vowel: ㅜ
@@ -135,18 +178,30 @@ syllables:
   block_type: C_BottomBranch
   ipa: kju
   tag: allowed
+  음역_eum-yeok:
+    british: gyu — g + yu (like 'you')
+    american: gyu — g + yu (like 'you')
+    australian: gyu — g + yu (like 'you')
 - glyph: 궈
   consonant: ㄱ
   vowel: ㅝ
   block_type: C_BottomBranch
   ipa: kwʌ
   tag: allowed
+  음역_eum-yeok:
+    british: gwo — g + 'wo' (wuh) as in 'wonder' (say 'gwuh')
+    american: gwo — g + 'wo' (wuh) as in 'wonder' (say 'gwuh')
+    australian: gwo — g + 'wo' (wuh) as in 'wonder' (say 'gwuh')
 - glyph: 궤
   consonant: ㄱ
   vowel: ㅞ
   block_type: C_BottomBranch
   ipa: kwe
   tag: allowed
+  음역_eum-yeok:
+    british: gwe — [kwe] approx. 'gw' + 'eh'/'ay' (like 'gweh' — BrE often monophthongal).
+    american: 'gwe — [kwe] approx. ''gw'' + ''ay'' (slightly diphthongal for many AmE speakers: ''gway'').'
+    australian: gwe — [kwe] approx. 'gw' + 'eh/ay' (AusE between BrE and AmE).
 - glyph: 그
   consonant: ㄱ
   vowel: ㅡ
@@ -318,6 +373,10 @@ syllables:
   block_type: A_RightBranch
   ipa: kʰja
   tag: allowed
+  음역_eum-yeok:
+    british: khya (aspirated k + ya)
+    american: khya (aspirated k + ya)
+    australian: khya (aspirated k + ya)
 - glyph: 커
   consonant: ㅋ
   vowel: ㅓ
@@ -336,6 +395,10 @@ syllables:
   block_type: A_RightBranch
   ipa: kʰjʌ
   tag: allowed
+  음역_eum-yeok:
+    british: khyeo (aspirated k + yeo)
+    american: khyeo (aspirated k + yeo)
+    australian: khyeo (aspirated k + yeo)
 - glyph: 키
   consonant: ㅋ
   vowel: ㅣ
@@ -372,24 +435,40 @@ syllables:
   block_type: A_RightBranch
   ipa: kʰje
   tag: allowed
+  음역_eum-yeok:
+    british: khye (aspirated k + ye)
+    american: khye (aspirated k + ye)
+    australian: khye (aspirated k + ye)
 - glyph: 쾌
   consonant: ㅋ
   vowel: ㅙ
   block_type: A_RightBranch
   ipa: kʰwɛ
   tag: allowed
+  음역_eum-yeok:
+    british: 'kwae — [kʰwɛ] approx. aspirated ''k'' + ''wae'' (''kw'' + ''eh'': like ''kwet'' without the t; BrE short).'
+    american: 'kwae — [kʰwɛ] approx. aspirated ''k'' + ''wae'' (often a slight diphthong: ''kway'' but shorter).'
+    australian: kwae — [kʰwɛ] approx. aspirated 'k' + 'wae' (similar to BrE/AmE).
 - glyph: 쾨
   consonant: ㅋ
   vowel: ㅚ
   block_type: A_RightBranch
   ipa: kʰwe~ø
   tag: allowed
+  음역_eum-yeok:
+    british: kwe — [kʰwe~ø] approx. aspirated 'k' + 'we' (like 'kway'/'kweh' — BrE more monophthongal).
+    american: kwe — [kʰwe~ø] approx. aspirated 'k' + 'we' (often 'kway' for AmE).
+    australian: kwe — [kʰwe~ø] approx. aspirated 'k' + 'we' (AusE between BrE and AmE).
 - glyph: 퀴
   consonant: ㅋ
   vowel: ㅟ
   block_type: A_RightBranch
   ipa: kʰwi
   tag: allowed
+  음역_eum-yeok:
+    british: kwi — [kʰwi] approx. aspirated 'k' + 'wee' (like 'kwee' — clear 'ee').
+    american: 'kwi — [kʰwi] approx. aspirated ''k'' + ''wee'' (same: ''kwee'').'
+    australian: kwi — [kʰwi] approx. aspirated 'k' + 'wee' (similar to BrE/AmE).
 - glyph: 코
   consonant: ㅋ
   vowel: ㅗ
@@ -408,12 +487,20 @@ syllables:
   block_type: B_TopBranch
   ipa: kʰjo
   tag: allowed
+  음역_eum-yeok:
+    british: khyo (aspirated k + yo)
+    american: khyo (aspirated k + yo)
+    australian: khyo (aspirated k + yo)
 - glyph: 콰
   consonant: ㅋ
   vowel: ㅘ
   block_type: B_TopBranch
   ipa: kʰwa
   tag: allowed
+  음역_eum-yeok:
+    british: kwa (aspirated) — k + 'wa' (wah); like 'kwah' with a stronger puff on k
+    american: kwa (aspirated) — k + 'wa' (wah); like 'kwah' with a stronger puff on k
+    australian: kwa (aspirated) — k + 'wa' (wah); like 'kwah' with a stronger puff on k
 - glyph: 쿠
   consonant: ㅋ
   vowel: ㅜ
@@ -430,18 +517,30 @@ syllables:
   block_type: C_BottomBranch
   ipa: kʰju
   tag: allowed
+  음역_eum-yeok:
+    british: khyu (aspirated k + yu)
+    american: khyu (aspirated k + yu)
+    australian: khyu (aspirated k + yu)
 - glyph: 쿼
   consonant: ㅋ
   vowel: ㅝ
   block_type: C_BottomBranch
   ipa: kʰwʌ
   tag: allowed
+  음역_eum-yeok:
+    british: kwo (aspirated) — k + 'wo' (wuh); like 'kwuh' with a stronger puff on k
+    american: kwo (aspirated) — k + 'wo' (wuh); like 'kwuh' with a stronger puff on k
+    australian: kwo (aspirated) — k + 'wo' (wuh); like 'kwuh' with a stronger puff on k
 - glyph: 퀘
   consonant: ㅋ
   vowel: ㅞ
   block_type: C_BottomBranch
   ipa: kʰwe
   tag: allowed
+  음역_eum-yeok:
+    british: kwe — [kʰwe] approx. aspirated 'k' + 'weh' ('kw' + short 'e' like 'wet' with k).
+    american: 'kwe — [kʰwe] approx. aspirated ''k'' + ''way'' (slightly diphthongal for AmE: ''kway'').'
+    australian: kwe — [kʰwe] approx. aspirated 'k' + 'weh/way' (AusE between the two).
 - glyph: 크
   consonant: ㅋ
   vowel: ㅡ
@@ -474,6 +573,10 @@ syllables:
   block_type: A_RightBranch
   ipa: nja
   tag: allowed
+  음역_eum-yeok:
+    british: nya — n + ya (like 'nyah')
+    american: nya — n + ya (like 'nyah')
+    australian: nya — n + ya (like 'nyah')
 - glyph: 너
   consonant: ㄴ
   vowel: ㅓ
@@ -490,6 +593,10 @@ syllables:
   block_type: A_RightBranch
   ipa: njʌ
   tag: allowed
+  음역_eum-yeok:
+    british: nyeo — n + yeo ('n' + 'yuh')
+    american: nyeo — n + yeo ('n' + 'yuh')
+    australian: nyeo — n + yeo ('n' + 'yuh')
 - glyph: 니
   consonant: ㄴ
   vowel: ㅣ
@@ -526,24 +633,40 @@ syllables:
   block_type: A_RightBranch
   ipa: nje
   tag: allowed
+  음역_eum-yeok:
+    british: nyeh — like the 'ny' in 'canyon' + 'ye' in 'yes'
+    american: nyeh — like 'ny' in 'canyon' + 'ye' in 'yes'
+    australian: nyeh — like 'ny' in 'canyon' + 'ye' in 'yes' (smooth y-glide)
 - glyph: 놰
   consonant: ㄴ
   vowel: ㅙ
   block_type: A_RightBranch
   ipa: nwɛ
   tag: allowed
+  음역_eum-yeok:
+    british: nwae — [nwɛ] 'n' + 'wae' (like 'nweh' — think 'net' with an initial w).
+    american: nwae — [nwɛ] 'n' + 'wae' (may sound a bit like 'nway' for some AmE speakers).
+    australian: nwae — [nwɛ] 'n' + 'wae' (AusE similar to BrE/AmE).
 - glyph: 뇌
   consonant: ㄴ
   vowel: ㅚ
   block_type: A_RightBranch
   ipa: nwe~ø
   tag: allowed
+  음역_eum-yeok:
+    british: nwe — [nwe~ø] 'n' + 'we' (like 'nway'/'nweh' — BrE often less diphthongal).
+    american: nwe — [nwe~ø] 'n' + 'we' (often 'nway' in AmE).
+    australian: nwe — [nwe~ø] 'n' + 'we' (AusE between BrE and AmE).
 - glyph: 뉘
   consonant: ㄴ
   vowel: ㅟ
   block_type: A_RightBranch
   ipa: nwi
   tag: allowed
+  음역_eum-yeok:
+    british: nwi — [nwi] 'n' + 'wee' (like 'nwee' — 'n' + 'we' in 'week').
+    american: 'nwi — [nwi] ''n'' + ''wee'' (same: ''nwee'').'
+    australian: nwi — [nwi] 'n' + 'wee' (similar to BrE/AmE).
 - glyph: 노
   consonant: ㄴ
   vowel: ㅗ
@@ -560,12 +683,20 @@ syllables:
   block_type: B_TopBranch
   ipa: njo
   tag: allowed
+  음역_eum-yeok:
+    british: nyo — n + yo (like 'nyo')
+    american: nyo — n + yo (like 'nyo')
+    australian: nyo — n + yo (like 'nyo')
 - glyph: 놔
   consonant: ㄴ
   vowel: ㅘ
   block_type: B_TopBranch
   ipa: nwa
   tag: allowed
+  음역_eum-yeok:
+    british: nwa — n + 'wa' (wah); like 'nwah' (n + wa)
+    american: nwa — n + 'wa' (wah); like 'nwah' (n + wa)
+    australian: nwa — n + 'wa' (wah); like 'nwah' (n + wa)
 - glyph: 누
   consonant: ㄴ
   vowel: ㅜ
@@ -582,18 +713,30 @@ syllables:
   block_type: C_BottomBranch
   ipa: nju
   tag: allowed
+  음역_eum-yeok:
+    british: nyu — n + yu (like 'new')
+    american: nyu — n + yu (like 'new')
+    australian: nyu — n + yu (like 'new')
 - glyph: 눠
   consonant: ㄴ
   vowel: ㅝ
   block_type: C_BottomBranch
   ipa: nwʌ
   tag: allowed
+  음역_eum-yeok:
+    british: nwo — n + 'wo' (wuh); like 'nwuh'
+    american: nwo — n + 'wo' (wuh); like 'nwuh'
+    australian: nwo — n + 'wo' (wuh); like 'nwuh'
 - glyph: 눼
   consonant: ㄴ
   vowel: ㅞ
   block_type: C_BottomBranch
   ipa: nwe
   tag: allowed
+  음역_eum-yeok:
+    british: nwe — [nwe] 'n' + 'weh' (like 'nwet' without t; BrE short).
+    american: 'nwe — [nwe] ''n'' + ''way'' (may be slightly diphthongal: ''nway'').'
+    australian: nwe — [nwe] 'n' + 'weh/way' (AusE between BrE and AmE).
 - glyph: 느
   consonant: ㄴ
   vowel: ㅡ
@@ -626,6 +769,10 @@ syllables:
   block_type: A_RightBranch
   ipa: tja
   tag: allowed
+  음역_eum-yeok:
+    british: dya — d + ya (like 'd' in 'day' + 'ya')
+    american: dya — d + ya (like 'd' in 'day' + 'ya')
+    australian: dya — d + ya (like 'd' in 'day' + 'ya')
 - glyph: 더
   consonant: ㄷ
   vowel: ㅓ
@@ -642,6 +789,10 @@ syllables:
   block_type: A_RightBranch
   ipa: tjʌ
   tag: allowed
+  음역_eum-yeok:
+    british: dyeo — d + yeo ('d' + 'yuh')
+    american: dyeo — d + yeo ('d' + 'yuh')
+    australian: dyeo — d + yeo ('d' + 'yuh')
 - glyph: 디
   consonant: ㄷ
   vowel: ㅣ
@@ -678,24 +829,40 @@ syllables:
   block_type: A_RightBranch
   ipa: tje
   tag: allowed
+  음역_eum-yeok:
+    british: dyeh — like 'd' in 'dog' + 'ye' in 'yes' (soft d, almost 'dy')
+    american: dyeh — like 'd' in 'dog' + 'ye' in 'yes' (gentle palatal y-glide)
+    australian: dyeh — like 'd' in 'door' + 'ye' in 'yes' (soft, between d and t)
 - glyph: 돼
   consonant: ㄷ
   vowel: ㅙ
   block_type: A_RightBranch
   ipa: twɛ
   tag: allowed
+  음역_eum-yeok:
+    british: dwae — [twɛ] 'd/t' + 'wae' (like 'dweh' — BrE tends to be short).
+    american: dwae — [twɛ] 'd/t' + 'wae' (sometimes 'dway' in AmE).
+    australian: dwae — [twɛ] 'd/t' + 'wae' (AusE between BrE and AmE).
 - glyph: 되
   consonant: ㄷ
   vowel: ㅚ
   block_type: A_RightBranch
   ipa: twe~ø
   tag: allowed
+  음역_eum-yeok:
+    british: dwe — [twe~ø] 'd/t' + 'we' (like 'dway'/'dweh' — BrE often more monophthongal).
+    american: dwe — [twe~ø] 'd/t' + 'we' (often 'dway' in AmE).
+    australian: dwe — [twe~ø] 'd/t' + 'we' (AusE between BrE and AmE).
 - glyph: 뒤
   consonant: ㄷ
   vowel: ㅟ
   block_type: A_RightBranch
   ipa: twi
   tag: allowed
+  음역_eum-yeok:
+    british: dwi — [twi] 'd/t' + 'wee' (like 'dwee' — 'd' + 'we' in 'week').
+    american: 'dwi — [twi] ''d/t'' + ''wee'' (same: ''dwee'').'
+    australian: dwi — [twi] 'd/t' + 'wee' (similar to BrE/AmE).
 - glyph: 도
   consonant: ㄷ
   vowel: ㅗ
@@ -712,12 +879,20 @@ syllables:
   block_type: B_TopBranch
   ipa: tjo
   tag: allowed
+  음역_eum-yeok:
+    british: dyo — d + yo (like 'dyo')
+    american: dyo — d + yo (like 'dyo')
+    australian: dyo — d + yo (like 'dyo')
 - glyph: 돠
   consonant: ㄷ
   vowel: ㅘ
   block_type: B_TopBranch
   ipa: twa
   tag: allowed
+  음역_eum-yeok:
+    british: dwa — d + 'wa' (wah); like 'dwah' (light d)
+    american: dwa — d + 'wa' (wah); like 'dwah' (light d)
+    australian: dwa — d + 'wa' (wah); like 'dwah' (light d)
 - glyph: 두
   consonant: ㄷ
   vowel: ㅜ
@@ -734,18 +909,30 @@ syllables:
   block_type: C_BottomBranch
   ipa: tju
   tag: allowed
+  음역_eum-yeok:
+    british: dyu — d + yu (like 'dew'/'due')
+    american: dyu — d + yu (like 'dew'/'due')
+    australian: dyu — d + yu (like 'dew'/'due')
 - glyph: 둬
   consonant: ㄷ
   vowel: ㅝ
   block_type: C_BottomBranch
   ipa: twʌ
   tag: allowed
+  음역_eum-yeok:
+    british: dwo — d + 'wo' (wuh); like 'dwuh'
+    american: dwo — d + 'wo' (wuh); like 'dwuh'
+    australian: dwo — d + 'wo' (wuh); like 'dwuh'
 - glyph: 뒈
   consonant: ㄷ
   vowel: ㅞ
   block_type: C_BottomBranch
   ipa: twe
   tag: allowed
+  음역_eum-yeok:
+    british: dwe — [twe] 'd/t' + 'weh' (like 'dwet' without t; BrE short).
+    american: 'dwe — [twe] ''d/t'' + ''way'' (may be slightly diphthongal: ''dway'').'
+    australian: dwe — [twe] 'd/t' + 'weh/way' (AusE between BrE and AmE).
 - glyph: 드
   consonant: ㄷ
   vowel: ㅡ
@@ -917,6 +1104,10 @@ syllables:
   block_type: A_RightBranch
   ipa: tʰja
   tag: allowed
+  음역_eum-yeok:
+    british: thya (aspirated t + ya)
+    american: thya (aspirated t + ya)
+    australian: thya (aspirated t + ya)
 - glyph: 터
   consonant: ㅌ
   vowel: ㅓ
@@ -933,6 +1124,10 @@ syllables:
   block_type: A_RightBranch
   ipa: tʰjʌ
   tag: allowed
+  음역_eum-yeok:
+    british: thyeo (aspirated t + yeo)
+    american: thyeo (aspirated t + yeo)
+    australian: thyeo (aspirated t + yeo)
 - glyph: 티
   consonant: ㅌ
   vowel: ㅣ
@@ -969,24 +1164,40 @@ syllables:
   block_type: A_RightBranch
   ipa: tʰje
   tag: allowed
+  음역_eum-yeok:
+    british: thye (aspirated t + ye)
+    american: thye (aspirated t + ye)
+    australian: thye (aspirated t + ye)
 - glyph: 퇘
   consonant: ㅌ
   vowel: ㅙ
   block_type: A_RightBranch
   ipa: tʰwɛ
   tag: allowed
+  음역_eum-yeok:
+    british: twae — [tʰwɛ] aspirated 't' + 'wae' ('tweh' — short, BrE).
+    american: twae — [tʰwɛ] aspirated 't' + 'wae' (often 'tway' in AmE).
+    australian: twae — [tʰwɛ] aspirated 't' + 'wae' (AusE similar).
 - glyph: 퇴
   consonant: ㅌ
   vowel: ㅚ
   block_type: A_RightBranch
   ipa: tʰwe~ø
   tag: allowed
+  음역_eum-yeok:
+    british: twe — [tʰwe~ø] aspirated 't' + 'we' (like 'tway'/'tweh' — BrE more monophthongal).
+    american: twe — [tʰwe~ø] aspirated 't' + 'we' (often 'tway').
+    australian: twe — [tʰwe~ø] aspirated 't' + 'we' (AusE between BrE and AmE).
 - glyph: 튀
   consonant: ㅌ
   vowel: ㅟ
   block_type: A_RightBranch
   ipa: tʰwi
   tag: allowed
+  음역_eum-yeok:
+    british: twi — [tʰwi] aspirated 't' + 'wee' (like 'twee').
+    american: 'twi — [tʰwi] aspirated ''t'' + ''wee'' (same: ''twee'').'
+    australian: twi — [tʰwi] aspirated 't' + 'wee' (similar across dialects).
 - glyph: 토
   consonant: ㅌ
   vowel: ㅗ
@@ -1004,12 +1215,20 @@ syllables:
   block_type: B_TopBranch
   ipa: tʰjo
   tag: allowed
+  음역_eum-yeok:
+    british: thyo (aspirated t + yo)
+    american: thyo (aspirated t + yo)
+    australian: thyo (aspirated t + yo)
 - glyph: 톼
   consonant: ㅌ
   vowel: ㅘ
   block_type: B_TopBranch
   ipa: tʰwa
   tag: allowed
+  음역_eum-yeok:
+    british: twa (aspirated) — t + 'wa' (wah); like 'twah' with a puff on t
+    american: twa (aspirated) — t + 'wa' (wah); like 'twah' with a puff on t
+    australian: twa (aspirated) — t + 'wa' (wah); like 'twah' with a puff on t
 - glyph: 투
   consonant: ㅌ
   vowel: ㅜ
@@ -1026,18 +1245,30 @@ syllables:
   block_type: C_BottomBranch
   ipa: tʰju
   tag: allowed
+  음역_eum-yeok:
+    british: thyu (aspirated t + yu)
+    american: thyu (aspirated t + yu)
+    australian: thyu (aspirated t + yu)
 - glyph: 퉈
   consonant: ㅌ
   vowel: ㅝ
   block_type: C_BottomBranch
   ipa: tʰwʌ
   tag: allowed
+  음역_eum-yeok:
+    british: two / twa (aspirated) — t + 'wo' (wuh); like 'twuh' with a puff on t
+    american: two / twa (aspirated) — t + 'wo' (wuh); like 'twuh' with a puff on t
+    australian: two / twa (aspirated) — t + 'wo' (wuh); like 'twuh' with a puff on t
 - glyph: 퉤
   consonant: ㅌ
   vowel: ㅞ
   block_type: C_BottomBranch
   ipa: tʰwe
   tag: allowed
+  음역_eum-yeok:
+    british: twe — [tʰwe] aspirated 't' + 'weh' (short 'e' quality).
+    american: twe — [tʰwe] aspirated 't' + 'way' (slight diphthong for some).
+    australian: twe — [tʰwe] aspirated 't' + 'weh/way' (AusE between).
 - glyph: 트
   consonant: ㅌ
   vowel: ㅡ
@@ -1070,6 +1301,10 @@ syllables:
   block_type: A_RightBranch
   ipa: ɾ ~ lja
   tag: allowed
+  음역_eum-yeok:
+    british: rya — r + ya (light r / flap; sounds a bit like 'lya')
+    american: rya — r + ya (light r / flap; sounds a bit like 'lya')
+    australian: rya — r + ya (light r / flap; sounds a bit like 'lya')
 - glyph: 러
   consonant: ㄹ
   vowel: ㅓ
@@ -1086,6 +1321,10 @@ syllables:
   block_type: A_RightBranch
   ipa: ɾ ~ ljʌ
   tag: allowed
+  음역_eum-yeok:
+    british: ryeo — r + yeo (flapped r + 'yuh')
+    american: ryeo — r + yeo (flapped r + 'yuh')
+    australian: ryeo — r + yeo (flapped r + 'yuh')
 - glyph: 리
   consonant: ㄹ
   vowel: ㅣ
@@ -1122,24 +1361,40 @@ syllables:
   block_type: A_RightBranch
   ipa: ɾ ~ lje
   tag: allowed
+  음역_eum-yeok:
+    british: 'ryeh (or lyeh) — often sounded like ''r'' + ''ye'' (some speakers use an l-like r: ''lyeh'')'
+    american: ryeh (or lyeh) — like 'r' in 'red' + 'ye' (or 'l' + 'ye' in some accents)
+    australian: ryeh (or lyeh) — usually 'r' + 'ye', but can sound closer to 'l' + 'ye' depending on speaker
 - glyph: 뢔
   consonant: ㄹ
   vowel: ㅙ
   block_type: A_RightBranch
   ipa: ɾ ~ lwɛ
   tag: allowed
+  음역_eum-yeok:
+    british: rwae — [ɾ ~ lwɛ] 'r' (flap) + 'wae' (like 'rwah-eh' or 'lwae'; BrE short).
+    american: rwae — [ɾ ~ lwɛ] 'r' (flap) + 'wae' (may sound like 'rway' to AmE ears).
+    australian: rwae — [ɾ ~ lwɛ] 'r'/'l' + 'wae' (pronunciation can sound like either 'r' or 'l' depending on speaker).
 - glyph: 뢰
   consonant: ㄹ
   vowel: ㅚ
   block_type: A_RightBranch
   ipa: ɾ ~ lwe~ø
   tag: allowed
+  음역_eum-yeok:
+    british: rwe — [ɾ ~ lwe~ø] 'r'/'l' + 'we' (like 'rway'/'lway' — BrE often monophthongal).
+    american: rwe — [ɾ ~ lwe~ø] 'r'/'l' + 'we' (often 'rway'/'lway').
+    australian: rwe — [ɾ ~ lwe~ø] 'r'/'l' + 'we' (AusE between BrE/AmE).
 - glyph: 뤼
   consonant: ㄹ
   vowel: ㅟ
   block_type: A_RightBranch
   ipa: ɾ ~ lwi
   tag: allowed
+  음역_eum-yeok:
+    british: rwi — [ɾ ~ lwi] 'r'/'l' + 'wee' (like 'rwee' or 'lwee').
+    american: rwi — [ɾ ~ lwi] 'r'/'l' + 'wee' (similar; may sound like 'rwee').
+    australian: rwi — [ɾ ~ lwi] 'r'/'l' + 'wee' (varies by speaker).
 - glyph: 로
   consonant: ㄹ
   vowel: ㅗ
@@ -1156,12 +1411,20 @@ syllables:
   block_type: B_TopBranch
   ipa: ɾ ~ ljo
   tag: allowed
+  음역_eum-yeok:
+    british: ryo — r + yo (flapped r + 'yo')
+    american: ryo — r + yo (flapped r + 'yo')
+    australian: ryo — r + yo (flapped r + 'yo')
 - glyph: 롸
   consonant: ㄹ
   vowel: ㅘ
   block_type: B_TopBranch
   ipa: ɾ ~ lwa
   tag: allowed
+  음역_eum-yeok:
+    british: rwa — light r (flap) + 'wa' (wah); a quick tapped r then 'wa' (say 'rwah')
+    american: rwa — light r (flap) + 'wa' (wah); a quick tapped r then 'wa' (say 'rwah')
+    australian: rwa — light r (flap) + 'wa' (wah); a quick tapped r then 'wa' (say 'rwah')
 - glyph: 루
   consonant: ㄹ
   vowel: ㅜ
@@ -1178,18 +1441,30 @@ syllables:
   block_type: C_BottomBranch
   ipa: ɾ ~ lju
   tag: allowed
+  음역_eum-yeok:
+    british: ryu — r + yu (flapped r + 'you')
+    american: ryu — r + yu (flapped r + 'you')
+    australian: ryu — r + yu (flapped r + 'you')
 - glyph: 뤄
   consonant: ㄹ
   vowel: ㅝ
   block_type: C_BottomBranch
   ipa: ɾ ~ lwʌ
   tag: allowed
+  음역_eum-yeok:
+    british: rwo — light r (flap) + 'wo' (wuh); say 'rwuh'
+    american: rwo — light r (flap) + 'wo' (wuh); say 'rwuh'
+    australian: rwo — light r (flap) + 'wo' (wuh); say 'rwuh'
 - glyph: 뤠
   consonant: ㄹ
   vowel: ㅞ
   block_type: C_BottomBranch
   ipa: ɾ ~ lwe
   tag: allowed
+  음역_eum-yeok:
+    british: rwe — [ɾ ~ lwe] 'r'/'l' + 'weh' (short 'e' quality).
+    american: rwe — [ɾ ~ lwe] 'r'/'l' + 'way' (slight diphthong for some).
+    australian: rwe — [ɾ ~ lwe] 'r'/'l' + 'weh/way' (AusE between).
 - glyph: 르
   consonant: ㄹ
   vowel: ㅡ
@@ -1222,6 +1497,10 @@ syllables:
   block_type: A_RightBranch
   ipa: mja
   tag: allowed
+  음역_eum-yeok:
+    british: mya — m + ya (like 'm' in 'man' + 'ya')
+    american: mya — m + ya (like 'm' in 'man' + 'ya')
+    australian: mya — m + ya (like 'm' in 'man' + 'ya')
 - glyph: 머
   consonant: ㅁ
   vowel: ㅓ
@@ -1238,6 +1517,10 @@ syllables:
   block_type: A_RightBranch
   ipa: mjʌ
   tag: allowed
+  음역_eum-yeok:
+    british: myeo — m + yeo ('m' + 'yuh')
+    american: myeo — m + yeo ('m' + 'yuh')
+    australian: myeo — m + yeo ('m' + 'yuh')
 - glyph: 미
   consonant: ㅁ
   vowel: ㅣ
@@ -1274,24 +1557,40 @@ syllables:
   block_type: A_RightBranch
   ipa: mje
   tag: allowed
+  음역_eum-yeok:
+    british: myeh — like 'm' in 'man' + 'ye' in 'yes'
+    american: myeh — like 'm' in 'mom' + 'ye' in 'yes'
+    australian: myeh — like 'm' in 'man' + 'ye' in 'yes' (clear m + y glide)
 - glyph: 뫠
   consonant: ㅁ
   vowel: ㅙ
   block_type: A_RightBranch
   ipa: mwɛ
   tag: allowed
+  음역_eum-yeok:
+    british: mwae — [mwɛ] 'm' + 'wae' (like 'mweh' — short).
+    american: mwae — [mwɛ] 'm' + 'wae' (may sound like 'mway' for some).
+    australian: mwae — [mwɛ] 'm' + 'wae' (similar to BrE/AmE).
 - glyph: 뫼
   consonant: ㅁ
   vowel: ㅚ
   block_type: A_RightBranch
   ipa: mwe~ø
   tag: allowed
+  음역_eum-yeok:
+    british: mwe — [mwe~ø] 'm' + 'we' (like 'mway'/'mweh' — BrE more monophthongal).
+    american: mwe — [mwe~ø] 'm' + 'we' (often 'mway').
+    australian: mwe — [mwe~ø] 'm' + 'we' (AusE between BrE/AmE).
 - glyph: 뮈
   consonant: ㅁ
   vowel: ㅟ
   block_type: A_RightBranch
   ipa: mwi
   tag: allowed
+  음역_eum-yeok:
+    british: mwi — [mwi] 'm' + 'wee' (like 'mwee').
+    american: 'mwi — [mwi] ''m'' + ''wee'' (same: ''mwee'').'
+    australian: mwi — [mwi] 'm' + 'wee' (similar).
 - glyph: 모
   consonant: ㅁ
   vowel: ㅗ
@@ -1308,12 +1607,20 @@ syllables:
   block_type: B_TopBranch
   ipa: mjo
   tag: allowed
+  음역_eum-yeok:
+    british: myo — m + yo (like 'myo')
+    american: myo — m + yo (like 'myo')
+    australian: myo — m + yo (like 'myo')
 - glyph: 뫄
   consonant: ㅁ
   vowel: ㅘ
   block_type: B_TopBranch
   ipa: mwa
   tag: allowed
+  음역_eum-yeok:
+    british: mwa — m + 'wa' (wah); like 'mwah' (m + wa)
+    american: mwa — m + 'wa' (wah); like 'mwah' (m + wa)
+    australian: mwa — m + 'wa' (wah); like 'mwah' (m + wa)
 - glyph: 무
   consonant: ㅁ
   vowel: ㅜ
@@ -1330,18 +1637,30 @@ syllables:
   block_type: C_BottomBranch
   ipa: mju
   tag: allowed
+  음역_eum-yeok:
+    british: myu — m + yu (like 'mew')
+    american: myu — m + yu (like 'mew')
+    australian: myu — m + yu (like 'mew')
 - glyph: 뭐
   consonant: ㅁ
   vowel: ㅝ
   block_type: C_BottomBranch
   ipa: mwʌ
   tag: allowed
+  음역_eum-yeok:
+    british: mwo — m + 'wo' (wuh); like 'mwuh' (m + 'wonder'-like vowel)
+    american: mwo — m + 'wo' (wuh); like 'mwuh' (m + 'wonder'-like vowel)
+    australian: mwo — m + 'wo' (wuh); like 'mwuh' (m + 'wonder'-like vowel)
 - glyph: 뭬
   consonant: ㅁ
   vowel: ㅞ
   block_type: C_BottomBranch
   ipa: mwe
   tag: allowed
+  음역_eum-yeok:
+    british: 'mwe — [mwe] ''m'' + ''weh'' (short ''e'' sound: ''mweh'').'
+    american: 'mwe — [mwe] ''m'' + ''way'' (slightly diphthongal: ''mway'').'
+    australian: mwe — [mwe] 'm' + 'weh/way' (AusE between).
 - glyph: 므
   consonant: ㅁ
   vowel: ㅡ
@@ -1374,6 +1693,10 @@ syllables:
   block_type: A_RightBranch
   ipa: pja
   tag: allowed
+  음역_eum-yeok:
+    british: bya — b + ya (like 'b' in 'boy' + 'ya')
+    american: bya — b + ya (like 'b' in 'boy' + 'ya')
+    australian: bya — b + ya (like 'b' in 'boy' + 'ya')
 - glyph: 버
   consonant: ㅂ
   vowel: ㅓ
@@ -1390,6 +1713,10 @@ syllables:
   block_type: A_RightBranch
   ipa: pjʌ
   tag: allowed
+  음역_eum-yeok:
+    british: byeo — b + yeo ('b' + 'yuh')
+    american: byeo — b + yeo ('b' + 'yuh')
+    australian: byeo — b + yeo ('b' + 'yuh')
 - glyph: 비
   consonant: ㅂ
   vowel: ㅣ
@@ -1426,24 +1753,40 @@ syllables:
   block_type: A_RightBranch
   ipa: pje
   tag: allowed
+  음역_eum-yeok:
+    british: 'byeah — like ''b'' in ''boy'' + ''ye'' in ''yes'' (soft p/b sound: ''byeh'')'
+    american: byeh — like 'b' in 'boy' + 'ye' in 'yes' (unaspirated, slightly between b and p)
+    australian: byeh — like 'b' in 'boy' + 'ye' in 'yes' (soft b + y-glide)
 - glyph: 봬
   consonant: ㅂ
   vowel: ㅙ
   block_type: A_RightBranch
   ipa: pwɛ
   tag: allowed
+  음역_eum-yeok:
+    british: bwae — [pwɛ] 'b/p' + 'wae' (like 'bweh' — initial is an unaspirated p/b sound; BrE short).
+    american: bwae — [pwɛ] 'b/p' + 'wae' (may be heard as 'bway').
+    australian: bwae — [pwɛ] 'b/p' + 'wae' (similar across dialects).
 - glyph: 뵈
   consonant: ㅂ
   vowel: ㅚ
   block_type: A_RightBranch
   ipa: pwe~ø
   tag: allowed
+  음역_eum-yeok:
+    british: bwe — [pwe~ø] 'b/p' + 'we' (like 'bway'/'bweh' — BrE often monophthongal).
+    american: bwe — [pwe~ø] 'b/p' + 'we' (often 'bway').
+    australian: bwe — [pwe~ø] 'b/p' + 'we' (AusE between).
 - glyph: 뷔
   consonant: ㅂ
   vowel: ㅟ
   block_type: A_RightBranch
   ipa: pwi
   tag: allowed
+  음역_eum-yeok:
+    british: bwi — [pwi] 'b/p' + 'wee' (like 'bwee').
+    american: 'bwi — [pwi] ''b/p'' + ''wee'' (same: ''bwee'').'
+    australian: bwi — [pwi] 'b/p' + 'wee' (similar).
 - glyph: 보
   consonant: ㅂ
   vowel: ㅗ
@@ -1460,12 +1803,20 @@ syllables:
   block_type: B_TopBranch
   ipa: pjo
   tag: allowed
+  음역_eum-yeok:
+    british: byo — b + yo (like 'byo')
+    american: byo — b + yo (like 'byo')
+    australian: byo — b + yo (like 'byo')
 - glyph: 봐
   consonant: ㅂ
   vowel: ㅘ
   block_type: B_TopBranch
   ipa: pwa
   tag: allowed
+  음역_eum-yeok:
+    british: bwa — b + 'wa' (wah); like 'bwah' (light b)
+    american: bwa — b + 'wa' (wah); like 'bwah' (light b)
+    australian: bwa — b + 'wa' (wah); like 'bwah' (light b)
 - glyph: 부
   consonant: ㅂ
   vowel: ㅜ
@@ -1482,18 +1833,30 @@ syllables:
   block_type: C_BottomBranch
   ipa: pju
   tag: allowed
+  음역_eum-yeok:
+    british: byu — b + yu (like 'beauty' start 'byoo')
+    american: byu — b + yu (like 'beauty' start 'byoo')
+    australian: byu — b + yu (like 'beauty' start 'byoo')
 - glyph: 붜
   consonant: ㅂ
   vowel: ㅝ
   block_type: C_BottomBranch
   ipa: pwʌ
   tag: allowed
+  음역_eum-yeok:
+    british: bwo — b + 'wo' (wuh); like 'bwuh'
+    american: bwo — b + 'wo' (wuh); like 'bwuh'
+    australian: bwo — b + 'wo' (wuh); like 'bwuh'
 - glyph: 붸
   consonant: ㅂ
   vowel: ㅞ
   block_type: C_BottomBranch
   ipa: pwe
   tag: allowed
+  음역_eum-yeok:
+    british: 'bwe — [pwe] ''b/p'' + ''weh'' (short ''e'': ''bweh'').'
+    american: bwe — [pwe] 'b/p' + 'way' (may be 'bway').
+    australian: bwe — [pwe] 'b/p' + 'weh/way' (AusE between).
 - glyph: 브
   consonant: ㅂ
   vowel: ㅡ
@@ -1663,6 +2026,10 @@ syllables:
   block_type: A_RightBranch
   ipa: pʰja
   tag: allowed
+  음역_eum-yeok:
+    british: phya (aspirated p + ya)
+    american: phya (aspirated p + ya)
+    australian: phya (aspirated p + ya)
 - glyph: 퍼
   consonant: ㅍ
   vowel: ㅓ
@@ -1679,6 +2046,10 @@ syllables:
   block_type: A_RightBranch
   ipa: pʰjʌ
   tag: allowed
+  음역_eum-yeok:
+    british: phyeo (aspirated p + yeo)
+    american: phyeo (aspirated p + yeo)
+    australian: phyeo (aspirated p + yeo)
 - glyph: 피
   consonant: ㅍ
   vowel: ㅣ
@@ -1715,24 +2086,40 @@ syllables:
   block_type: A_RightBranch
   ipa: pʰje
   tag: allowed
+  음역_eum-yeok:
+    british: phye (aspirated p + ye)
+    american: phye (aspirated p + ye)
+    australian: phye (aspirated p + ye)
 - glyph: 퐤
   consonant: ㅍ
   vowel: ㅙ
   block_type: A_RightBranch
   ipa: pʰwɛ
   tag: allowed
+  음역_eum-yeok:
+    british: pwae — [pʰwɛ] aspirated 'p' + 'wae' ('pweh' — short).
+    american: pwae — [pʰwɛ] aspirated 'p' + 'wae' (may be 'pway').
+    australian: pwae — [pʰwɛ] aspirated 'p' + 'wae' (similar).
 - glyph: 푀
   consonant: ㅍ
   vowel: ㅚ
   block_type: A_RightBranch
   ipa: pʰwe~ø
   tag: allowed
+  음역_eum-yeok:
+    british: pwe — [pʰwe~ø] aspirated 'p' + 'we' (like 'pway'/'pweh').
+    american: pwe — [pʰwe~ø] aspirated 'p' + 'we' (often 'pway').
+    australian: pwe — [pʰwe~ø] aspirated 'p' + 'we' (AusE between).
 - glyph: 퓌
   consonant: ㅍ
   vowel: ㅟ
   block_type: A_RightBranch
   ipa: pʰwi
   tag: allowed
+  음역_eum-yeok:
+    british: pwi — [pʰwi] aspirated 'p' + 'wee' (like 'pwee').
+    american: pwi — [pʰwi] aspirated 'p' + 'wee' (same).
+    australian: pwi — [pʰwi] aspirated 'p' + 'wee' (similar).
 - glyph: 포
   consonant: ㅍ
   vowel: ㅗ
@@ -1749,12 +2136,20 @@ syllables:
   block_type: B_TopBranch
   ipa: pʰjo
   tag: allowed
+  음역_eum-yeok:
+    british: phyo (aspirated p + yo)
+    american: phyo (aspirated p + yo)
+    australian: phyo (aspirated p + yo)
 - glyph: 퐈
   consonant: ㅍ
   vowel: ㅘ
   block_type: B_TopBranch
   ipa: pʰwa
   tag: allowed
+  음역_eum-yeok:
+    british: pwa (aspirated) — p + 'wa' (wah); like 'pwah' with a strong puff on p
+    american: pwa (aspirated) — p + 'wa' (wah); like 'pwah' with a strong puff on p
+    australian: pwa (aspirated) — p + 'wa' (wah); like 'pwah' with a strong puff on p
 - glyph: 푸
   consonant: ㅍ
   vowel: ㅜ
@@ -1771,18 +2166,30 @@ syllables:
   block_type: C_BottomBranch
   ipa: pʰju
   tag: allowed
+  음역_eum-yeok:
+    british: phyu (aspirated p + yu)
+    american: phyu (aspirated p + yu)
+    australian: phyu (aspirated p + yu)
 - glyph: 풔
   consonant: ㅍ
   vowel: ㅝ
   block_type: C_BottomBranch
   ipa: pʰwʌ
   tag: allowed
+  음역_eum-yeok:
+    british: pwo (aspirated) — p + 'wo' (wuh); like 'pwuh' with a strong puff on p
+    american: pwo (aspirated) — p + 'wo' (wuh); like 'pwuh' with a strong puff on p
+    australian: pwo (aspirated) — p + 'wo' (wuh); like 'pwuh' with a strong puff on p
 - glyph: 풰
   consonant: ㅍ
   vowel: ㅞ
   block_type: C_BottomBranch
   ipa: pʰwe
   tag: allowed
+  음역_eum-yeok:
+    british: pwe — [pʰwe] aspirated 'p' + 'weh' (short).
+    american: pwe — [pʰwe] aspirated 'p' + 'way' (slight diphthong for some).
+    australian: pwe — [pʰwe] aspirated 'p' + 'weh/way' (AusE between).
 - glyph: 프
   consonant: ㅍ
   vowel: ㅡ
@@ -1815,6 +2222,10 @@ syllables:
   block_type: A_RightBranch
   ipa: sja
   tag: allowed
+  음역_eum-yeok:
+    british: sha — sh + a (like 'sh' in 'she' + 'ah')
+    american: sha — sh + a (like 'sh' in 'she' + 'ah')
+    australian: sha — sh + a (like 'sh' in 'she' + 'ah')
 - glyph: 서
   consonant: ㅅ
   vowel: ㅓ
@@ -1831,6 +2242,10 @@ syllables:
   block_type: A_RightBranch
   ipa: sjʌ
   tag: allowed
+  음역_eum-yeok:
+    british: sheo — sh + yeo ('sh' + 'yuh', like 'shuh')
+    american: sheo — sh + yeo ('sh' + 'yuh', like 'shuh')
+    australian: sheo — sh + yeo ('sh' + 'yuh', like 'shuh')
 - glyph: 시
   consonant: ㅅ
   vowel: ㅣ
@@ -1867,24 +2282,40 @@ syllables:
   block_type: A_RightBranch
   ipa: sje
   tag: allowed
+  음역_eum-yeok:
+    british: syeh (≈ shyeh) — like 's' + 'ye' in 'yes'; often sounds slightly like 'sh' + 'ye' to English ears
+    american: syeh (≈ shyeh) — like 's' in 'see' + 'ye' in 'yes' (may sound like 'shye')
+    australian: syeh (≈ shyeh) — s + y-glide + 'eh' (frequently heard as 'shye')
 - glyph: 쇄
   consonant: ㅅ
   vowel: ㅙ
   block_type: A_RightBranch
   ipa: swɛ
   tag: allowed
+  음역_eum-yeok:
+    british: swae — [swɛ] 's' + 'wae' (like 'sweh' — BrE short).
+    american: swae — [swɛ] 's' + 'wae' (may be 'sway' for some).
+    australian: swae — [swɛ] 's' + 'wae' (similar).
 - glyph: 쇠
   consonant: ㅅ
   vowel: ㅚ
   block_type: A_RightBranch
   ipa: swe~ø
   tag: allowed
+  음역_eum-yeok:
+    british: swe — [swe~ø] 's' + 'we' (like 'sway'/'sweh' — BrE often monophthongal).
+    american: swe — [swe~ø] 's' + 'we' (often 'sway').
+    australian: swe — [swe~ø] 's' + 'we' (AusE between).
 - glyph: 쉬
   consonant: ㅅ
   vowel: ㅟ
   block_type: A_RightBranch
   ipa: swi
   tag: allowed
+  음역_eum-yeok:
+    british: swi — [swi] 's' + 'wee' (like 'swee' — 's' + 'we' in 'sweet').
+    american: swi — [swi] 's' + 'wee' (same).
+    australian: swi — [swi] 's' + 'wee' (similar).
 - glyph: 소
   consonant: ㅅ
   vowel: ㅗ
@@ -1901,12 +2332,20 @@ syllables:
   block_type: B_TopBranch
   ipa: sjo
   tag: allowed
+  음역_eum-yeok:
+    british: sho — sh + o (like 'show')
+    american: sho — sh + o (like 'show')
+    australian: sho — sh + o (like 'show')
 - glyph: 솨
   consonant: ㅅ
   vowel: ㅘ
   block_type: B_TopBranch
   ipa: swa
   tag: allowed
+  음역_eum-yeok:
+    british: swa — s + 'wa' (wah); like 'swah' (as in 'swan' without the n)
+    american: swa — s + 'wa' (wah); like 'swah' (as in 'swan' without the n)
+    australian: swa — s + 'wa' (wah); like 'swah' (as in 'swan' without the n)
 - glyph: 수
   consonant: ㅅ
   vowel: ㅜ
@@ -1923,18 +2362,30 @@ syllables:
   block_type: C_BottomBranch
   ipa: sju
   tag: allowed
+  음역_eum-yeok:
+    british: shu — sh + u (like 'shoe')
+    american: shu — sh + u (like 'shoe')
+    australian: shu — sh + u (like 'shoe')
 - glyph: 숴
   consonant: ㅅ
   vowel: ㅝ
   block_type: C_BottomBranch
   ipa: swʌ
   tag: allowed
+  음역_eum-yeok:
+    british: swo — s + 'wo' (wuh); like 'swuh'
+    american: swo — s + 'wo' (wuh); like 'swuh'
+    australian: swo — s + 'wo' (wuh); like 'swuh'
 - glyph: 쉐
   consonant: ㅅ
   vowel: ㅞ
   block_type: C_BottomBranch
   ipa: swe
   tag: allowed
+  음역_eum-yeok:
+    british: swe — [swe] 's' + 'weh' (short 'e' quality).
+    american: swe — [swe] 's' + 'way' (may sound slightly diphthongal).
+    australian: swe — [swe] 's' + 'weh/way' (AusE between).
 - glyph: 스
   consonant: ㅅ
   vowel: ㅡ
@@ -2103,6 +2554,10 @@ syllables:
   block_type: A_RightBranch
   ipa: ∅ / ŋja
   tag: allowed
+  음역_eum-yeok:
+    british: ya — silent initial + ya (just 'ya')
+    american: ya — silent initial + ya (just 'ya')
+    australian: ya — silent initial + ya (just 'ya')
 - glyph: 어
   consonant: ㅇ
   vowel: ㅓ
@@ -2119,6 +2574,10 @@ syllables:
   block_type: A_RightBranch
   ipa: ∅ / ŋjʌ
   tag: allowed
+  음역_eum-yeok:
+    british: yeo — silent initial + yeo ('yuh')
+    american: yeo — silent initial + yeo ('yuh')
+    australian: yeo — silent initial + yeo ('yuh')
 - glyph: 이
   consonant: ㅇ
   vowel: ㅣ
@@ -2149,30 +2608,58 @@ syllables:
     british: 'eh — ㅇ (initial): silent + ㅔ: like e in ''set'''
     american: 'eh — ㅇ (initial): silent + ㅔ: like e in ''set'''
     australian: 'eh — ㅇ (initial): silent + ㅔ: like e in ''set'''
+- glyph: 얘
+  consonant: ㅇ
+  vowel: ㅒ
+  block_type: A_RightBranch
+  ipa: ∅ / ŋjɛ
+  tag: allowed
+  음역_eum-yeok:
+    british: yae — like 'ye' in 'yes' (short e), initial ㅇ is silent
+    american: yae — like 'ye' in 'yes' (short e), initial ㅇ is silent
+    australian: yae — like 'ye' in 'yes' (short e), initial ㅇ is silent
 - glyph: 예
   consonant: ㅇ
   vowel: ㅖ
   block_type: A_RightBranch
   ipa: ∅ / ŋje
   tag: allowed
+  음역_eum-yeok:
+    british: yeh — like 'ye' in 'yes' (just the 'y' glide + 'eh')
+    american: yeh — like 'ye' in 'yes' (simple y + e sound)
+    australian: yeh — like 'ye' in 'yes' (clear y-glide then short e)
 - glyph: 왜
   consonant: ㅇ
   vowel: ㅙ
   block_type: A_RightBranch
   ipa: ∅ / ŋwɛ
   tag: allowed
+  음역_eum-yeok:
+    british: w + short e as in wet → 'weh' (like the start of 'wedding')
+    american: w + short e as in wet → 'weh' (like the start of 'wedding')
+    australian: w + short e as in wet → 'weh' (like the start of 'wedding')
 - glyph: 외
   consonant: ㅇ
   vowel: ㅚ
   block_type: A_RightBranch
   ipa: ∅ / ŋwe~ø
   tag: allowed
+  음역_eum-yeok:
+    british: often pronounced like 'weh' too; between 'weh' and 'way' — think 'way' without the long diphthong, slightly rounded
+    american: often pronounced like 'weh' too; between 'weh' and 'way' — think 'way' without the long diphthong, slightly
+      rounded
+    australian: often pronounced like 'weh' too; between 'weh' and 'way' — think 'way' without the long diphthong, slightly
+      rounded
 - glyph: 위
   consonant: ㅇ
   vowel: ㅟ
   block_type: A_RightBranch
   ipa: ∅ / ŋwi
   tag: allowed
+  음역_eum-yeok:
+    british: w + ee as in week → 'wee' (like the pronoun we or the start of 'week')
+    american: w + ee as in week → 'wee' (like the pronoun we or the start of 'week')
+    australian: w + ee as in week → 'wee' (like the pronoun we or the start of 'week')
 - glyph: 오
   consonant: ㅇ
   vowel: ㅗ
@@ -2189,12 +2676,20 @@ syllables:
   block_type: B_TopBranch
   ipa: ∅ / ŋjo
   tag: allowed
+  음역_eum-yeok:
+    british: yo — silent initial + yo (like 'yo')
+    american: yo — silent initial + yo (like 'yo')
+    australian: yo — silent initial + yo (like 'yo')
 - glyph: 와
   consonant: ㅇ
   vowel: ㅘ
   block_type: B_TopBranch
   ipa: ∅ / ŋwa
   tag: allowed
+  음역_eum-yeok:
+    british: wa — (ㅇ is silent) 'wa' as in 'want' or 'water' (no initial consonant)
+    american: wa — (ㅇ is silent) 'wa' as in 'want' or 'water' (no initial consonant)
+    australian: wa — (ㅇ is silent) 'wa' as in 'want' or 'water' (no initial consonant)
 - glyph: 우
   consonant: ㅇ
   vowel: ㅜ
@@ -2211,18 +2706,30 @@ syllables:
   block_type: C_BottomBranch
   ipa: ∅ / ŋju
   tag: allowed
+  음역_eum-yeok:
+    british: yu — silent initial + yu (like 'you')
+    american: yu — silent initial + yu (like 'you')
+    australian: yu — silent initial + yu (like 'you')
 - glyph: 워
   consonant: ㅇ
   vowel: ㅝ
   block_type: C_BottomBranch
   ipa: ∅ / ŋwʌ
   tag: allowed
+  음역_eum-yeok:
+    british: wo — (ㅇ is silent) 'wo' as in 'wonder' (wuh)
+    american: wo — (ㅇ is silent) 'wo' as in 'wonder' (wuh)
+    australian: wo — (ㅇ is silent) 'wo' as in 'wonder' (wuh)
 - glyph: 웨
   consonant: ㅇ
   vowel: ㅞ
   block_type: C_BottomBranch
   ipa: ∅ / ŋwe
   tag: allowed
+  음역_eum-yeok:
+    british: w + short e as in wet → 'weh' (for many speakers almost identical to 왜)
+    american: w + short e as in wet → 'weh' (for many speakers almost identical to 왜)
+    australian: w + short e as in wet → 'weh' (for many speakers almost identical to 왜)
 - glyph: 으
   consonant: ㅇ
   vowel: ㅡ
@@ -2297,6 +2804,16 @@ syllables:
     british: 'jeh — ㅈ: unaspirated ''j'' + ㅔ: like e in ''set'''
     american: 'jeh — ㅈ: unaspirated ''j'' + ㅔ: like e in ''set'''
     australian: 'jeh — ㅈ: unaspirated ''j'' + ㅔ: like e in ''set'''
+- glyph: 쟤
+  consonant: ㅈ
+  vowel: ㅒ
+  block_type: A_RightBranch
+  ipa: tɕɛ
+  tag: allowed
+  음역_eum-yeok:
+    british: jae — like 'j' + short e (as in 'jet')
+    american: jae — like 'j' + short e (as in 'jet')
+    australian: jae — like 'j' + short e (as in 'jet')
 - glyph: 졔
   consonant: ㅈ
   vowel: ㅖ
@@ -2533,6 +3050,10 @@ syllables:
   block_type: A_RightBranch
   ipa: tɕʰja
   tag: allowed
+  음역_eum-yeok:
+    british: chya (aspirated ch + ya)
+    american: chya (aspirated ch + ya)
+    australian: chya (aspirated ch + ya)
 - glyph: 처
   consonant: ㅊ
   vowel: ㅓ
@@ -2549,6 +3070,10 @@ syllables:
   block_type: A_RightBranch
   ipa: tɕʰjʌ
   tag: allowed
+  음역_eum-yeok:
+    british: chyeo (aspirated ch + yeo)
+    american: chyeo (aspirated ch + yeo)
+    australian: chyeo (aspirated ch + yeo)
 - glyph: 치
   consonant: ㅊ
   vowel: ㅣ
@@ -2585,24 +3110,40 @@ syllables:
   block_type: A_RightBranch
   ipa: tɕʰje
   tag: allowed
+  음역_eum-yeok:
+    british: chye (aspirated ch + ye)
+    american: chye (aspirated ch + ye)
+    australian: chye (aspirated ch + ye)
 - glyph: 쵀
   consonant: ㅊ
   vowel: ㅙ
   block_type: A_RightBranch
   ipa: tɕʰwɛ
   tag: allowed
+  음역_eum-yeok:
+    british: 'aspirated ch (strong puff) + wae: ''ch'' + ''weh'' → like ''chweh'' (short e)'
+    american: 'aspirated ch (strong puff) + wae: ''ch'' + ''weh'' → like ''chweh'' (short e)'
+    australian: 'aspirated ch (strong puff) + wae: ''ch'' + ''weh'' → like ''chweh'' (short e)'
 - glyph: 최
   consonant: ㅊ
   vowel: ㅚ
   block_type: A_RightBranch
   ipa: tɕʰwe~ø
   tag: allowed
+  음역_eum-yeok:
+    british: 'aspirated ch + oe: think ''ch'' + a rounded ''weh'' — often heard like ''chwe'' (not the English ''choi'')'
+    american: 'aspirated ch + oe: think ''ch'' + a rounded ''weh'' — often heard like ''chwe'' (not the English ''choi'')'
+    australian: 'aspirated ch + oe: think ''ch'' + a rounded ''weh'' — often heard like ''chwe'' (not the English ''choi'')'
 - glyph: 취
   consonant: ㅊ
   vowel: ㅟ
   block_type: A_RightBranch
   ipa: tɕʰwi
   tag: allowed
+  음역_eum-yeok:
+    british: 'aspirated ch + ee: ''ch'' + ''wee'' → ''chwee'' (like ''chewy'' but with one compact syllable)'
+    american: 'aspirated ch + ee: ''ch'' + ''wee'' → ''chwee'' (like ''chewy'' but with one compact syllable)'
+    australian: 'aspirated ch + ee: ''ch'' + ''wee'' → ''chwee'' (like ''chewy'' but with one compact syllable)'
 - glyph: 초
   consonant: ㅊ
   vowel: ㅗ
@@ -2619,12 +3160,20 @@ syllables:
   block_type: B_TopBranch
   ipa: tɕʰjo
   tag: allowed
+  음역_eum-yeok:
+    british: chyo (aspirated ch + yo)
+    american: chyo (aspirated ch + yo)
+    australian: chyo (aspirated ch + yo)
 - glyph: 촤
   consonant: ㅊ
   vowel: ㅘ
   block_type: B_TopBranch
   ipa: tɕʰwa
   tag: allowed
+  음역_eum-yeok:
+    british: chwa (aspirated) — ch + 'wa' (wah); like 'chwah' with a strong puff
+    american: chwa (aspirated) — ch + 'wa' (wah); like 'chwah' with a strong puff
+    australian: chwa (aspirated) — ch + 'wa' (wah); like 'chwah' with a strong puff
 - glyph: 추
   consonant: ㅊ
   vowel: ㅜ
@@ -2641,18 +3190,30 @@ syllables:
   block_type: C_BottomBranch
   ipa: tɕʰju
   tag: allowed
+  음역_eum-yeok:
+    british: chyu (aspirated ch + yu)
+    american: chyu (aspirated ch + yu)
+    australian: chyu (aspirated ch + yu)
 - glyph: 춰
   consonant: ㅊ
   vowel: ㅝ
   block_type: C_BottomBranch
   ipa: tɕʰwʌ
   tag: allowed
+  음역_eum-yeok:
+    british: chwo (aspirated) — ch + 'wo' (wuh); like 'chwuh' with a strong puff
+    american: chwo (aspirated) — ch + 'wo' (wuh); like 'chwuh' with a strong puff
+    australian: chwo (aspirated) — ch + 'wo' (wuh); like 'chwuh' with a strong puff
 - glyph: 췌
   consonant: ㅊ
   vowel: ㅞ
   block_type: C_BottomBranch
   ipa: tɕʰwe
   tag: allowed
+  음역_eum-yeok:
+    british: 'aspirated ch + we: ''ch'' + ''weh'' → ''chweh'' (short e, similar to 쵀/췌 distinction is small)'
+    american: 'aspirated ch + we: ''ch'' + ''weh'' → ''chweh'' (short e, similar to 쵀/췌 distinction is small)'
+    australian: 'aspirated ch + we: ''ch'' + ''weh'' → ''chweh'' (short e, similar to 쵀/췌 distinction is small)'
 - glyph: 츠
   consonant: ㅊ
   vowel: ㅡ

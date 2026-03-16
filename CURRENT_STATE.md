@@ -1,6 +1,6 @@
 code prompt
 
-Last Updated (UTC): 2026-03-16T04:43:00Z
+Last Updated (UTC): 2026-03-16T05:35:44Z
 
 
 Architecture & Separation of Concerns
@@ -108,6 +108,24 @@ Git
 - Also run manual UI validation on iPad/iPhone simulators and Android emulator after refactor.
 
 ## Latest Update (2026-03-16)
+- Updated stage labels to include numeric prefixes and added next stage label:
+  - `1) Let's start!`
+  - `2) More stems`
+  - `3) Brightened vowels`
+  - `4) More base consonants`
+  - `5) Y-vowels (1)` (label only, no implementation yet)
+  - `6) Y-vowels (2)` (label only, no implementation yet)
+- Split Y-vowel data tags in `vowels.yaml`:
+  - `ㅑ ㅕ ㅛ ㅠ` -> `teaching_stage: y_vowels_1`
+  - `ㅒ ㅖ` -> `teaching_stage: y_vowels_2`
+- Wired stage loading for split Y-vowels:
+  - Stage 5 (`5) Y-vowels (1)`) now includes teaching stages `[1,2,3,5]` where `5 -> y_vowels_1`.
+  - Stage 6 (`6) Y-vowels (2)`) now includes teaching stages `[1,2,3,5,6]` where `6 -> y_vowels_2`.
+  - `VowelYamlLoader` aliases updated:
+    - `5 -> y_vowels_1`
+    - `6 -> y_vowels_2`
+    - `7 -> special`
+- Updated stage-name-based tooltip check and stage-navigation test expectations to match numbered labels.
 - Added auto-updating file timestamp at top of this file:
   - `Last Updated (UTC): ...`
   - `scripts/run_everything.sh` now refreshes it on every run.
@@ -163,6 +181,18 @@ Git
     - every Stage 4 syllable (vowels in `1/2/brightened`, consonants in `base/aspirated`)
     - has viable TTS glyph format (single Hangul syllable block)
     - has `음역_eum-yeok` with non-empty `british`, `american`, `australian`.
+- `flutter test test/ui/hangul_presenter_stage_progression_test.dart`: PASS (after numbered stage labels + new stage label)
+- `flutter test integration_test/app_flow_test.dart --plain-name 'navigates stages from app bar controls' -d EE15640B-8124-4792-AA07-96EF86ACF676`: PASS (after numbered stage labels)
+- `flutter test test/infra/yaml_loader_test.dart test/ui/hangul_presenter_stage_progression_test.dart`: PASS (after split y-vowel stage wiring)
+- Added infra tests for full-stage data/backend validation:
+  - `test/infra/syllable_yaml_loader_test.dart`
+    - now checks highest configured stage scope (currently up to Stage 6 coverage: `1,2,brightened,y_vowels_1,y_vowels_2` with `base+aspirated` consonants)
+    - enforces viable Hangul glyph + non-empty `음역_eum-yeok` for all accents.
+  - `test/infra/tts_backend_client_live_test.dart`
+    - opt-in live backend call (`RUN_LIVE_TTS_TEST=1`) expecting non-empty synthesized bytes.
+- `flutter test test/infra/syllable_yaml_loader_test.dart test/infra/tts_backend_client_live_test.dart`: FAIL
+  - `Highest configured stage ...` caught missing data: `Missing 음역_eum-yeok for 캬`
+- `RUN_LIVE_TTS_TEST=1 flutter test test/infra/tts_backend_client_live_test.dart`: PASS
 
 ## Latest iOS Tooling Check (2026-03-16)
 - Updated iOS CocoaPods config:

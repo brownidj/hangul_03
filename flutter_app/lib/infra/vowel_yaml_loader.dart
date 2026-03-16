@@ -12,8 +12,11 @@ class VowelYamlLoader {
     2: 'modifier',
     3: 'brightened',
     4: 'compounds',
-    5: 'y_vowels',
-    6: 'special',
+    5: 'y_vowels_1',
+    6: 'y_vowels_2',
+    7: 'w_compounds_1',
+    8: 'w_compounds_2',
+    9: 'special',
   };
 
   Future<List<String>> loadCoreVowels() async {

@@ -16,13 +16,26 @@ void main() {
       await $.waitUntilVisible($('Play'));
       expect($('Play'), findsOneWidget);
 
+      await _moveToFirstStage($);
+      await $.waitUntilVisible($("1) Let's start!"));
+
       await $(AppBar).$(Icons.chevron_right).tap();
-      await $.waitUntilVisible($('More stems'));
+      await $.waitUntilVisible($('2) More stems'));
       await $(AppBar).$(Icons.chevron_right).tap();
-      await $.waitUntilVisible($('Brightened vowels'));
+      await $.waitUntilVisible($('3) Brightened vowels'));
 
       await $('Play').tap();
       await $.waitUntilVisible($('Repeat'));
     },
   );
+}
+
+Future<void> _moveToFirstStage(PatrolIntegrationTester $) async {
+  for (var i = 0; i < 6; i++) {
+    if (find.text("1) Let's start!").evaluate().isNotEmpty) {
+      return;
+    }
+    await $(AppBar).$(Icons.chevron_left).tap();
+    await $.pumpAndSettle();
+  }
 }

@@ -29,6 +29,30 @@ vowels:
     rr_sets:
       british:
         recommended: "as in 'goat'"
+  - glyph: "ㅑ"
+    stem_orientation: vertical
+    teaching_stage: y_vowels_1
+    rr_sets:
+      british:
+        recommended: "as in 'yank'"
+  - glyph: "ㅒ"
+    stem_orientation: vertical
+    teaching_stage: y_vowels_2
+    rr_sets:
+      british:
+        recommended: "as in 'yes'"
+  - glyph: "ㅘ"
+    stem_orientation: vertical
+    teaching_stage: w_compounds_1
+    rr_sets:
+      british:
+        recommended: "as in 'water'"
+  - glyph: "ㅙ"
+    stem_orientation: vertical
+    teaching_stage: w_compounds_2
+    rr_sets:
+      british:
+        recommended: "as in 'wet'"
 ''';
 
 const String _consonantsYaml = '''
@@ -102,6 +126,38 @@ void main() {
       'vertical',
     );
     expect(brightened, ['ㅐ']);
+  });
+
+  test('VowelYamlLoader maps stages 5 and 6 to split y-vowels', () async {
+    const loader = VowelYamlLoader();
+    final yVowels1 = loader.loadVowelsByTeachingStageAndOrientationFromString(
+      _vowelsYaml,
+      5,
+      'vertical',
+    );
+    final yVowels2 = loader.loadVowelsByTeachingStageAndOrientationFromString(
+      _vowelsYaml,
+      6,
+      'vertical',
+    );
+    expect(yVowels1, ['ㅑ']);
+    expect(yVowels2, ['ㅒ']);
+  });
+
+  test('VowelYamlLoader maps stages 7 and 8 to split w-compounds', () async {
+    const loader = VowelYamlLoader();
+    final wCompounds1 = loader.loadVowelsByTeachingStageAndOrientationFromString(
+      _vowelsYaml,
+      7,
+      'vertical',
+    );
+    final wCompounds2 = loader.loadVowelsByTeachingStageAndOrientationFromString(
+      _vowelsYaml,
+      8,
+      'vertical',
+    );
+    expect(wCompounds1, ['ㅘ']);
+    expect(wCompounds2, ['ㅙ']);
   });
 
   test('ConsonantYamlLoader returns only base consonants', () async {

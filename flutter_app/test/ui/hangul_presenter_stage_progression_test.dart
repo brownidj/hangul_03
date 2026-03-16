@@ -6,6 +6,12 @@ import 'helpers/hangul_presenter_stage_harness.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  Future<void> advanceStage(HangulPresenterStageHarness harness) async {
+    harness.presenter.onNextStage();
+    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(Duration.zero);
+  }
+
   test('Changing consonant resets stage navigation and play state', () async {
     final harness = HangulPresenterStageHarness(
       vertical: ['v1'],
@@ -42,7 +48,7 @@ void main() {
 
     await harness.loadControllers();
 
-    expect(harness.presenter.stageName, "Let's start!");
+    expect(harness.presenter.stageName, "1) Let's start!");
     expect(harness.verticalController.vowels, ['v1']);
     expect(harness.horizontalController.vowels, ['h1']);
 
@@ -50,7 +56,7 @@ void main() {
     await Future<void>.delayed(Duration.zero);
     await Future<void>.delayed(Duration.zero);
 
-    expect(harness.presenter.stageName, 'More stems');
+    expect(harness.presenter.stageName, '2) More stems');
     expect(harness.verticalController.vowels, ['v1', 'v2']);
     expect(harness.horizontalController.vowels, ['h1', 'h2']);
   });
@@ -80,7 +86,7 @@ void main() {
     await Future<void>.delayed(Duration.zero);
     await Future<void>.delayed(Duration.zero);
 
-    expect(harness.presenter.stageName, 'Brightened vowels');
+    expect(harness.presenter.stageName, '3) Brightened vowels');
     expect(harness.verticalController.vowels, ['v1', 'v2', 'vb']);
     expect(harness.horizontalController.vowels, ['h1', 'h2']);
 
@@ -120,7 +126,7 @@ void main() {
     await Future<void>.delayed(Duration.zero);
     await Future<void>.delayed(Duration.zero);
 
-    expect(harness.presenter.stageName, 'More base consonants');
+    expect(harness.presenter.stageName, '4) More base consonants');
     expect(harness.presenter.consonantGlyph, 'ㄱ');
 
     harness.presenter.onNextConsonant();
@@ -131,5 +137,90 @@ void main() {
     expect(harness.presenter.consonantGlyph, 'ㅌ');
     harness.presenter.onNextConsonant();
     expect(harness.presenter.consonantGlyph, 'ㅍ');
+  });
+
+  test('Stages progress through stage 8 with w-compounds wired', () async {
+    final harness = HangulPresenterStageHarness(
+      vertical: ['v1'],
+      horizontal: ['h1'],
+      verticalStage2: ['v2'],
+      horizontalStage2: ['h2'],
+      stage3Vertical: ['vb'],
+      stage3Horizontal: const [],
+      stage5Vertical: ['vy1'],
+      stage5Horizontal: ['hy1'],
+      stage6Vertical: ['vy2'],
+      stage6Horizontal: ['hy2'],
+      stage7Vertical: ['vw1'],
+      stage7Horizontal: ['hw1'],
+      stage8Vertical: ['vw2'],
+      stage8Horizontal: ['hw2'],
+      catalogEntries: {
+        SyllableCatalog.keyOf('ㄱ', 'v1'): 'A',
+        SyllableCatalog.keyOf('ㄱ', 'h1'): 'B',
+        SyllableCatalog.keyOf('ㄱ', 'v2'): 'C',
+        SyllableCatalog.keyOf('ㄱ', 'h2'): 'D',
+        SyllableCatalog.keyOf('ㄱ', 'vb'): 'E',
+        SyllableCatalog.keyOf('ㄱ', 'vy1'): 'F',
+        SyllableCatalog.keyOf('ㄱ', 'hy1'): 'G',
+        SyllableCatalog.keyOf('ㄱ', 'vy2'): 'H',
+        SyllableCatalog.keyOf('ㄱ', 'hy2'): 'I',
+        SyllableCatalog.keyOf('ㄱ', 'vw1'): 'J',
+        SyllableCatalog.keyOf('ㄱ', 'hw1'): 'K',
+        SyllableCatalog.keyOf('ㄱ', 'vw2'): 'L',
+        SyllableCatalog.keyOf('ㄱ', 'hw2'): 'M',
+      },
+    );
+
+    await harness.loadControllers();
+
+    expect(harness.presenter.stageName, "1) Let's start!");
+    expect(harness.presenter.stagePreviousEnabled, isFalse);
+    expect(harness.presenter.stageNextEnabled, isTrue);
+    expect(harness.verticalController.vowels, ['v1']);
+    expect(harness.horizontalController.vowels, ['h1']);
+
+    await advanceStage(harness);
+    expect(harness.presenter.stageName, '2) More stems');
+    expect(harness.verticalController.vowels, ['v1', 'v2']);
+    expect(harness.horizontalController.vowels, ['h1', 'h2']);
+
+    await advanceStage(harness);
+    expect(harness.presenter.stageName, '3) Brightened vowels');
+    expect(harness.verticalController.vowels, ['v1', 'v2', 'vb']);
+    expect(harness.horizontalController.vowels, ['h1', 'h2']);
+
+    await advanceStage(harness);
+    expect(harness.presenter.stageName, '4) More base consonants');
+    expect(harness.verticalController.vowels, ['v1', 'v2', 'vb']);
+    expect(harness.horizontalController.vowels, ['h1', 'h2']);
+
+    await advanceStage(harness);
+    expect(harness.presenter.stageName, '5) Y-vowels (1)');
+    expect(harness.verticalController.vowels, ['v1', 'v2', 'vb', 'vy1']);
+    expect(harness.horizontalController.vowels, ['h1', 'h2', 'hy1']);
+
+    await advanceStage(harness);
+    expect(harness.presenter.stageName, '6) Y-vowels (2)');
+    expect(harness.verticalController.vowels, ['v1', 'v2', 'vb', 'vy1', 'vy2']);
+    expect(harness.horizontalController.vowels, ['h1', 'h2', 'hy1', 'hy2']);
+
+    await advanceStage(harness);
+    expect(harness.presenter.stageName, '7) W-compounds (1)');
+    expect(harness.verticalController.vowels, ['v1', 'v2', 'vb', 'vy1', 'vy2', 'vw1']);
+    expect(harness.horizontalController.vowels, ['h1', 'h2', 'hy1', 'hy2', 'hw1']);
+
+    await advanceStage(harness);
+    expect(harness.presenter.stageName, '8) W-compounds (2)');
+    expect(harness.presenter.stagePreviousEnabled, isTrue);
+    expect(harness.presenter.stageNextEnabled, isFalse);
+    expect(
+      harness.verticalController.vowels,
+      ['v1', 'v2', 'vb', 'vy1', 'vy2', 'vw1', 'vw2'],
+    );
+    expect(
+      harness.horizontalController.vowels,
+      ['h1', 'h2', 'hy1', 'hy2', 'hw1', 'hw2'],
+    );
   });
 }

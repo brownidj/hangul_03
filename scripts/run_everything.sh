@@ -10,6 +10,9 @@ IOS_INTEGRATION_DEVICE_FAMILY="${IOS_INTEGRATION_DEVICE_FAMILY:-iPad}"
 PATROL_TARGET="${PATROL_TARGET:-patrol_test/smoke_test.dart}"
 INTEGRATION_TARGET="${INTEGRATION_TARGET:-integration_test/app_flow_test.dart}"
 PATROL_DEVICES_TIMEOUT_SECONDS="${PATROL_DEVICES_TIMEOUT_SECONDS:-15}"
+HIGHEST_STAGE_TEST_TARGET="${HIGHEST_STAGE_TEST_TARGET:-test/ui/hangul_presenter_stage_progression_test.dart}"
+LIVE_TTS_TEST_TARGET="${LIVE_TTS_TEST_TARGET:-test/infra/tts_backend_client_live_test.dart}"
+RUN_LIVE_TTS_TEST="${RUN_LIVE_TTS_TEST:-0}"
 
 require_command() {
   local cmd="$1"
@@ -174,6 +177,27 @@ run_step "flutter clean" flutter clean
 run_step "flutter pub get" flutter pub get
 run_step "pod install" bash -lc 'cd ios && pod install'
 run_step "flutter test" flutter test
+if [[ -f "$HIGHEST_STAGE_TEST_TARGET" ]]; then
+  run_step "highest stage progression test (${HIGHEST_STAGE_TEST_TARGET})" \
+    flutter test "$HIGHEST_STAGE_TEST_TARGET" \
+      --plain-name "Stages progress through stage 8 with w-compounds wired"
+else
+  printf '\n==> skipping highest stage progression test (missing %s)\n' \
+    "$HIGHEST_STAGE_TEST_TARGET"
+fi
+
+if [[ "$RUN_LIVE_TTS_TEST" == "1" ]]; then
+  if [[ -f "$LIVE_TTS_TEST_TARGET" ]]; then
+    run_step "live backend TTS test (${LIVE_TTS_TEST_TARGET})" \
+      env RUN_LIVE_TTS_TEST=1 flutter test "$LIVE_TTS_TEST_TARGET"
+  else
+    printf '\n==> skipping live backend TTS test (missing %s)\n' \
+      "$LIVE_TTS_TEST_TARGET"
+  fi
+else
+  printf '\n==> skipping live backend TTS test (set RUN_LIVE_TTS_TEST=1 to enable)\n'
+fi
+
 if [[ -f "$INTEGRATION_TARGET" ]]; then
   require_command adb
   require_command xcrun

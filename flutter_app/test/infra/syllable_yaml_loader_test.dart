@@ -87,51 +87,60 @@ void main() {
     }
   });
 
-  test('Stage 4 syllables have viable TTS glyphs and 음역_eum-yeok accents', () {
+  test(
+      'Highest configured stage syllables have viable TTS glyphs and 음역_eum-yeok accents',
+      () {
     final String vowelsYaml = File('assets/data/vowels.yaml').readAsStringSync();
     final String consonantsYaml =
         File('assets/data/consonants.yaml').readAsStringSync();
     final String syllablesYaml =
         File('assets/data/syllables.yaml').readAsStringSync();
 
+    const Set<String> highestStageVowelTags = {
+      '1',
+      '2',
+      'brightened',
+      'y_vowels_1',
+      'y_vowels_2',
+    };
+    const Set<String> highestStageConsonantTags = {'base', 'aspirated'};
+
     final YamlMap vowelsDoc = loadYaml(vowelsYaml) as YamlMap;
     final YamlList vowels = vowelsDoc['vowels'] as YamlList;
-    final Set<String> stage4Vowels = {
+    final Set<String> highestStageVowels = {
       for (final entry in vowels)
         if (entry is YamlMap &&
-            {
-              '1',
-              '2',
-              'brightened',
-            }.contains((entry['teaching_stage'] ?? '').toString()))
+            highestStageVowelTags
+                .contains((entry['teaching_stage'] ?? '').toString()))
           (entry['glyph'] ?? '').toString(),
     }..remove('');
 
     final YamlMap consonantsDoc = loadYaml(consonantsYaml) as YamlMap;
     final YamlList consonants = consonantsDoc['consonants'] as YamlList;
-    final Set<String> stage4Consonants = {
+    final Set<String> highestStageConsonants = {
       for (final entry in consonants)
         if (entry is YamlMap &&
-            {'base', 'aspirated'}
+            highestStageConsonantTags
                 .contains((entry['teaching_stage'] ?? '').toString()))
           (entry['glyph'] ?? '').toString(),
     }..remove('');
 
     final YamlMap syllableDoc = loadYaml(syllablesYaml) as YamlMap;
     final YamlList syllables = syllableDoc['syllables'] as YamlList;
-    final List<YamlMap> stage4Entries = [];
+    final List<YamlMap> highestStageEntries = [];
     for (final entry in syllables) {
       final YamlMap syllable = entry as YamlMap;
       final String consonant = (syllable['consonant'] ?? '').toString();
       final String vowel = (syllable['vowel'] ?? '').toString();
-      if (stage4Consonants.contains(consonant) && stage4Vowels.contains(vowel)) {
-        stage4Entries.add(syllable);
+      if (highestStageConsonants.contains(consonant) &&
+          highestStageVowels.contains(vowel)) {
+        highestStageEntries.add(syllable);
       }
     }
 
-    expect(stage4Entries, isNotEmpty);
+    expect(highestStageEntries, isNotEmpty);
     final RegExp hangulSyllable = RegExp(r'^[\uAC00-\uD7A3]$');
-    for (final YamlMap syllable in stage4Entries) {
+    for (final YamlMap syllable in highestStageEntries) {
       final String glyph = (syllable['glyph'] ?? '').toString();
       expect(glyph, isNotEmpty, reason: 'Missing glyph for $syllable');
       expect(
