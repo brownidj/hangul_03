@@ -1,0 +1,80 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+
+import 'package:hangul_02/composition_root.dart';
+
+void main() {
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('launches from splash and shows main learning controls',
+      (tester) async {
+    await tester.pumpWidget(const HangulApp());
+
+    expect(find.text('Start'), findsOneWidget);
+
+    await tester.tap(find.text('Start'));
+    await tester.pump();
+
+    await _pumpUntilFound(
+      tester,
+      find.byKey(const Key('controls_row')),
+      timeout: const Duration(seconds: 15),
+    );
+
+    expect(find.text('Play'), findsOneWidget);
+    expect(find.byType(AppBar), findsOneWidget);
+  });
+
+  testWidgets('navigates stages from app bar controls', (tester) async {
+    await tester.pumpWidget(const HangulApp());
+    await tester.tap(find.text('Start'));
+    await tester.pump();
+
+    await _pumpUntilFound(
+      tester,
+      find.byKey(const Key('controls_row')),
+      timeout: const Duration(seconds: 15),
+    );
+
+    final Finder appBar = find.byType(AppBar);
+    final Finder nextStageButton = find.descendant(
+      of: appBar,
+      matching: find.widgetWithIcon(FilledButton, Icons.chevron_right),
+    );
+    final Finder previousStageButton = find.descendant(
+      of: appBar,
+      matching: find.widgetWithIcon(FilledButton, Icons.chevron_left),
+    );
+
+    expect(find.text("Let's start!"), findsOneWidget);
+    expect(nextStageButton, findsOneWidget);
+    expect(previousStageButton, findsOneWidget);
+
+    await tester.tap(nextStageButton);
+    await tester.pumpAndSettle();
+    expect(find.text('More stems'), findsOneWidget);
+
+    await tester.tap(previousStageButton);
+    await tester.pumpAndSettle();
+    expect(find.text("Let's start!"), findsOneWidget);
+  });
+}
+
+Future<void> _pumpUntilFound(
+  WidgetTester tester,
+  Finder finder, {
+  Duration timeout = const Duration(seconds: 10),
+  Duration step = const Duration(milliseconds: 100),
+}) async {
+  final DateTime deadline = DateTime.now().add(timeout);
+  while (DateTime.now().isBefore(deadline)) {
+    await tester.pump(step);
+    if (finder.evaluate().isNotEmpty) {
+      return;
+    }
+  }
+  throw TestFailure(
+    'Timed out after ${timeout.inSeconds}s waiting for ${finder.description}.',
+  );
+}

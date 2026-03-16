@@ -1,0 +1,106 @@
+code prompt
+
+
+Architecture & Separation of Concerns
+• main.py or main.dart must not contain any wiring, domain logic, and infrastructure.
+• Keep UI wiring, domain logic, and infrastructure separated. Domain must not import infra or UI.
+• Prefer thin orchestrators and small, focused services. Use explicit service helpers for UI side effects.
+• Avoid direct dialog/widget mutations across layers; use adapters/services (e.g., CategoryManagerUIService, AddEditStateService).
+• Keep init/builders as composition roots; do not leak logic into UI builders.
+• Prefer explicit dependencies via small dataclasses/services rather than hidden attribute reach‑through.
+
+Readability & Maintainability
+• Use clear, short functions with single responsibility. Extract helpers when logic grows.
+• Avoid getattr/duck typing in production flow unless truly necessary; prefer adapters/registries.
+• Write defensive UI code (best‑effort; never crash), but keep error handling narrow and intentional.
+• Keep naming consistent with existing patterns: *Service, *Controller, *Coordinator, *Effects, *Rules.
+• Always add explicit error types in try/catch.
+
+File Size Constraint
+• Keep each file under 350 lines. If a file approaches 300, split it into focused modules.
+• make a script to do this at regular intervals (this is mine for dart/flutter apps), along the lines of:
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="${1:-flutter_app}"
+
+if ! command -v rg >/dev/null 2>&1; then
+echo "rg (ripgrep) is required." >&2
+exit 1
+fi
+
+rg --files "$ROOT_DIR" \
+| rg -v "^${ROOT_DIR}/assets/" \
+| rg -v "^${ROOT_DIR}/pubspec.lock$" \
+| rg -v "^${ROOT_DIR}/ios/" \
+| rg -v "^${ROOT_DIR}/windows/" \
+| rg -v "^${ROOT_DIR}/linux/" \
+| rg -v "^${ROOT_DIR}/macos/" \
+| xargs wc -l \
+| awk '$2 != "total" && $1 > 400 {print $1, $2; found=1} END{exit found?1:0}'
+
+```
+but adjusted for the local project.
+
+Testing & Refactors
+• Always consider adding new tests, even small ones, and always make appropriate suggestions.
+• Add small pure tests for new services/helpers when behavior might regress.
+• Preserve behavior; refactors should be test‑driven and avoid hidden side effects.
+• Add flutter integration tests to test the UI, especially for IOS
+• Consider using Patrol for Android UI tests
+• Remind me to run tests when appropriate.
+• Remind me to run manual tests when appropriate.
+
+Coding Style
+• Prefer explicit imports. Avoid large inline logic inside UI event handlers.
+• Keep log noise low; log failures only in hot paths.
+
+Output
+• Make changes in one pass; keep diffs minimal and focused.
+• Maintain a CURRRENT_STATE.md file that contains this prompt at the top of the file, then the state of the code base architecture, then a report of running any tests.
+
+Debugging
+• Add a debugging code system that allows all debug code to be turned off.
+• When debug code is added, make sure it complies with this prerequisite.
+
+Git
+• Remind me to Commit and Push when appropriate
+• Before doing large-scale refactoring, remind me to change to a refactoring branch
+
+
+## Architecture State
+- `flutter_app/lib/main.dart` is a thin entrypoint (`runApp` only).
+- Composition/wiring currently lives in `flutter_app/lib/composition_root.dart`, where controllers/services/effects are assembled and passed to UI.
+- Domain layer resides in `flutter_app/lib/domain/*` and does not import UI/infra.
+- UI logic is organized around presenter/controller/coordinator patterns in `flutter_app/lib/ui/*`.
+- Infra concerns are in `flutter_app/lib/infra/*` (YAML loaders, settings persistence, audio/tts clients, debug logger/flags).
+- Android-only Patrol harness is configured through:
+  - `flutter_app/patrol_test/smoke_test.dart`
+  - `flutter_app/android/app/src/androidTest/java/com/example/hangul_02/MainActivityTest.java`
+  - `flutter_app/android/app/build.gradle.kts`
+
+## Guardrails Added
+- Consolidated guardrails into `scripts/check_file_sizes.sh`:
+  - max file size (`MAX_FILE_SIZE_KB`, default `400`)
+  - max lines per source-like file (`MAX_LINES`, default `300`)
+- Added run step in `scripts/run_everything.sh`:
+  - `./scripts/check_file_sizes.sh flutter_app`
+- Debug logging can now be fully disabled by default via:
+  - `AudioDebugFlags.logsEnabled` (`HANGUL_DEBUG_LOGS`, default `false`)
+  - `AudioDebugLogger` now logs only when `kDebugMode && logsEnabled`.
+
+## Latest Check/Test Report (2026-03-16)
+- `./scripts/check_file_sizes.sh flutter_app`:
+  - FAIL
+  - `LINES 341 flutter_app/lib/ui/presenters/hangul_presenter.dart`
+  - `LINES 310 flutter_app/test/ui/hangul_presenter_stages_test.dart`
+- `./scripts/run_everything.sh`:
+  - FAIL fast at line-count guard due to the two files above.
+
+## Recommended Next Actions
+- Split `hangul_presenter.dart` into smaller focused modules/services to satisfy the 300-line rule while preserving behavior.
+- Split `hangul_presenter_stages_test.dart` into scenario-focused test files.
+- Re-run:
+  - `./scripts/run_everything.sh`
+- Also run manual UI validation on iPad/iPhone simulators and Android emulator after refactor.

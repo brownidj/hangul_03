@@ -7,18 +7,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e30c4343-85d7-4d91-97c5-465f4970e188" name="Changes" comment="Prior to adding chevrons to the panels">
-      <change beforePath="$PROJECT_DIR$/.idea/libraries/Dart_Packages.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/libraries/Dart_Packages.xml" afterDir="false" />
+    <list default="true" id="e30c4343-85d7-4d91-97c5-465f4970e188" name="Changes" comment="Added the 음역_eum-yeok for 'More stems'">
+      <change afterPath="$PROJECT_DIR$/scripts/run_everything.sh" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/assets/data/syllables.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/assets/data/syllables.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/infra/syllable_yaml_loader.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/infra/syllable_yaml_loader.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/controllers/pronunciation_hint_controller.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/controllers/pronunciation_hint_controller.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_pronunciation_hints.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_pronunciation_hints.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/panel_palette.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/panel_palette.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/presenters/hangul_presenter.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/presenters/hangul_presenter.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/test/infra/syllable_yaml_loader_test.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/test/infra/syllable_yaml_loader_test.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/test/ui/hangul_coordinator_panel_activation_test.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/test/ui/hangul_coordinator_panel_activation_test.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/test/ui/hangul_state_coordinator_test.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/test/ui/hangul_state_coordinator_test.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/android/app/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/android/app/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/ios/Podfile.lock" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/ios/Podfile.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/infra/audio_debug_flags.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/infra/audio_debug_flags.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/infra/audio_debug_logger.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/infra/audio_debug_logger.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/macos/Flutter/GeneratedPluginRegistrant.swift" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/macos/Flutter/GeneratedPluginRegistrant.swift" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/pubspec.lock" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/pubspec.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/pubspec.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/pubspec.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/check_line_lengths.sh" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/check_file_sizes.sh" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,7 +25,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="2270" />
+    <option name="cachedIndexableFilesCount" value="2986" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
@@ -69,8 +68,8 @@
     "SHELLCHECK.PATH": "/Users/david/Library/Application Support/JetBrains/PyCharm2025.3/plugins/Shell Script/shellcheck",
     "ai.playground.ignore.import.keys.banner.in.settings": "true",
     "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "recovery-branch-20260307",
-    "last_opened_file_path": "/Users/david/PycharmProjects/Hangul_02/flutter_app/assets/images/icons",
+    "git-widget-placeholder": "refactor/split-oversized-files-20260316",
+    "last_opened_file_path": "/Users/david/PycharmProjects/Hangul_02",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "nodejs_package_manager_path": "npm",
@@ -87,6 +86,7 @@
   </component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$" />
       <recent name="$PROJECT_DIR$/flutter_app/assets/images/icons" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
@@ -127,8 +127,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-PY-253.29346.308" />
-        <option value="bundled-python-sdk-ca5e2b39c7df-6e1f45a539f7-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-253.29346.308" />
+        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-PY-253.31033.139" />
+        <option value="bundled-python-sdk-2653e85de345-6d6dccd035ac-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-253.31033.139" />
       </set>
     </attachedChunks>
   </component>
@@ -149,7 +149,9 @@
       <workItem from="1772621599089" duration="227000" />
       <workItem from="1772622232318" duration="1322000" />
       <workItem from="1772748337090" duration="13878000" />
-      <workItem from="1772864392394" duration="11332000" />
+      <workItem from="1772864392394" duration="11669000" />
+      <workItem from="1773004696965" duration="16000" />
+      <workItem from="1773620761598" duration="2680000" />
     </task>
     <task id="LOCAL-00001" summary="First proper commit">
       <option name="closed" value="true" />
@@ -247,7 +249,15 @@
       <option name="project" value="LOCAL" />
       <updated>1772756153068</updated>
     </task>
-    <option name="localTasksCounter" value="13" />
+    <task id="LOCAL-00013" summary="Added the 음역_eum-yeok for 'More stems'">
+      <option name="closed" value="true" />
+      <created>1772926543255</created>
+      <option name="number" value="00013" />
+      <option name="presentableId" value="LOCAL-00013" />
+      <option name="project" value="LOCAL" />
+      <updated>1772926543255</updated>
+    </task>
+    <option name="localTasksCounter" value="14" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -277,7 +287,8 @@
     <MESSAGE value="Added tests" />
     <MESSAGE value="Added tests and assets" />
     <MESSAGE value="Prior to adding chevrons to the panels" />
-    <option name="LAST_COMMIT_MESSAGE" value="Prior to adding chevrons to the panels" />
+    <MESSAGE value="Added the 음역_eum-yeok for 'More stems'" />
+    <option name="LAST_COMMIT_MESSAGE" value="Added the 음역_eum-yeok for 'More stems'" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
     <SUITE FILE_PATH="coverage/Hangul_02$main.coverage" NAME="main Coverage Results" MODIFIED="1772150549342" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
