@@ -102,6 +102,7 @@ class _HangulAppState extends State<HangulApp> {
   Future<void> _loadSettings() async {
     final accentKey = await _settingsStore.loadAccent();
     final wpm = await _settingsStore.loadWpm();
+    final stageIndex = await _settingsStore.loadStageIndex();
     final controlScopeKey = await _settingsStore.loadControlScope();
     final leadingAnchorSelected =
         await _settingsStore.loadLeadingAnchorSelected();
@@ -125,6 +126,9 @@ class _HangulAppState extends State<HangulApp> {
       verticalVowelAnchorSelected: verticalVowelAnchorSelected ?? false,
       horizontalVowelAnchorSelected: horizontalVowelAnchorSelected ?? false,
     );
+    if (stageIndex != null) {
+      _hangulPresenter.restoreStageIndex(stageIndex);
+    }
   }
 
   @override

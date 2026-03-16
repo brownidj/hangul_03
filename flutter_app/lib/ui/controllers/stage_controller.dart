@@ -13,6 +13,7 @@ class StageController extends ChangeNotifier {
   int _index;
 
   TeachingStage get currentStage => _stages[_index];
+  int get stageIndex => _index;
   String get stageName => currentStage.name;
   List<int> get teachingStages => currentStage.teachingStages;
   bool get hasPrevious => _index > 0;
@@ -32,6 +33,16 @@ class StageController extends ChangeNotifier {
       return false;
     }
     _index += 1;
+    notifyListeners();
+    return true;
+  }
+
+  bool setStageIndex(int index) {
+    final int clamped = index.clamp(0, _stages.length - 1);
+    if (clamped == _index) {
+      return false;
+    }
+    _index = clamped;
     notifyListeners();
     return true;
   }

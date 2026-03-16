@@ -4,6 +4,7 @@ class SettingsStore {
   static const String _keyAccent = 'pronunciation_accent';
   static const String _keyWpm = 'playback_wpm';
   static const String _keyControlScope = 'control_scope';
+  static const String _keyStageIndex = 'stage_index';
   static const String _keyLeadingAnchorSelected = 'leading_anchor_selected';
   static const String _keyVerticalVowelAnchorSelected =
       'vertical_vowel_anchor_selected';
@@ -23,6 +24,11 @@ class SettingsStore {
   Future<int?> loadWpm() async {
     final prefs = await SharedPreferences.getInstance();
     return prefs.getInt(_keyWpm);
+  }
+
+  Future<int?> loadStageIndex() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getInt(_keyStageIndex);
   }
 
   Future<bool?> loadLeadingAnchorSelected() async {
@@ -53,6 +59,11 @@ class SettingsStore {
   Future<void> saveWpm(int wpm) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setInt(_keyWpm, wpm);
+  }
+
+  Future<void> saveStageIndex(int stageIndex) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(_keyStageIndex, stageIndex);
   }
 
   Future<void> saveLeadingAnchorSelected(bool selected) async {

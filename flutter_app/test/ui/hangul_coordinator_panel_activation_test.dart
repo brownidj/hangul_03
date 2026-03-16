@@ -45,7 +45,8 @@ class _FakeVowelYamlLoader extends VowelYamlLoader {
     int teachingStage,
     String orientation,
   ) async {
-    return loadVowelsByTeachingStagesAndOrientation([teachingStage], orientation);
+    return loadVowelsByTeachingStagesAndOrientation(
+        [teachingStage], orientation);
   }
 }
 
@@ -68,6 +69,9 @@ class _FakeSyllableYamlLoader extends SyllableYamlLoader {
 class _FakeSettingsStore extends SettingsStore {
   @override
   Future<void> saveControlScope(String scope) async {}
+
+  @override
+  Future<void> saveStageIndex(int stageIndex) async {}
 
   @override
   Future<void> saveLeadingAnchorSelected(bool selected) async {}

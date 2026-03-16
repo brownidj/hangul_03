@@ -42,6 +42,9 @@ class FakeSettingsStore extends SettingsStore {
   Future<void> saveControlScope(String scope) async {}
 
   @override
+  Future<void> saveStageIndex(int stageIndex) async {}
+
+  @override
   Future<void> saveLeadingAnchorSelected(bool selected) async {}
 
   @override

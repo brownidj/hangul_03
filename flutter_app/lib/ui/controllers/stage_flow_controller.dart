@@ -35,6 +35,7 @@ class StageFlowController extends ChangeNotifier {
   bool get stage1NavEnabled => _nav.stage1NavEnabled;
   bool get playHasBeenClicked => _nav.playHasBeenClicked;
 
+  int get stageIndex => _stageController.stageIndex;
   String get stageName => _stageController.stageName;
   bool get stagePreviousEnabled => _stageController.hasPrevious;
   bool get stageNextEnabled => _stageController.hasNext;
@@ -81,24 +82,32 @@ class StageFlowController extends ChangeNotifier {
     notifyListeners();
   }
 
-  void onNextStage() {
-    if (_nav.onNextStage(
+  bool onNextStage() {
+    final changed = _nav.onNextStage(
       stageController: _stageController,
       verticalController: _verticalController,
       horizontalController: _horizontalController,
-    )) {
+    );
+    if (changed) {
       notifyListeners();
     }
+    return changed;
   }
 
-  void onPreviousStage() {
-    if (_nav.onPreviousStage(
+  bool onPreviousStage() {
+    final changed = _nav.onPreviousStage(
       stageController: _stageController,
       verticalController: _verticalController,
       horizontalController: _horizontalController,
-    )) {
+    );
+    if (changed) {
       notifyListeners();
     }
+    return changed;
+  }
+
+  bool setStageIndex(int index) {
+    return _stageController.setStageIndex(index);
   }
 
   void onNextStage1({required bool leadingActive}) {

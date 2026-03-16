@@ -23,12 +23,18 @@ void _onPreviousConsonant(HangulPresenter presenter) {
 }
 
 void _onPreviousStage(HangulPresenter presenter) {
-  presenter._stageFlow.onPreviousStage();
+  final bool changed = presenter._stageFlow.onPreviousStage();
+  if (changed) {
+    unawaited(presenter._settingsStore.saveStageIndex(presenter.stageIndex));
+  }
   presenter.notifyListeners();
 }
 
 void _onNextStage(HangulPresenter presenter) {
-  presenter._stageFlow.onNextStage();
+  final bool changed = presenter._stageFlow.onNextStage();
+  if (changed) {
+    unawaited(presenter._settingsStore.saveStageIndex(presenter.stageIndex));
+  }
   presenter.notifyListeners();
 }
 
@@ -84,4 +90,8 @@ void _onNextStage1(HangulPresenter presenter) {
 void _onPreviousStage1(HangulPresenter presenter) {
   presenter._stageFlow.onPreviousStage1(leadingActive: presenter.leadingActive);
   presenter.notifyListeners();
+}
+
+void _restoreStageIndex(HangulPresenter presenter, int stageIndex) {
+  presenter._stageFlow.setStageIndex(stageIndex);
 }

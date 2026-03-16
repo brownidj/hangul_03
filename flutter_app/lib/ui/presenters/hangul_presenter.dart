@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 
 import '../../domain/audio_selection.dart';
@@ -156,6 +158,7 @@ class HangulPresenter extends ChangeNotifier {
   bool get stage1NavEnabled => _stageFlow.stage1NavEnabled;
   bool get playHasBeenClicked => _stageFlow.playHasBeenClicked;
   int get wpm => audioSelection.selectedWpm;
+  int get stageIndex => _stageFlow.stageIndex;
   String get stageName => _stageFlow.stageName;
   bool get stagePreviousEnabled => _stageFlow.stagePreviousEnabled;
   bool get stageNextEnabled => _stageFlow.stageNextEnabled;
@@ -238,6 +241,9 @@ class HangulPresenter extends ChangeNotifier {
   void onNextStage1() => _onNextStage1(this);
 
   void onPreviousStage1() => _onPreviousStage1(this);
+
+  void restoreStageIndex(int stageIndex) =>
+      _restoreStageIndex(this, stageIndex);
 
   String? _mapError(HangulError? error) {
     if (error == null) {

@@ -31,4 +31,13 @@ void main() {
     final scope = await store.loadControlScope();
     expect(scope, 'consonant');
   });
+
+  test('SettingsStore persists and reads stage index', () async {
+    SharedPreferences.setMockInitialValues({});
+    final store = SettingsStore();
+
+    await store.saveStageIndex(2);
+    final stageIndex = await store.loadStageIndex();
+    expect(stageIndex, 2);
+  });
 }
