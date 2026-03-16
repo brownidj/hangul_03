@@ -151,7 +151,7 @@ vowels:
 
 
   #--------------------
-  # brightened: [ㅐ, ㅔ, ㅚ, ㅟ]
+  # brightened: [ㅐ, ㅔ]
   #--------------------
   - glyph: "ㅐ"
     ipa: "ɛ"
@@ -205,7 +205,7 @@ vowels:
     branch_direction: up
     block_layout: top-bottom
     vowel_type: compound
-    teaching_stage: brightened
+    teaching_stage: compounds
     rr_sets:
       british:
         target_sound: "oe (modern often 'we'); glide"
@@ -228,7 +228,7 @@ vowels:
     branch_direction: down
     block_layout: top-bottom
     vowel_type: compound
-    teaching_stage: brightened
+    teaching_stage: compounds
     rr_sets:
       british:
         target_sound: "wi; 'wee'"
@@ -389,7 +389,7 @@ vowels:
         recommended: "as in 'yes' (starting sound)"
 
   #--------------------
-  # compounds: [ㅘ, ㅙ, ㅝ, ㅞ]
+  # compounds: [ㅘ, ㅙ, ㅚ, ㅝ, ㅞ, ㅟ]
   #--------------------
   - glyph: "ㅘ"
     ipa: "wa"

@@ -55,9 +55,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('More stems'), findsOneWidget);
 
+    await tester.tap(nextStageButton);
+    await tester.pumpAndSettle();
+    expect(find.text('Brightened vowels'), findsOneWidget);
+
+    final Finder playButton = find.widgetWithText(FilledButton, 'Play');
+    expect(playButton, findsOneWidget);
+    await tester.tap(playButton);
+    await tester.pumpAndSettle();
+
     await tester.tap(previousStageButton);
     await tester.pumpAndSettle();
-    expect(find.text("Let's start!"), findsOneWidget);
+    expect(find.text('More stems'), findsOneWidget);
   });
 }
 

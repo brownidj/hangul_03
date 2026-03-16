@@ -2,6 +2,13 @@ import 'package:flutter/material.dart';
 
 import 'presenters/hangul_presenter.dart';
 
+const String _brightenedVowelsStageName = 'Brightened vowels';
+const String _brightenedVowelsTooltipMessage =
+    "Brightened vowels (high frequency): \n• We've added ㅐ, ㅔ "
+    "(very common; many modern speakers merge them-fine, but we still teach "
+    "both spellings). \n• ㅚ and ㅟ the horizontal brightened vowels are now "
+    'taught in a different stage.';
+
 class StageAppBarActions extends StatelessWidget {
   const StageAppBarActions({
     super.key,
@@ -15,6 +22,15 @@ class StageAppBarActions extends StatelessWidget {
     return ListenableBuilder(
       listenable: presenter,
       builder: (context, _) {
+        final Widget stageTitle = Text(
+          presenter.stageName,
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+            color: Color(0xFF1F2937),
+          ),
+        );
+
         return Padding(
           padding: const EdgeInsets.only(right: 12),
           child: Row(
@@ -34,14 +50,14 @@ class StageAppBarActions extends StatelessWidget {
                 child: const Icon(Icons.chevron_left, size: 18),
               ),
               const SizedBox(width: 6),
-              Text(
-                presenter.stageName,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFF1F2937),
-                ),
-              ),
+              presenter.stageName == _brightenedVowelsStageName
+                  ? Tooltip(
+                      message: _brightenedVowelsTooltipMessage,
+                      triggerMode: TooltipTriggerMode.longPress,
+                      showDuration: const Duration(seconds: 10),
+                      child: stageTitle,
+                    )
+                  : stageTitle,
               const SizedBox(width: 6),
               FilledButton(
                 onPressed:

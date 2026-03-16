@@ -15,6 +15,7 @@ class StageFlowController extends ChangeNotifier {
     List<TeachingStage> stages = const [
       TeachingStage(name: "Let's start!", teachingStages: [1]),
       TeachingStage(name: 'More stems', teachingStages: [1, 2]),
+      TeachingStage(name: 'Brightened vowels', teachingStages: [1, 2, 3]),
     ],
   })  : _verticalController = verticalController,
         _horizontalController = horizontalController,

@@ -54,4 +54,38 @@ void main() {
     expect(harness.verticalController.vowels, ['v1', 'v2']);
     expect(harness.horizontalController.vowels, ['h1', 'h2']);
   });
+
+  test('Stage 3 includes brightened vowels and remains playable', () async {
+    final harness = HangulPresenterStageHarness(
+      vertical: ['v1'],
+      horizontal: ['h1'],
+      verticalStage2: ['v2'],
+      horizontalStage2: ['h2'],
+      stage3Vertical: ['vb'],
+      stage3Horizontal: const [],
+      catalogEntries: {
+        SyllableCatalog.keyOf('ㄱ', 'v1'): 'A',
+        SyllableCatalog.keyOf('ㄱ', 'v2'): 'B',
+        SyllableCatalog.keyOf('ㄱ', 'vb'): 'C',
+        SyllableCatalog.keyOf('ㄱ', 'h1'): 'D',
+        SyllableCatalog.keyOf('ㄱ', 'h2'): 'E',
+      },
+    );
+
+    await harness.loadControllers();
+    harness.presenter.onNextStage();
+    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(Duration.zero);
+    harness.presenter.onNextStage();
+    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(Duration.zero);
+
+    expect(harness.presenter.stageName, 'Brightened vowels');
+    expect(harness.verticalController.vowels, ['v1', 'v2', 'vb']);
+    expect(harness.horizontalController.vowels, ['h1', 'h2']);
+
+    harness.presenter.setLeadingActive(true);
+    harness.presenter.onPlayTapped();
+    expect(harness.presenter.playHasBeenClicked, isTrue);
+  });
 }

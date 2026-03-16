@@ -13,7 +13,7 @@ vowels:
         recommended: "as in 'cat'"
   - glyph: "ㅐ"
     stem_orientation: vertical
-    teaching_stage: 2
+    teaching_stage: brightened
     rr_sets:
       british:
         recommended: "as in 'bed'"
@@ -72,7 +72,8 @@ void main() {
 
   test('VowelYamlLoader returns pronunciation hints', () async {
     const loader = VowelYamlLoader();
-    final hints = loader.loadVowelPronunciationsFromString(_vowelsYaml, 'british');
+    final hints =
+        loader.loadVowelPronunciationsFromString(_vowelsYaml, 'british');
     expect(hints['ㅏ'], "as in 'cat'");
     expect(hints['ㅣ'], 'ee; close front vowel');
   });
@@ -93,16 +94,27 @@ void main() {
     expect(horizontal, ['ㅗ']);
   });
 
+  test('VowelYamlLoader maps stage 3 to brightened vowels', () async {
+    const loader = VowelYamlLoader();
+    final brightened = loader.loadVowelsByTeachingStageAndOrientationFromString(
+      _vowelsYaml,
+      3,
+      'vertical',
+    );
+    expect(brightened, ['ㅐ']);
+  });
+
   test('ConsonantYamlLoader returns only base consonants', () async {
     const loader = ConsonantYamlLoader();
-    final consonants = await loader.loadBaseConsonantsFromString(_consonantsYaml);
+    final consonants =
+        await loader.loadBaseConsonantsFromString(_consonantsYaml);
     expect(consonants, ['ㄱ', 'ㄴ']);
   });
 
   test('ConsonantYamlLoader returns pronunciation hints', () async {
     const loader = ConsonantYamlLoader();
-    final hints =
-        loader.loadConsonantPronunciationsFromString(_consonantsYaml, 'british');
+    final hints = loader.loadConsonantPronunciationsFromString(
+        _consonantsYaml, 'british');
     expect(hints['ㄱ'], "as in the k of 'ski' (no puff of air)");
     expect(hints['ㅋ'], 'aspirated velar stop; strong puff of air');
   });

@@ -68,20 +68,42 @@ class FakeVowelYamlLoader extends VowelYamlLoader {
     required this.horizontal,
     List<String>? verticalStage2,
     List<String>? horizontalStage2,
+    List<String>? stage3Vertical,
+    List<String>? stage3Horizontal,
   })  : _verticalStage2 = verticalStage2 ?? const [],
-        _horizontalStage2 = horizontalStage2 ?? const [];
+        _horizontalStage2 = horizontalStage2 ?? const [],
+        _stage3Vertical = stage3Vertical ?? const [],
+        _stage3Horizontal = stage3Horizontal ?? const [];
 
   final List<String> vertical;
   final List<String> horizontal;
   final List<String> _verticalStage2;
   final List<String> _horizontalStage2;
+  final List<String> _stage3Vertical;
+  final List<String> _stage3Horizontal;
 
   @override
   Future<List<String>> loadVowelsByTeachingStagesAndOrientation(
     List<int> teachingStages,
     String orientation,
   ) async {
+    final bool includesStage1 = teachingStages.contains(1);
     final bool includesStage2 = teachingStages.contains(2);
+    final bool includesStage3 = teachingStages.contains(3);
+    final List<String> stage1 =
+        orientation == 'vertical' ? vertical : horizontal;
+    final List<String> stage2 =
+        orientation == 'vertical' ? _verticalStage2 : _horizontalStage2;
+    final List<String> stage3 =
+        orientation == 'vertical' ? _stage3Vertical : _stage3Horizontal;
+    final List<String> combined = [
+      if (includesStage1) ...stage1,
+      if (includesStage2) ...stage2,
+      if (includesStage3) ...stage3,
+    ];
+    if (combined.isNotEmpty) {
+      return combined;
+    }
     if (orientation == 'vertical') {
       return includesStage2 ? [...vertical, ..._verticalStage2] : vertical;
     }
@@ -116,12 +138,16 @@ class HangulPresenterStageHarness {
     required List<String> horizontal,
     List<String>? verticalStage2,
     List<String>? horizontalStage2,
+    List<String>? stage3Vertical,
+    List<String>? stage3Horizontal,
     required Map<String, String> catalogEntries,
   })  : vowelLoader = FakeVowelYamlLoader(
           vertical: vertical,
           horizontal: horizontal,
           verticalStage2: verticalStage2,
           horizontalStage2: horizontalStage2,
+          stage3Vertical: stage3Vertical,
+          stage3Horizontal: stage3Horizontal,
         ),
         syllableLoader =
             FakeSyllableYamlLoader(SyllableCatalog(catalogEntries));

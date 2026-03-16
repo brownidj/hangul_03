@@ -7,6 +7,15 @@ import 'yaml_loader_error_mapper.dart';
 class VowelYamlLoader {
   const VowelYamlLoader();
 
+  static const Map<int, String> _stageAliases = {
+    1: 'starter',
+    2: 'modifier',
+    3: 'brightened',
+    4: 'compounds',
+    5: 'y_vowels',
+    6: 'special',
+  };
+
   Future<List<String>> loadCoreVowels() async {
     try {
       final String yamlText =
@@ -185,14 +194,12 @@ class VowelYamlLoader {
       final YamlMap? selected = rrSets?[accent] as YamlMap?;
       final YamlMap? british = rrSets?['british'] as YamlMap?;
       final YamlMap? rr = vowel['rr'] as YamlMap?;
-      final String? recommended =
-          (selected?['recommended'] as String?) ??
-              (british?['recommended'] as String?) ??
-              (rr?['recommended'] as String?);
-      final String? targetSound =
-          (selected?['target_sound'] as String?) ??
-              (british?['target_sound'] as String?) ??
-              (rr?['target_sound'] as String?);
+      final String? recommended = (selected?['recommended'] as String?) ??
+          (british?['recommended'] as String?) ??
+          (rr?['recommended'] as String?);
+      final String? targetSound = (selected?['target_sound'] as String?) ??
+          (british?['target_sound'] as String?) ??
+          (rr?['target_sound'] as String?);
       final String? hint = recommended ?? targetSound;
       if (hint != null && hint.isNotEmpty) {
         pronunciations[glyph] = hint;
@@ -224,7 +231,11 @@ class VowelYamlLoader {
       if (parsed != null) {
         return parsed == teachingStage;
       }
-      return rawStage == 'starter' && teachingStage == 1;
+      final String? alias = _stageAliases[teachingStage];
+      if (alias == null) {
+        return false;
+      }
+      return rawStage == alias;
     }
     return false;
   }
