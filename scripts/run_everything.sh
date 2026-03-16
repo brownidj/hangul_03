@@ -124,6 +124,33 @@ run_step() {
   "$@"
 }
 
+update_current_state_timestamp() {
+  local state_file="$REPO_DIR/CURRENT_STATE.md"
+  if [[ ! -f "$state_file" ]]; then
+    return
+  fi
+  python3 - "$state_file" <<'PY'
+import datetime
+import pathlib
+import sys
+
+path = pathlib.Path(sys.argv[1])
+lines = path.read_text(encoding="utf-8").splitlines()
+stamp = f"Last Updated (UTC): {datetime.datetime.now(datetime.UTC).strftime('%Y-%m-%dT%H:%M:%SZ')}"
+
+for idx, line in enumerate(lines):
+    if line.startswith("Last Updated (UTC):"):
+        lines[idx] = stamp
+        break
+else:
+    insert_at = 1 if lines else 0
+    lines.insert(insert_at, stamp)
+    lines.insert(insert_at + 1, "")
+
+path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+PY
+}
+
 require_command flutter
 require_command dart
 require_command pod
@@ -139,6 +166,7 @@ printf '==> using Android device: %s\n' "$ANDROID_DEVICE"
 printf '==> using iOS integration simulator: %s\n' "$IOS_INTEGRATION_DEVICE"
 
 cd "$REPO_DIR"
+run_step "update CURRENT_STATE.md timestamp" update_current_state_timestamp
 run_step "./scripts/check_file_sizes.sh flutter_app" ./scripts/check_file_sizes.sh flutter_app
 
 cd "$APP_DIR"

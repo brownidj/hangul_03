@@ -1,5 +1,7 @@
 code prompt
 
+Last Updated (UTC): 2026-03-16T04:43:00Z
+
 
 Architecture & Separation of Concerns
 • main.py or main.dart must not contain any wiring, domain logic, and infrastructure.
@@ -106,16 +108,25 @@ Git
 - Also run manual UI validation on iPad/iPhone simulators and Android emulator after refactor.
 
 ## Latest Update (2026-03-16)
-- Added script: `scripts/generate_brightened_eum_yeok.py`
+- Added auto-updating file timestamp at top of this file:
+  - `Last Updated (UTC): ...`
+  - `scripts/run_everything.sh` now refreshes it on every run.
+- Added/renamed script: `scripts/generate_eum_yeok.py` (alias entrypoint: `scripts/generate_yeok.py`)
   - Uses ChatGPT (OpenAI Responses API) to generate `음역_eum-yeok` for every syllable whose vowel is in the `brightened` stage from `vowels.yaml`.
   - Generates all required accent keys: `british`, `american`, `australian`.
   - Can print JSON output, save JSON (`--output-json`), and apply in place to `syllables.yaml` (`--apply`).
   - Added TLS trust controls: `--ca-bundle` and `SSL_CERT_FILE` support with `certifi` fallback.
   - Generalized stage selection: accepts `--teaching-stage`, or prompts from console when omitted.
+  - Stage profile now filters by both vowel and consonant teaching stages:
+    - `1` / `Let's start!` -> vowels `[1]`, consonants `[base]`
+    - `2` / `More stems` -> vowels `[1,2]`, consonants `[base]`
+    - `3` / `Brightened vowels` -> vowels `[1,2,brightened]`, consonants `[base]`
+    - `4` / `More base consonants` -> vowels `[1,2,brightened]`, consonants `[base, aspirated]`
+  - Generator now skips any syllable that already contains an `음역_eum-yeok` map (no regeneration/overwrite for existing entries).
 
 ## Latest Script Validation (2026-03-16)
-- `python3 -m py_compile scripts/generate_brightened_eum_yeok.py`: PASS
-- `wc -l scripts/generate_brightened_eum_yeok.py`: `300` lines
+- `python3 -m py_compile scripts/generate_eum_yeok.py scripts/generate_yeok.py`: PASS
+- `wc -l scripts/generate_eum_yeok.py`: `300` lines
 - `python3 /Users/david/PycharmProjects/Hangul_02/scripts/generate_brightened_eum_yeok.py` from `/tmp`:
   - File path resolution: PASS (no more `FileNotFoundError`)
   - API call: FAIL in this environment due to TLS certificate trust (`CERTIFICATE_VERIFY_FAILED`)
@@ -129,3 +140,32 @@ Git
 - `printf 'brightened\n' | python3.14 scripts/generate_brightened_eum_yeok.py --output-json /tmp/stage_prompt_test.json`:
   - PASS
   - Prompt accepted stage input from stdin and generated output.
+- Added stage selection label only (no behavior implementation): `More base consonants`
+  - File: `flutter_app/lib/ui/controllers/stage_flow_controller.dart`
+- Wired Stage 4 (`More base consonants`) to include aspirated consonants in the leading consonant cycle:
+  - Stage index `< 3`: load consonants from `teaching_stage: base`
+  - Stage index `>= 3`: load consonants from `teaching_stage: base` + `teaching_stage: aspirated`
+  - `ㅎ` remains `teaching_stage: special` and is not included in Stage 4.
+  - Files:
+    - `flutter_app/lib/infra/consonant_yaml_loader.dart`
+    - `flutter_app/lib/ui/controllers/consonant_controller.dart`
+    - `flutter_app/lib/ui/presenters/hangul_presenter_interaction_actions.dart`
+    - `flutter_app/test/ui/helpers/hangul_presenter_stage_harness.dart`
+    - `flutter_app/test/ui/hangul_presenter_stage_progression_test.dart`
+    - `flutter_app/test/infra/yaml_loader_test.dart`
+
+## Latest Flutter Test (2026-03-16)
+- `flutter test test/ui/hangul_presenter_stage_progression_test.dart`: PASS
+- `flutter test test/ui/hangul_presenter_stage_progression_test.dart test/infra/yaml_loader_test.dart`: PASS
+- `flutter test integration_test/app_flow_test.dart --plain-name 'navigates stages from app bar controls' -d EE15640B-8124-4792-AA07-96EF86ACF676`: PASS
+- `flutter test test/infra/syllable_yaml_loader_test.dart`: PASS
+  - Includes new Stage 4 data coverage:
+    - every Stage 4 syllable (vowels in `1/2/brightened`, consonants in `base/aspirated`)
+    - has viable TTS glyph format (single Hangul syllable block)
+    - has `음역_eum-yeok` with non-empty `british`, `american`, `australian`.
+
+## Latest iOS Tooling Check (2026-03-16)
+- Updated iOS CocoaPods config:
+  - `ios/Podfile`: explicit `platform :ios, '13.0'`
+  - `ios/Flutter/Release.xcconfig`: include `Pods-Runner.profile.xcconfig`
+- `cd ios && pod install`: PASS (no prior platform/custom-base-config warnings shown)

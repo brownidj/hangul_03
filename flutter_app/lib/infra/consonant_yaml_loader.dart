@@ -8,10 +8,16 @@ class ConsonantYamlLoader {
   const ConsonantYamlLoader();
 
   Future<List<String>> loadBaseConsonants() async {
+    return loadConsonantsForTeachingStages(const ['base']);
+  }
+
+  Future<List<String>> loadConsonantsForTeachingStages(
+    List<String> teachingStages,
+  ) async {
     try {
       final String yamlText =
           await rootBundle.loadString('assets/data/consonants.yaml');
-      return loadBaseConsonantsFromString(yamlText);
+      return loadConsonantsForTeachingStagesFromString(yamlText, teachingStages);
     } catch (error) {
       throw mapYamlLoadError(error);
     }
@@ -30,13 +36,22 @@ class ConsonantYamlLoader {
   }
 
   List<String> loadBaseConsonantsFromString(String yamlText) {
+    return loadConsonantsForTeachingStagesFromString(yamlText, const ['base']);
+  }
+
+  List<String> loadConsonantsForTeachingStagesFromString(
+    String yamlText,
+    List<String> teachingStages,
+  ) {
     final YamlMap doc = loadYaml(yamlText) as YamlMap;
     final YamlList consonants = doc['consonants'] as YamlList;
+    final Set<String> stages = teachingStages.toSet();
 
     final List<String> baseConsonants = [];
     for (final entry in consonants) {
       final YamlMap consonant = entry as YamlMap;
-      if (consonant['teaching_stage'] == 'base') {
+      final String? teachingStage = consonant['teaching_stage'] as String?;
+      if (teachingStage != null && stages.contains(teachingStage)) {
         baseConsonants.add(consonant['glyph'] as String);
       }
     }

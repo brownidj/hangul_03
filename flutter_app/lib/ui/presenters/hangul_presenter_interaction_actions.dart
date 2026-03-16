@@ -25,6 +25,11 @@ void _onPreviousConsonant(HangulPresenter presenter) {
 void _onPreviousStage(HangulPresenter presenter) {
   final bool changed = presenter._stageFlow.onPreviousStage();
   if (changed) {
+    unawaited(
+      presenter.consonantController.loadForTeachingStages(
+        _consonantStagesForStageIndex(presenter.stageIndex),
+      ),
+    );
     unawaited(presenter._settingsStore.saveStageIndex(presenter.stageIndex));
   }
   presenter.notifyListeners();
@@ -33,6 +38,11 @@ void _onPreviousStage(HangulPresenter presenter) {
 void _onNextStage(HangulPresenter presenter) {
   final bool changed = presenter._stageFlow.onNextStage();
   if (changed) {
+    unawaited(
+      presenter.consonantController.loadForTeachingStages(
+        _consonantStagesForStageIndex(presenter.stageIndex),
+      ),
+    );
     unawaited(presenter._settingsStore.saveStageIndex(presenter.stageIndex));
   }
   presenter.notifyListeners();
@@ -94,4 +104,16 @@ void _onPreviousStage1(HangulPresenter presenter) {
 
 void _restoreStageIndex(HangulPresenter presenter, int stageIndex) {
   presenter._stageFlow.setStageIndex(stageIndex);
+  unawaited(
+    presenter.consonantController.loadForTeachingStages(
+      _consonantStagesForStageIndex(presenter.stageIndex),
+    ),
+  );
+}
+
+List<String> _consonantStagesForStageIndex(int stageIndex) {
+  if (stageIndex >= 3) {
+    return const ['base', 'aspirated'];
+  }
+  return const ['base'];
 }

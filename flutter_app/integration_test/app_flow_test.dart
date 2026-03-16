@@ -51,6 +51,9 @@ void main() {
     expect(nextStageButton, findsOneWidget);
     expect(previousStageButton, findsOneWidget);
 
+    await _moveToFirstStage(tester, previousStageButton);
+    expect(find.text("Let's start!"), findsOneWidget);
+
     await tester.tap(nextStageButton);
     await tester.pumpAndSettle();
     expect(find.text('More stems'), findsOneWidget);
@@ -68,6 +71,19 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('More stems'), findsOneWidget);
   });
+}
+
+Future<void> _moveToFirstStage(
+  WidgetTester tester,
+  Finder previousStageButton,
+) async {
+  for (var i = 0; i < 6; i++) {
+    if (find.text("Let's start!").evaluate().isNotEmpty) {
+      return;
+    }
+    await tester.tap(previousStageButton);
+    await tester.pumpAndSettle();
+  }
 }
 
 Future<void> _pumpUntilFound(

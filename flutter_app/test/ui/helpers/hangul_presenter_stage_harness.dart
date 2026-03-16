@@ -18,9 +18,29 @@ import 'package:hangul_02/ui/presenters/hangul_presenter.dart';
 import 'package:hangul_02/ui/services/hangul_ui_service.dart';
 
 class FakeConsonantYamlLoader extends ConsonantYamlLoader {
+  FakeConsonantYamlLoader({
+    this.baseConsonants = const ['ㄱ', 'ㄴ'],
+    this.aspiratedConsonants = const ['ㅋ', 'ㅌ', 'ㅍ'],
+  });
+
+  final List<String> baseConsonants;
+  final List<String> aspiratedConsonants;
+
   @override
   Future<List<String>> loadBaseConsonants() async {
-    return ['ㄱ', 'ㄴ'];
+    return baseConsonants;
+  }
+
+  @override
+  Future<List<String>> loadConsonantsForTeachingStages(
+    List<String> teachingStages,
+  ) async {
+    final bool includeBase = teachingStages.contains('base');
+    final bool includeAspirated = teachingStages.contains('aspirated');
+    return [
+      if (includeBase) ...baseConsonants,
+      if (includeAspirated) ...aspiratedConsonants,
+    ];
   }
 
   @override
@@ -143,6 +163,8 @@ class HangulPresenterStageHarness {
     List<String>? horizontalStage2,
     List<String>? stage3Vertical,
     List<String>? stage3Horizontal,
+    List<String>? baseConsonants,
+    List<String>? aspiratedConsonants,
     required Map<String, String> catalogEntries,
   })  : vowelLoader = FakeVowelYamlLoader(
           vertical: vertical,
@@ -152,17 +174,22 @@ class HangulPresenterStageHarness {
           stage3Vertical: stage3Vertical,
           stage3Horizontal: stage3Horizontal,
         ),
+        consonantLoader = FakeConsonantYamlLoader(
+          baseConsonants: baseConsonants ?? const ['ㄱ', 'ㄴ'],
+          aspiratedConsonants: aspiratedConsonants ?? const ['ㅋ', 'ㅌ', 'ㅍ'],
+        ),
         syllableLoader =
             FakeSyllableYamlLoader(SyllableCatalog(catalogEntries));
 
   final FakeVowelYamlLoader vowelLoader;
+  final FakeConsonantYamlLoader consonantLoader;
   final FakeSyllableYamlLoader syllableLoader;
   late final VerticalVowelController verticalController =
       VerticalVowelController(loader: vowelLoader, teachingStage: 1);
   late final HorizontalVowelController horizontalController =
       HorizontalVowelController(loader: vowelLoader, teachingStage: 1);
   late final ConsonantController consonantController =
-      ConsonantController(loader: FakeConsonantYamlLoader());
+      ConsonantController(loader: consonantLoader);
   late final AudioSelection audioSelection = AudioSelection(
     selectedWpm: 120,
     fallbackWpm: AudioConstants.preferredWpm,
@@ -190,7 +217,7 @@ class HangulPresenterStageHarness {
     uiService: uiService,
     audioSelection: audioSelection,
     syllableLoader: syllableLoader,
-    consonantLoader: FakeConsonantYamlLoader(),
+    consonantLoader: consonantLoader,
     vowelLoader: vowelLoader,
     settingsStore: FakeSettingsStore(),
   );

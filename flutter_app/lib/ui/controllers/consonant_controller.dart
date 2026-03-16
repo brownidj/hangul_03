@@ -15,6 +15,7 @@ class ConsonantController extends ChangeNotifier {
   ConsonantController({required ConsonantYamlLoader loader}) : _loader = loader;
 
   final ConsonantYamlLoader _loader;
+  List<String> _teachingStages = const ['base'];
   GlyphCycle? _cycle;
   ConsonantLoadState _state = ConsonantLoadState.idle;
   HangulError? _error;
@@ -24,12 +25,22 @@ class ConsonantController extends ChangeNotifier {
   String get currentConsonant => _cycle?.current ?? '';
 
   Future<void> load() async {
+    return _loadForTeachingStages(_teachingStages);
+  }
+
+  Future<void> loadForTeachingStages(List<String> teachingStages) async {
+    _teachingStages = teachingStages;
+    return _loadForTeachingStages(_teachingStages);
+  }
+
+  Future<void> _loadForTeachingStages(List<String> teachingStages) async {
     _state = ConsonantLoadState.loading;
     _error = null;
     notifyListeners();
 
     try {
-      final List<String> baseConsonants = await _loader.loadBaseConsonants();
+      final List<String> baseConsonants =
+          await _loader.loadConsonantsForTeachingStages(teachingStages);
       _cycle = GlyphCycle(baseConsonants);
       _state = ConsonantLoadState.ready;
       notifyListeners();

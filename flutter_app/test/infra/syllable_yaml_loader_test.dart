@@ -86,4 +86,71 @@ void main() {
       );
     }
   });
+
+  test('Stage 4 syllables have viable TTS glyphs and 음역_eum-yeok accents', () {
+    final String vowelsYaml = File('assets/data/vowels.yaml').readAsStringSync();
+    final String consonantsYaml =
+        File('assets/data/consonants.yaml').readAsStringSync();
+    final String syllablesYaml =
+        File('assets/data/syllables.yaml').readAsStringSync();
+
+    final YamlMap vowelsDoc = loadYaml(vowelsYaml) as YamlMap;
+    final YamlList vowels = vowelsDoc['vowels'] as YamlList;
+    final Set<String> stage4Vowels = {
+      for (final entry in vowels)
+        if (entry is YamlMap &&
+            {
+              '1',
+              '2',
+              'brightened',
+            }.contains((entry['teaching_stage'] ?? '').toString()))
+          (entry['glyph'] ?? '').toString(),
+    }..remove('');
+
+    final YamlMap consonantsDoc = loadYaml(consonantsYaml) as YamlMap;
+    final YamlList consonants = consonantsDoc['consonants'] as YamlList;
+    final Set<String> stage4Consonants = {
+      for (final entry in consonants)
+        if (entry is YamlMap &&
+            {'base', 'aspirated'}
+                .contains((entry['teaching_stage'] ?? '').toString()))
+          (entry['glyph'] ?? '').toString(),
+    }..remove('');
+
+    final YamlMap syllableDoc = loadYaml(syllablesYaml) as YamlMap;
+    final YamlList syllables = syllableDoc['syllables'] as YamlList;
+    final List<YamlMap> stage4Entries = [];
+    for (final entry in syllables) {
+      final YamlMap syllable = entry as YamlMap;
+      final String consonant = (syllable['consonant'] ?? '').toString();
+      final String vowel = (syllable['vowel'] ?? '').toString();
+      if (stage4Consonants.contains(consonant) && stage4Vowels.contains(vowel)) {
+        stage4Entries.add(syllable);
+      }
+    }
+
+    expect(stage4Entries, isNotEmpty);
+    final RegExp hangulSyllable = RegExp(r'^[\uAC00-\uD7A3]$');
+    for (final YamlMap syllable in stage4Entries) {
+      final String glyph = (syllable['glyph'] ?? '').toString();
+      expect(glyph, isNotEmpty, reason: 'Missing glyph for $syllable');
+      expect(
+        hangulSyllable.hasMatch(glyph),
+        isTrue,
+        reason: 'Non-Hangul/invalid TTS glyph for $glyph',
+      );
+
+      final YamlMap? spellingish = syllable['음역_eum-yeok'] as YamlMap?;
+      expect(spellingish, isNotNull, reason: 'Missing 음역_eum-yeok for $glyph');
+      for (final String accent in ['british', 'american', 'australian']) {
+        final String? value = spellingish?[accent] as String?;
+        expect(value, isNotNull, reason: 'Missing 음역_eum-yeok.$accent for $glyph');
+        expect(
+          value!.trim(),
+          isNotEmpty,
+          reason: 'Empty 음역_eum-yeok.$accent for $glyph',
+        );
+      }
+    }
+  });
 }

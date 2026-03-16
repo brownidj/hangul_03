@@ -88,4 +88,48 @@ void main() {
     harness.presenter.onPlayTapped();
     expect(harness.presenter.playHasBeenClicked, isTrue);
   });
+
+  test('Stage 4 includes aspirated consonants in cycle', () async {
+    final harness = HangulPresenterStageHarness(
+      vertical: ['v1'],
+      horizontal: ['h1'],
+      verticalStage2: ['v2'],
+      horizontalStage2: ['h2'],
+      stage3Vertical: ['vb'],
+      stage3Horizontal: const [],
+      baseConsonants: ['ㄱ', 'ㄴ'],
+      aspiratedConsonants: ['ㅋ', 'ㅌ', 'ㅍ'],
+      catalogEntries: {
+        SyllableCatalog.keyOf('ㄱ', 'v1'): 'A',
+        SyllableCatalog.keyOf('ㅋ', 'v1'): 'B',
+        SyllableCatalog.keyOf('ㅌ', 'v1'): 'C',
+        SyllableCatalog.keyOf('ㅍ', 'v1'): 'D',
+        SyllableCatalog.keyOf('ㄱ', 'v2'): 'E',
+        SyllableCatalog.keyOf('ㄱ', 'vb'): 'F',
+      },
+    );
+
+    await harness.loadControllers();
+    expect(harness.presenter.consonantGlyph, 'ㄱ');
+
+    harness.presenter.onNextStage();
+    await Future<void>.delayed(Duration.zero);
+    harness.presenter.onNextStage();
+    await Future<void>.delayed(Duration.zero);
+    harness.presenter.onNextStage();
+    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(Duration.zero);
+
+    expect(harness.presenter.stageName, 'More base consonants');
+    expect(harness.presenter.consonantGlyph, 'ㄱ');
+
+    harness.presenter.onNextConsonant();
+    expect(harness.presenter.consonantGlyph, 'ㄴ');
+    harness.presenter.onNextConsonant();
+    expect(harness.presenter.consonantGlyph, 'ㅋ');
+    harness.presenter.onNextConsonant();
+    expect(harness.presenter.consonantGlyph, 'ㅌ');
+    harness.presenter.onNextConsonant();
+    expect(harness.presenter.consonantGlyph, 'ㅍ');
+  });
 }

@@ -111,6 +111,15 @@ void main() {
     expect(consonants, ['ㄱ', 'ㄴ']);
   });
 
+  test('ConsonantYamlLoader filters by teaching stages', () async {
+    const loader = ConsonantYamlLoader();
+    final consonants = loader.loadConsonantsForTeachingStagesFromString(
+      _consonantsYaml,
+      const ['base', 'aspirated'],
+    );
+    expect(consonants, ['ㄱ', 'ㄴ', 'ㅋ']);
+  });
+
   test('ConsonantYamlLoader returns pronunciation hints', () async {
     const loader = ConsonantYamlLoader();
     final hints = loader.loadConsonantPronunciationsFromString(

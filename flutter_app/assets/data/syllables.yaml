@@ -305,6 +305,13 @@ syllables:
   block_type: A_RightBranch
   ipa: kʰa
   tag: allowed
+  음역_eum-yeok:
+    british: 'Aspiration: strong puffed k (like k in ''kite''). Vowel ㅏ = ''a'' as in ''father'' (open ''ah''). Say ''ka''
+      with a clear breathy k.'
+    american: Aspirated k (like 'k' in 'kite' with a puff). Vowel ㅏ = 'a' as in 'father' (ah). Say 'ka' with a strong burst
+      of air.
+    australian: Puffed k sound (aspirated k, like 'k' in 'kite'). Vowel ㅏ = 'a' as in 'father' (shorter 'ah'). Say 'ka' with
+      an obvious puff of air.
 - glyph: 캬
   consonant: ㅋ
   vowel: ㅑ
@@ -317,6 +324,12 @@ syllables:
   block_type: A_RightBranch
   ipa: kʰʌ
   tag: allowed
+  음역_eum-yeok:
+    british: Aspirated k (a strong, breathy k). Vowel ㅓ = 'eo' like the 'u' in 'cup' (an 'uh' sound). Say 'kuh' (no English
+      r).
+    american: Aspirated k with a puff. Vowel ㅓ = 'uh' as in 'cup' (short 'uh'). Say 'kuh' (not r-colored).
+    australian: Aspirated k + vowel ㅓ = 'uh' similar to 'cup' (often a slightly more central 'uh'). Say 'kuh' with a clear
+      puff on k.
 - glyph: 켜
   consonant: ㅋ
   vowel: ㅕ
@@ -383,6 +396,12 @@ syllables:
   block_type: B_TopBranch
   ipa: kʰo
   tag: allowed
+  음역_eum-yeok:
+    british: Aspirated k (strong puff). Vowel ㅗ = 'o' as in 'go' but kept pure (no long diphthong). Say 'ko' with a clear
+      o and breathy k.
+    american: Aspirated k with a puff. Vowel ㅗ = 'o' as in 'go' (but purer, not a glide). Say 'ko' with an audible puff of
+      air.
+    australian: Puffed k + vowel ㅗ = 'o' like in 'go' but more steady (avoid long diphthong). Say 'ko' with a pronounced burst.
 - glyph: 쿄
   consonant: ㅋ
   vowel: ㅛ
@@ -401,6 +420,10 @@ syllables:
   block_type: C_BottomBranch
   ipa: kʰu
   tag: allowed
+  음역_eum-yeok:
+    british: Aspirated k (strong puff). Vowel ㅜ = 'u' as in 'food' or 'shoe' (oo). Say 'koo' with a breathy initial k.
+    american: Aspirated k with a puff. Vowel ㅜ = 'oo' as in 'food' (long u). Say 'koo' with a clear puff on k.
+    australian: Puffed k + vowel ㅜ = 'oo' like 'food' (steady 'u'). Say 'koo' with an audible burst of air.
 - glyph: 큐
   consonant: ㅋ
   vowel: ㅠ
@@ -881,6 +904,13 @@ syllables:
   block_type: A_RightBranch
   ipa: tʰa
   tag: allowed
+  음역_eum-yeok:
+    british: Aspirated t (t with strong puff, not a light touch). Vowel ㅏ = 'a' as in 'father' (ah). Say 'ta' with a clear
+      expelled breath.
+    american: Aspirated t (like t in 'top' with a noticeable puff). Vowel ㅏ = 'a' as in 'father' (ah). Say 'ta' with a strong
+      burst.
+    australian: Puffed t sound (aspirated t, like 't' in 'top'). Vowel ㅏ = 'a' as in 'father' (shorter). Say 'ta' with a clear
+      puff of air.
 - glyph: 탸
   consonant: ㅌ
   vowel: ㅑ
@@ -893,6 +923,10 @@ syllables:
   block_type: A_RightBranch
   ipa: tʰʌ
   tag: allowed
+  음역_eum-yeok:
+    british: Aspirated t (breathy). Vowel ㅓ = 'uh' as in 'cup' (no r). Say 'tuh' with a pronounced puff on t.
+    american: Aspirated t with a puff. Vowel ㅓ = 'uh' like 'cup' (short). Say 'tuh' clearly (not r-colored).
+    australian: Puffed t + vowel ㅓ = 'uh' similar to 'cup' (a slightly central vowel). Say 'tuh' with an obvious puff.
 - glyph: 텨
   consonant: ㅌ
   vowel: ㅕ
@@ -959,6 +993,11 @@ syllables:
   block_type: B_TopBranch
   ipa: tʰo
   tag: allowed
+  음역_eum-yeok:
+    british: Aspirated t (strong puff). Vowel ㅗ = 'o' as in 'go' but pure (no glide). Say 'to' with a clear o and breathy
+      t.
+    american: Aspirated t with a puff. Vowel ㅗ = 'o' as in 'go' (purer than English diphthong). Say 'to' with an audible burst.
+    australian: Puffed t + vowel ㅗ = 'o' like in 'go' but steadier. Say 'to' with a noticeable puff of air.
 - glyph: 툐
   consonant: ㅌ
   vowel: ㅛ
@@ -977,6 +1016,10 @@ syllables:
   block_type: C_BottomBranch
   ipa: tʰu
   tag: allowed
+  음역_eum-yeok:
+    british: Aspirated t (breathy). Vowel ㅜ = 'oo' as in 'food'. Say 'too' with a clear puff on t.
+    american: Aspirated t with a puff. Vowel ㅜ = 'oo' as in 'food'. Say 'too' with a strong burst of air.
+    australian: Puffed t + vowel ㅜ = 'oo' like 'food' (steady). Say 'too' with an obvious puff.
 - glyph: 튜
   consonant: ㅌ
   vowel: ㅠ
@@ -1609,6 +1652,11 @@ syllables:
   block_type: A_RightBranch
   ipa: pʰa
   tag: allowed
+  음역_eum-yeok:
+    british: Aspirated p (p with strong puff, not voiced). Vowel ㅏ = 'a' as in 'father' (ah). Say 'pa' with a breathy initial
+      p.
+    american: Aspirated p (like p in 'pit' with a noticeable puff). Vowel ㅏ = 'a' as in 'father'. Say 'pa' with a clear burst.
+    australian: Puffed p sound (aspirated p). Vowel ㅏ = 'a' as in 'father' (shorter). Say 'pa' with a definite puff of air.
 - glyph: 퍄
   consonant: ㅍ
   vowel: ㅑ
@@ -1621,6 +1669,10 @@ syllables:
   block_type: A_RightBranch
   ipa: pʰʌ
   tag: allowed
+  음역_eum-yeok:
+    british: Aspirated p (breathy). Vowel ㅓ = 'uh' as in 'cup' (no r). Say 'puh' with a pronounced puff on p.
+    american: Aspirated p with a puff. Vowel ㅓ = 'uh' like 'cup'. Say 'puh' with a strong burst of air.
+    australian: Puffed p + vowel ㅓ = 'uh' similar to 'cup'. Say 'puh' with an obvious puff.
 - glyph: 펴
   consonant: ㅍ
   vowel: ㅕ
@@ -1687,6 +1739,10 @@ syllables:
   block_type: B_TopBranch
   ipa: pʰo
   tag: allowed
+  음역_eum-yeok:
+    british: Aspirated p (strong puff). Vowel ㅗ = 'o' as in 'go' but kept pure (no glide). Say 'po' with a breathy p.
+    american: Aspirated p with a puff. Vowel ㅗ = 'o' as in 'go' (purer). Say 'po' with a clear burst of air.
+    australian: Puffed p + vowel ㅗ = 'o' like in 'go' but steadier. Say 'po' with a definite puff.
 - glyph: 표
   consonant: ㅍ
   vowel: ㅛ
@@ -1705,6 +1761,10 @@ syllables:
   block_type: C_BottomBranch
   ipa: pʰu
   tag: allowed
+  음역_eum-yeok:
+    british: Aspirated p (breathy). Vowel ㅜ = 'oo' as in 'food'. Say 'poo' with a noticeable puff on p.
+    american: Aspirated p with a puff. Vowel ㅜ = 'oo' as in 'food'. Say 'poo' with a strong burst of air.
+    australian: Puffed p + vowel ㅜ = 'oo' like 'food' (steady). Say 'poo' with an obvious puff.
 - glyph: 퓨
   consonant: ㅍ
   vowel: ㅠ
@@ -2461,6 +2521,12 @@ syllables:
   block_type: A_RightBranch
   ipa: tɕʰa
   tag: allowed
+  음역_eum-yeok:
+    british: Aspirated ch (like 'ch' in 'chalk' but more strongly puffed). Vowel ㅏ = 'a' as in 'father' (ah). Say 'cha' with
+      a clear breathy ch.
+    american: Aspirated ch (like 'ch' in 'chalk' with a stronger puff). Vowel ㅏ = 'a' as in 'father'. Say 'cha' with an audible
+      burst of air.
+    australian: Puffed ch (aspirated ch). Vowel ㅏ = 'a' as in 'father' (shorter). Say 'cha' with a pronounced puff.
 - glyph: 챠
   consonant: ㅊ
   vowel: ㅑ
@@ -2473,6 +2539,10 @@ syllables:
   block_type: A_RightBranch
   ipa: tɕʰʌ
   tag: allowed
+  음역_eum-yeok:
+    british: Aspirated ch (breathy). Vowel ㅓ = 'uh' as in 'cup' (no r). Say 'chuh' with a clear puff on ch.
+    american: Aspirated ch with a puff. Vowel ㅓ = 'uh' like 'cup'. Say 'chuh' with a strong burst of air.
+    australian: Puffed ch + vowel ㅓ = 'uh' similar to 'cup'. Say 'chuh' with an obvious puff.
 - glyph: 쳐
   consonant: ㅊ
   vowel: ㅕ
@@ -2539,6 +2609,10 @@ syllables:
   block_type: B_TopBranch
   ipa: tɕʰo
   tag: allowed
+  음역_eum-yeok:
+    british: Aspirated ch (strong puff). Vowel ㅗ = 'o' as in 'go' but pure (no glide). Say 'cho' with a breathy initial ch.
+    american: Aspirated ch with a puff. Vowel ㅗ = 'o' as in 'go' (purer). Say 'cho' with a clear burst of air.
+    australian: Puffed ch + vowel ㅗ = 'o' like in 'go' but steadier. Say 'cho' with a noticeable puff.
 - glyph: 쵸
   consonant: ㅊ
   vowel: ㅛ
@@ -2557,6 +2631,10 @@ syllables:
   block_type: C_BottomBranch
   ipa: tɕʰu
   tag: allowed
+  음역_eum-yeok:
+    british: Aspirated ch (breathy). Vowel ㅜ = 'oo' as in 'food'. Say 'choo' with a pronounced puff on ch.
+    american: Aspirated ch with a puff. Vowel ㅜ = 'oo' as in 'food'. Say 'choo' with a strong burst of air.
+    australian: Puffed ch + vowel ㅜ = 'oo' like 'food' (steady). Say 'choo' with an obvious puff.
 - glyph: 츄
   consonant: ㅊ
   vowel: ㅠ
