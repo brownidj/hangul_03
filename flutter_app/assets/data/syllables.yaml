@@ -50,21 +50,29 @@ syllables:
   ipa: ki
   tag: allowed
   음역_eum-yeok:
-    british: ki, like "see" (UK)
-    american: ki, like "see" (US)
-    australian: ki, like "see" (AU)
+    british: gi — 'g' as in 'go' (unaspirated), 'i' = 'ee' in 'see'
+    american: gi — 'g' as in 'go' (unaspirated), 'i' = 'ee' in 'see'
+    australian: gi — 'g' as in 'go' (unaspirated), 'i' = 'ee' in 'see'
 - glyph: 개
   consonant: ㄱ
   vowel: ㅐ
   block_type: A_RightBranch
   ipa: kɛ
   tag: allowed
+  음역_eum-yeok:
+    british: 'geh — ㄱ: unaspirated between g/k (like g in ''go'' but less voiced) + ㅐ: like e in ''set'' (eh)'
+    american: 'geh — ㄱ: unaspirated between g/k (like g in ''go'' but less voiced) + ㅐ: like e in ''set'' (eh)'
+    australian: 'geh — ㄱ: unaspirated between g/k (like g in ''go'' but less voiced) + ㅐ: like e in ''set'' (eh)'
 - glyph: 게
   consonant: ㄱ
   vowel: ㅔ
   block_type: A_RightBranch
   ipa: ke
   tag: allowed
+  음역_eum-yeok:
+    british: 'geh — ㄱ: unaspirated between g/k + ㅔ: like e in ''set'' (eh)'
+    american: 'geh — ㄱ: unaspirated between g/k + ㅔ: like e in ''set'' (eh)'
+    australian: 'geh — ㄱ: unaspirated between g/k + ㅔ: like e in ''set'' (eh)'
 - glyph: 계
   consonant: ㄱ
   vowel: ㅖ
@@ -146,9 +154,9 @@ syllables:
   ipa: kɯ
   tag: allowed
   음역_eum-yeok:
-    british: keu, like "oo" in "food" but with lips relaxed (unrounded) (UK)
-    american: keu, like "oo" in "food" but with lips relaxed (unrounded) (US)
-    australian: keu, like "oo" in "food" but with lips relaxed (unrounded) (AU)
+    british: geu — 'g' as in 'go' (unaspirated), 'eu' = the Korean 'ㅡ' (like 'u' in 'put' but with lips spread)
+    american: geu — 'g' as in 'go' (unaspirated), 'eu' = the Korean 'ㅡ' (like 'u' in 'put' but with lips spread)
+    australian: geu — 'g' as in 'go' (unaspirated), 'eu' = the Korean 'ㅡ' (like 'u' in 'put' but with lips spread)
 - glyph: 긔
   consonant: ㄱ
   vowel: ㅢ
@@ -185,18 +193,30 @@ syllables:
   block_type: A_RightBranch
   ipa: k͈i
   tag: allowed
+  음역_eum-yeok:
+    british: kki — tense 'kk' (hold the consonant, no aspiration), 'i' = 'ee'
+    american: kki — tense 'kk' (hold the consonant, no aspiration), 'i' = 'ee'
+    australian: kki — tense 'kk' (hold the consonant, no aspiration), 'i' = 'ee'
 - glyph: 깨
   consonant: ㄲ
   vowel: ㅐ
   block_type: A_RightBranch
   ipa: k͈ɛ
   tag: allowed
+  음역_eum-yeok:
+    british: 'kkeh — ㄲ: tense ''k'' (hold the tongue/voice tighter) + ㅐ: like e in ''set'''
+    american: 'kkeh — ㄲ: tense ''k'' (hold the tongue/voice tighter) + ㅐ: like e in ''set'''
+    australian: 'kkeh — ㄲ: tense ''k'' (hold the tongue/voice tighter) + ㅐ: like e in ''set'''
 - glyph: 께
   consonant: ㄲ
   vowel: ㅔ
   block_type: A_RightBranch
   ipa: k͈e
   tag: allowed
+  음역_eum-yeok:
+    british: 'kkeh — ㄲ: tense ''k'' + ㅔ: like e in ''set'''
+    american: 'kkeh — ㄲ: tense ''k'' + ㅔ: like e in ''set'''
+    australian: 'kkeh — ㄲ: tense ''k'' + ㅔ: like e in ''set'''
 - glyph: 꼐
   consonant: ㄲ
   vowel: ㅖ
@@ -269,6 +289,10 @@ syllables:
   block_type: D_Horizontal
   ipa: k͈ɯ
   tag: allowed
+  음역_eum-yeok:
+    british: kkeu — tense 'kk' (held), 'eu' = Korean 'ㅡ' (no close English equivalent)
+    american: kkeu — tense 'kk' (held), 'eu' = Korean 'ㅡ' (no close English equivalent)
+    australian: kkeu — tense 'kk' (held), 'eu' = Korean 'ㅡ' (no close English equivalent)
 - glyph: 끠
   consonant: ㄲ
   vowel: ㅢ
@@ -305,18 +329,30 @@ syllables:
   block_type: A_RightBranch
   ipa: kʰi
   tag: allowed
+  음역_eum-yeok:
+    british: khi — aspirated 'k' like in 'key', 'i' = 'ee'
+    american: khi — aspirated 'k' like in 'key', 'i' = 'ee'
+    australian: khi — aspirated 'k' like in 'key', 'i' = 'ee'
 - glyph: 캐
   consonant: ㅋ
   vowel: ㅐ
   block_type: A_RightBranch
   ipa: kʰɛ
   tag: allowed
+  음역_eum-yeok:
+    british: 'kh eh — ㅋ: aspirated k (like k in ''key'' with a puff) + ㅐ: like e in ''set'''
+    american: 'kh eh — ㅋ: aspirated k (like k in ''key'' with a puff) + ㅐ: like e in ''set'''
+    australian: 'kh eh — ㅋ: aspirated k (like k in ''key'' with a puff) + ㅐ: like e in ''set'''
 - glyph: 케
   consonant: ㅋ
   vowel: ㅔ
   block_type: A_RightBranch
   ipa: kʰe
   tag: allowed
+  음역_eum-yeok:
+    british: 'kh eh — ㅋ: aspirated k + ㅔ: like e in ''set'''
+    american: 'kh eh — ㅋ: aspirated k + ㅔ: like e in ''set'''
+    australian: 'kh eh — ㅋ: aspirated k + ㅔ: like e in ''set'''
 - glyph: 켸
   consonant: ㅋ
   vowel: ㅖ
@@ -389,6 +425,10 @@ syllables:
   block_type: D_Horizontal
   ipa: kʰɯ
   tag: allowed
+  음역_eum-yeok:
+    british: kheu — aspirated 'k' (strong puff), 'eu' = Korean 'ㅡ'
+    american: kheu — aspirated 'k' (strong puff), 'eu' = Korean 'ㅡ'
+    australian: kheu — aspirated 'k' (strong puff), 'eu' = Korean 'ㅡ'
 - glyph: 킈
   consonant: ㅋ
   vowel: ㅢ
@@ -433,18 +473,30 @@ syllables:
   block_type: A_RightBranch
   ipa: ni
   tag: allowed
+  음역_eum-yeok:
+    british: ni — 'n' as in 'no', 'i' = 'ee'
+    american: ni — 'n' as in 'no', 'i' = 'ee'
+    australian: ni — 'n' as in 'no', 'i' = 'ee'
 - glyph: 내
   consonant: ㄴ
   vowel: ㅐ
   block_type: A_RightBranch
   ipa: nɛ
   tag: allowed
+  음역_eum-yeok:
+    british: 'neh — ㄴ: n as in ''no'' + ㅐ: like e in ''set'''
+    american: 'neh — ㄴ: n as in ''no'' + ㅐ: like e in ''set'''
+    australian: 'neh — ㄴ: n as in ''no'' + ㅐ: like e in ''set'''
 - glyph: 네
   consonant: ㄴ
   vowel: ㅔ
   block_type: A_RightBranch
   ipa: ne
   tag: allowed
+  음역_eum-yeok:
+    british: 'neh — ㄴ: n + ㅔ: like e in ''set'''
+    american: 'neh — ㄴ: n + ㅔ: like e in ''set'''
+    australian: 'neh — ㄴ: n + ㅔ: like e in ''set'''
 - glyph: 녜
   consonant: ㄴ
   vowel: ㅖ
@@ -526,9 +578,9 @@ syllables:
   ipa: nɯ
   tag: allowed
   음역_eum-yeok:
-    british: neu, like "oo" in "food" but with lips relaxed (unrounded) (UK)
-    american: neu, like "oo" in "food" but with lips relaxed (unrounded) (US)
-    australian: neu, like "oo" in "food" but with lips relaxed (unrounded) (AU)
+    british: neu — 'n' + 'eu' (Korean 'ㅡ' — like 'u' in 'put' but with lips spread)
+    american: neu — 'n' + 'eu' (Korean 'ㅡ' — like 'u' in 'put' but with lips spread)
+    australian: neu — 'n' + 'eu' (Korean 'ㅡ' — like 'u' in 'put' but with lips spread)
 - glyph: 늬
   consonant: ㄴ
   vowel: ㅢ
@@ -573,18 +625,30 @@ syllables:
   block_type: A_RightBranch
   ipa: ti
   tag: allowed
+  음역_eum-yeok:
+    british: di — 'd' like in 'dog' (unaspirated), 'i' = 'ee'
+    american: di — 'd' like in 'dog' (unaspirated), 'i' = 'ee'
+    australian: di — 'd' like in 'dog' (unaspirated), 'i' = 'ee'
 - glyph: 대
   consonant: ㄷ
   vowel: ㅐ
   block_type: A_RightBranch
   ipa: tɛ
   tag: allowed
+  음역_eum-yeok:
+    british: 'deh — ㄷ: unaspirated between d/t (like d but less voiced) + ㅐ: like e in ''set'''
+    american: 'deh — ㄷ: unaspirated between d/t (like d but less voiced) + ㅐ: like e in ''set'''
+    australian: 'deh — ㄷ: unaspirated between d/t (like d but less voiced) + ㅐ: like e in ''set'''
 - glyph: 데
   consonant: ㄷ
   vowel: ㅔ
   block_type: A_RightBranch
   ipa: te
   tag: allowed
+  음역_eum-yeok:
+    british: 'deh — ㄷ: unaspirated between d/t + ㅔ: like e in ''set'''
+    american: 'deh — ㄷ: unaspirated between d/t + ㅔ: like e in ''set'''
+    australian: 'deh — ㄷ: unaspirated between d/t + ㅔ: like e in ''set'''
 - glyph: 뎨
   consonant: ㄷ
   vowel: ㅖ
@@ -666,9 +730,9 @@ syllables:
   ipa: tɯ
   tag: allowed
   음역_eum-yeok:
-    british: teu, like "oo" in "food" but with lips relaxed (unrounded) (UK)
-    american: teu, like "oo" in "food" but with lips relaxed (unrounded) (US)
-    australian: teu, like "oo" in "food" but with lips relaxed (unrounded) (AU)
+    british: deu — 'd' + 'eu' (Korean 'ㅡ')
+    american: deu — 'd' + 'eu' (Korean 'ㅡ')
+    australian: deu — 'd' + 'eu' (Korean 'ㅡ')
 - glyph: 듸
   consonant: ㄷ
   vowel: ㅢ
@@ -705,18 +769,30 @@ syllables:
   block_type: A_RightBranch
   ipa: t͈i
   tag: allowed
+  음역_eum-yeok:
+    british: tti — tense 'tt' (strong, held t-like sound), 'i' = 'ee'
+    american: tti — tense 'tt' (strong, held t-like sound), 'i' = 'ee'
+    australian: tti — tense 'tt' (strong, held t-like sound), 'i' = 'ee'
 - glyph: 때
   consonant: ㄸ
   vowel: ㅐ
   block_type: A_RightBranch
   ipa: t͈ɛ
   tag: allowed
+  음역_eum-yeok:
+    british: 'tteh — ㄸ: tense ''t'' (hold closure, no aspiration) + ㅐ: like e in ''set'''
+    american: 'tteh — ㄸ: tense ''t'' (hold closure, no aspiration) + ㅐ: like e in ''set'''
+    australian: 'tteh — ㄸ: tense ''t'' (hold closure, no aspiration) + ㅐ: like e in ''set'''
 - glyph: 떼
   consonant: ㄸ
   vowel: ㅔ
   block_type: A_RightBranch
   ipa: t͈e
   tag: allowed
+  음역_eum-yeok:
+    british: 'tteh — ㄸ: tense ''t'' + ㅔ: like e in ''set'''
+    american: 'tteh — ㄸ: tense ''t'' + ㅔ: like e in ''set'''
+    australian: 'tteh — ㄸ: tense ''t'' + ㅔ: like e in ''set'''
 - glyph: 뗴
   consonant: ㄸ
   vowel: ㅖ
@@ -789,6 +865,10 @@ syllables:
   block_type: D_Horizontal
   ipa: t͈ɯ
   tag: allowed
+  음역_eum-yeok:
+    british: tteu — tense 'tt', 'eu' = Korean 'ㅡ'
+    american: tteu — tense 'tt', 'eu' = Korean 'ㅡ'
+    australian: tteu — tense 'tt', 'eu' = Korean 'ㅡ'
 - glyph: 띄
   consonant: ㄸ
   vowel: ㅢ
@@ -825,18 +905,30 @@ syllables:
   block_type: A_RightBranch
   ipa: tʰi
   tag: allowed
+  음역_eum-yeok:
+    british: thi — aspirated 't' like in 'tea', 'i' = 'ee'
+    american: thi — aspirated 't' like in 'tea', 'i' = 'ee'
+    australian: thi — aspirated 't' like in 'tea', 'i' = 'ee'
 - glyph: 태
   consonant: ㅌ
   vowel: ㅐ
   block_type: A_RightBranch
   ipa: tʰɛ
   tag: allowed
+  음역_eum-yeok:
+    british: 'th eh — ㅌ: aspirated t (like t in ''top'' with a puff) + ㅐ: like e in ''set'''
+    american: 'th eh — ㅌ: aspirated t (like t in ''top'' with a puff) + ㅐ: like e in ''set'''
+    australian: 'th eh — ㅌ: aspirated t (like t in ''top'' with a puff) + ㅐ: like e in ''set'''
 - glyph: 테
   consonant: ㅌ
   vowel: ㅔ
   block_type: A_RightBranch
   ipa: tʰe
   tag: allowed
+  음역_eum-yeok:
+    british: 'th eh — ㅌ: aspirated t + ㅔ: like e in ''set'''
+    american: 'th eh — ㅌ: aspirated t + ㅔ: like e in ''set'''
+    australian: 'th eh — ㅌ: aspirated t + ㅔ: like e in ''set'''
 - glyph: 톄
   consonant: ㅌ
   vowel: ㅖ
@@ -909,6 +1001,10 @@ syllables:
   block_type: D_Horizontal
   ipa: tʰɯ
   tag: allowed
+  음역_eum-yeok:
+    british: theu — aspirated 't', 'eu' = Korean 'ㅡ'
+    american: theu — aspirated 't', 'eu' = Korean 'ㅡ'
+    australian: theu — aspirated 't', 'eu' = Korean 'ㅡ'
 - glyph: 틔
   consonant: ㅌ
   vowel: ㅢ
@@ -953,18 +1049,30 @@ syllables:
   block_type: A_RightBranch
   ipa: ɾ ~ li
   tag: allowed
+  음역_eum-yeok:
+    british: ri — light flap between 'r' and 'l' (like the quick 'r' in Spanish 'pero'), 'i' = 'ee'
+    american: ri — light flap between 'r' and 'l' (like the American 't' in 'butter'), 'i' = 'ee'
+    australian: ri — light flap between 'r' and 'l', 'i' = 'ee'
 - glyph: 래
   consonant: ㄹ
   vowel: ㅐ
   block_type: A_RightBranch
   ipa: ɾ ~ lɛ
   tag: allowed
+  음역_eum-yeok:
+    british: 'reh — ㄹ: light flap between r and l (like the r in American ''butter'') + ㅐ: like e in ''set'''
+    american: 'reh — ㄹ: light flap between r and l (like the r in American ''butter'') + ㅐ: like e in ''set'''
+    australian: 'reh — ㄹ: light flap between r and l (like the r in American ''butter'') + ㅐ: like e in ''set'''
 - glyph: 레
   consonant: ㄹ
   vowel: ㅔ
   block_type: A_RightBranch
   ipa: ɾ ~ le
   tag: allowed
+  음역_eum-yeok:
+    british: 'reh — ㄹ: light flap (r/l) + ㅔ: like e in ''set'''
+    american: 'reh — ㄹ: light flap (r/l) + ㅔ: like e in ''set'''
+    australian: 'reh — ㄹ: light flap (r/l) + ㅔ: like e in ''set'''
 - glyph: 례
   consonant: ㄹ
   vowel: ㅖ
@@ -1046,9 +1154,9 @@ syllables:
   ipa: ɾ ~ lɯ
   tag: allowed
   음역_eum-yeok:
-    british: reu/leu, like "oo" in "food" but with lips relaxed (unrounded) (UK)
-    american: reu/leu, like "oo" in "food" but with lips relaxed (unrounded) (US)
-    australian: reu/leu, like "oo" in "food" but with lips relaxed (unrounded) (AU)
+    british: reu — 'r' as a tap (between r/l), 'eu' = Korean 'ㅡ'
+    american: reu — 'r' as a tap (between r/l), 'eu' = Korean 'ㅡ'
+    australian: reu — 'r' as a tap (between r/l), 'eu' = Korean 'ㅡ'
 - glyph: 릐
   consonant: ㄹ
   vowel: ㅢ
@@ -1093,18 +1201,30 @@ syllables:
   block_type: A_RightBranch
   ipa: mi
   tag: allowed
+  음역_eum-yeok:
+    british: mi — 'm' as in 'me', 'i' = 'ee'
+    american: mi — 'm' as in 'me', 'i' = 'ee'
+    australian: mi — 'm' as in 'me', 'i' = 'ee'
 - glyph: 매
   consonant: ㅁ
   vowel: ㅐ
   block_type: A_RightBranch
   ipa: mɛ
   tag: allowed
+  음역_eum-yeok:
+    british: 'meh — ㅁ: m as in ''man'' + ㅐ: like e in ''set'''
+    american: 'meh — ㅁ: m as in ''man'' + ㅐ: like e in ''set'''
+    australian: 'meh — ㅁ: m as in ''man'' + ㅐ: like e in ''set'''
 - glyph: 메
   consonant: ㅁ
   vowel: ㅔ
   block_type: A_RightBranch
   ipa: me
   tag: allowed
+  음역_eum-yeok:
+    british: 'meh — ㅁ: m + ㅔ: like e in ''set'''
+    american: 'meh — ㅁ: m + ㅔ: like e in ''set'''
+    australian: 'meh — ㅁ: m + ㅔ: like e in ''set'''
 - glyph: 몌
   consonant: ㅁ
   vowel: ㅖ
@@ -1186,9 +1306,9 @@ syllables:
   ipa: mɯ
   tag: allowed
   음역_eum-yeok:
-    british: meu, like "oo" in "food" but with lips relaxed (unrounded) (UK)
-    american: meu, like "oo" in "food" but with lips relaxed (unrounded) (US)
-    australian: meu, like "oo" in "food" but with lips relaxed (unrounded) (AU)
+    british: meu — 'm' + 'eu' (Korean 'ㅡ')
+    american: meu — 'm' + 'eu' (Korean 'ㅡ')
+    australian: meu — 'm' + 'eu' (Korean 'ㅡ')
 - glyph: 믜
   consonant: ㅁ
   vowel: ㅢ
@@ -1233,18 +1353,30 @@ syllables:
   block_type: A_RightBranch
   ipa: pi
   tag: allowed
+  음역_eum-yeok:
+    british: bi — 'b' like in 'bed' (unaspirated), 'i' = 'ee'
+    american: bi — 'b' like in 'bed' (unaspirated), 'i' = 'ee'
+    australian: bi — 'b' like in 'bed' (unaspirated), 'i' = 'ee'
 - glyph: 배
   consonant: ㅂ
   vowel: ㅐ
   block_type: A_RightBranch
   ipa: pɛ
   tag: allowed
+  음역_eum-yeok:
+    british: 'peh — ㅂ: unaspirated between b/p (like b but less voiced) + ㅐ: like e in ''set'''
+    american: 'peh — ㅂ: unaspirated between b/p (like b but less voiced) + ㅐ: like e in ''set'''
+    australian: 'peh — ㅂ: unaspirated between b/p (like b but less voiced) + ㅐ: like e in ''set'''
 - glyph: 베
   consonant: ㅂ
   vowel: ㅔ
   block_type: A_RightBranch
   ipa: pe
   tag: allowed
+  음역_eum-yeok:
+    british: 'peh — ㅂ: unaspirated between b/p + ㅔ: like e in ''set'''
+    american: 'peh — ㅂ: unaspirated between b/p + ㅔ: like e in ''set'''
+    australian: 'peh — ㅂ: unaspirated between b/p + ㅔ: like e in ''set'''
 - glyph: 볘
   consonant: ㅂ
   vowel: ㅖ
@@ -1326,9 +1458,9 @@ syllables:
   ipa: pɯ
   tag: allowed
   음역_eum-yeok:
-    british: peu, like "oo" in "food" but with lips relaxed (unrounded) (UK)
-    american: peu, like "oo" in "food" but with lips relaxed (unrounded) (US)
-    australian: peu, like "oo" in "food" but with lips relaxed (unrounded) (AU)
+    british: beu — 'b' + 'eu' (Korean 'ㅡ')
+    american: beu — 'b' + 'eu' (Korean 'ㅡ')
+    australian: beu — 'b' + 'eu' (Korean 'ㅡ')
 - glyph: 븨
   consonant: ㅂ
   vowel: ㅢ
@@ -1365,18 +1497,30 @@ syllables:
   block_type: A_RightBranch
   ipa: p͈i
   tag: allowed
+  음역_eum-yeok:
+    british: ppi — tense 'pp' (held, stronger than 'p'), 'i' = 'ee'
+    american: ppi — tense 'pp' (held, stronger than 'p'), 'i' = 'ee'
+    australian: ppi — tense 'pp' (held, stronger than 'p'), 'i' = 'ee'
 - glyph: 빼
   consonant: ㅃ
   vowel: ㅐ
   block_type: A_RightBranch
   ipa: p͈ɛ
   tag: allowed
+  음역_eum-yeok:
+    british: 'ppeh — ㅃ: tense ''p'' (hold closure, no aspiration) + ㅐ: like e in ''set'''
+    american: 'ppeh — ㅃ: tense ''p'' (hold closure, no aspiration) + ㅐ: like e in ''set'''
+    australian: 'ppeh — ㅃ: tense ''p'' (hold closure, no aspiration) + ㅐ: like e in ''set'''
 - glyph: 뻬
   consonant: ㅃ
   vowel: ㅔ
   block_type: A_RightBranch
   ipa: p͈e
   tag: allowed
+  음역_eum-yeok:
+    british: 'ppeh — ㅃ: tense ''p'' + ㅔ: like e in ''set'''
+    american: 'ppeh — ㅃ: tense ''p'' + ㅔ: like e in ''set'''
+    australian: 'ppeh — ㅃ: tense ''p'' + ㅔ: like e in ''set'''
 - glyph: 뼤
   consonant: ㅃ
   vowel: ㅖ
@@ -1449,6 +1593,10 @@ syllables:
   block_type: D_Horizontal
   ipa: p͈ɯ
   tag: allowed
+  음역_eum-yeok:
+    british: ppeu — tense 'pp', 'eu' = Korean 'ㅡ'
+    american: ppeu — tense 'pp', 'eu' = Korean 'ㅡ'
+    australian: ppeu — tense 'pp', 'eu' = Korean 'ㅡ'
 - glyph: 쁴
   consonant: ㅃ
   vowel: ㅢ
@@ -1485,18 +1633,30 @@ syllables:
   block_type: A_RightBranch
   ipa: pʰi
   tag: allowed
+  음역_eum-yeok:
+    british: phi — aspirated 'p' like in 'pie', 'i' = 'ee'
+    american: phi — aspirated 'p' like in 'pie', 'i' = 'ee'
+    australian: phi — aspirated 'p' like in 'pie', 'i' = 'ee'
 - glyph: 패
   consonant: ㅍ
   vowel: ㅐ
   block_type: A_RightBranch
   ipa: pʰɛ
   tag: allowed
+  음역_eum-yeok:
+    british: 'ph eh — ㅍ: aspirated p (like p in ''pot'' with a puff) + ㅐ: like e in ''set'''
+    american: 'ph eh — ㅍ: aspirated p (like p in ''pot'' with a puff) + ㅐ: like e in ''set'''
+    australian: 'ph eh — ㅍ: aspirated p (like p in ''pot'' with a puff) + ㅐ: like e in ''set'''
 - glyph: 페
   consonant: ㅍ
   vowel: ㅔ
   block_type: A_RightBranch
   ipa: pʰe
   tag: allowed
+  음역_eum-yeok:
+    british: 'ph eh — ㅍ: aspirated p + ㅔ: like e in ''set'''
+    american: 'ph eh — ㅍ: aspirated p + ㅔ: like e in ''set'''
+    australian: 'ph eh — ㅍ: aspirated p + ㅔ: like e in ''set'''
 - glyph: 폐
   consonant: ㅍ
   vowel: ㅖ
@@ -1569,6 +1729,10 @@ syllables:
   block_type: D_Horizontal
   ipa: pʰɯ
   tag: allowed
+  음역_eum-yeok:
+    british: pheu — aspirated 'p', 'eu' = Korean 'ㅡ'
+    american: pheu — aspirated 'p', 'eu' = Korean 'ㅡ'
+    australian: pheu — aspirated 'p', 'eu' = Korean 'ㅡ'
 - glyph: 픠
   consonant: ㅍ
   vowel: ㅢ
@@ -1613,18 +1777,30 @@ syllables:
   block_type: A_RightBranch
   ipa: si
   tag: allowed
+  음역_eum-yeok:
+    british: shi — sounds like 'she' (s before 'i' becomes 'sh'), 'i' = 'ee'
+    american: shi — sounds like 'she' (s before 'i' becomes 'sh'), 'i' = 'ee'
+    australian: shi — sounds like 'she' (s before 'i' becomes 'sh'), 'i' = 'ee'
 - glyph: 새
   consonant: ㅅ
   vowel: ㅐ
   block_type: A_RightBranch
   ipa: sɛ
   tag: allowed
+  음역_eum-yeok:
+    british: 'seh — ㅅ: s as in ''see'' + ㅐ: like e in ''set'''
+    american: 'seh — ㅅ: s as in ''see'' + ㅐ: like e in ''set'''
+    australian: 'seh — ㅅ: s as in ''see'' + ㅐ: like e in ''set'''
 - glyph: 세
   consonant: ㅅ
   vowel: ㅔ
   block_type: A_RightBranch
   ipa: se
   tag: allowed
+  음역_eum-yeok:
+    british: 'seh — ㅅ: s + ㅔ: like e in ''set'''
+    american: 'seh — ㅅ: s + ㅔ: like e in ''set'''
+    australian: 'seh — ㅅ: s + ㅔ: like e in ''set'''
 - glyph: 셰
   consonant: ㅅ
   vowel: ㅖ
@@ -1706,9 +1882,9 @@ syllables:
   ipa: sɯ
   tag: allowed
   음역_eum-yeok:
-    british: seu, like "oo" in "food" but with lips relaxed (unrounded) (UK)
-    american: seu, like "oo" in "food" but with lips relaxed (unrounded) (US)
-    australian: seu, like "oo" in "food" but with lips relaxed (unrounded) (AU)
+    british: seu — 's' like in 'see', 'eu' = Korean 'ㅡ'
+    american: seu — 's' like in 'see', 'eu' = Korean 'ㅡ'
+    australian: seu — 's' like in 'see', 'eu' = Korean 'ㅡ'
 - glyph: 싀
   consonant: ㅅ
   vowel: ㅢ
@@ -1745,18 +1921,30 @@ syllables:
   block_type: A_RightBranch
   ipa: s͈i
   tag: allowed
+  음역_eum-yeok:
+    british: ssi — tense 'ss' (long, strong sibilant), 'i' = 'ee'
+    american: ssi — tense 'ss' (long, strong sibilant), 'i' = 'ee'
+    australian: ssi — tense 'ss' (long, strong sibilant), 'i' = 'ee'
 - glyph: 쌔
   consonant: ㅆ
   vowel: ㅐ
   block_type: A_RightBranch
   ipa: s͈ɛ
   tag: allowed
+  음역_eum-yeok:
+    british: 'sseh — ㅆ: tense ''s'' (stronger, held) + ㅐ: like e in ''set'''
+    american: 'sseh — ㅆ: tense ''s'' (stronger, held) + ㅐ: like e in ''set'''
+    australian: 'sseh — ㅆ: tense ''s'' (stronger, held) + ㅐ: like e in ''set'''
 - glyph: 쎄
   consonant: ㅆ
   vowel: ㅔ
   block_type: A_RightBranch
   ipa: s͈e
   tag: allowed
+  음역_eum-yeok:
+    british: 'sseh — ㅆ: tense ''s'' + ㅔ: like e in ''set'''
+    american: 'sseh — ㅆ: tense ''s'' + ㅔ: like e in ''set'''
+    australian: 'sseh — ㅆ: tense ''s'' + ㅔ: like e in ''set'''
 - glyph: 쎼
   consonant: ㅆ
   vowel: ㅖ
@@ -1829,6 +2017,10 @@ syllables:
   block_type: D_Horizontal
   ipa: s͈ɯ
   tag: allowed
+  음역_eum-yeok:
+    british: sseu — tense 'ss', 'eu' = Korean 'ㅡ'
+    american: sseu — tense 'ss', 'eu' = Korean 'ㅡ'
+    australian: sseu — tense 'ss', 'eu' = Korean 'ㅡ'
 - glyph: 씌
   consonant: ㅆ
   vowel: ㅢ
@@ -1873,18 +2065,30 @@ syllables:
   block_type: A_RightBranch
   ipa: ∅ / ŋi
   tag: allowed
+  음역_eum-yeok:
+    british: i — vowel only, 'i' = 'ee' (initial ㅇ is silent)
+    american: i — vowel only, 'i' = 'ee' (initial ㅇ is silent)
+    australian: i — vowel only, 'i' = 'ee' (initial ㅇ is silent)
 - glyph: 애
   consonant: ㅇ
   vowel: ㅐ
   block_type: A_RightBranch
   ipa: ∅ / ŋɛ
   tag: allowed
+  음역_eum-yeok:
+    british: 'eh — ㅇ (initial): silent + ㅐ: like e in ''set'''
+    american: 'eh — ㅇ (initial): silent + ㅐ: like e in ''set'''
+    australian: 'eh — ㅇ (initial): silent + ㅐ: like e in ''set'''
 - glyph: 에
   consonant: ㅇ
   vowel: ㅔ
   block_type: A_RightBranch
   ipa: ∅ / ŋe
   tag: allowed
+  음역_eum-yeok:
+    british: 'eh — ㅇ (initial): silent + ㅔ: like e in ''set'''
+    american: 'eh — ㅇ (initial): silent + ㅔ: like e in ''set'''
+    australian: 'eh — ㅇ (initial): silent + ㅔ: like e in ''set'''
 - glyph: 예
   consonant: ㅇ
   vowel: ㅖ
@@ -1969,6 +2173,10 @@ syllables:
     british: eu
     american: eu
     australian: eu
+  음역_eum-yeok:
+    british: eu — vowel only (Korean 'ㅡ'), no initial consonant sound
+    american: eu — vowel only (Korean 'ㅡ'), no initial consonant sound
+    australian: eu — vowel only (Korean 'ㅡ'), no initial consonant sound
 - glyph: 의
   consonant: ㅇ
   vowel: ㅢ
@@ -2005,18 +2213,30 @@ syllables:
   block_type: A_RightBranch
   ipa: tɕi
   tag: allowed
+  음역_eum-yeok:
+    british: ji — like 'jeans' but a bit softer (palatalized), 'i' = 'ee'
+    american: ji — like 'jeans' but a bit softer (palatalized), 'i' = 'ee'
+    australian: ji — like 'jeans' but a bit softer (palatalized), 'i' = 'ee'
 - glyph: 재
   consonant: ㅈ
   vowel: ㅐ
   block_type: A_RightBranch
   ipa: tɕɛ
   tag: allowed
+  음역_eum-yeok:
+    british: 'jeh — ㅈ: unaspirated ''j'' (like j in ''judge'' but less burst) + ㅐ: like e in ''set'''
+    american: 'jeh — ㅈ: unaspirated ''j'' (like j in ''judge'' but less burst) + ㅐ: like e in ''set'''
+    australian: 'jeh — ㅈ: unaspirated ''j'' (like j in ''judge'' but less burst) + ㅐ: like e in ''set'''
 - glyph: 제
   consonant: ㅈ
   vowel: ㅔ
   block_type: A_RightBranch
   ipa: tɕe
   tag: allowed
+  음역_eum-yeok:
+    british: 'jeh — ㅈ: unaspirated ''j'' + ㅔ: like e in ''set'''
+    american: 'jeh — ㅈ: unaspirated ''j'' + ㅔ: like e in ''set'''
+    australian: 'jeh — ㅈ: unaspirated ''j'' + ㅔ: like e in ''set'''
 - glyph: 졔
   consonant: ㅈ
   vowel: ㅖ
@@ -2089,6 +2309,10 @@ syllables:
   block_type: D_Horizontal
   ipa: tɕɯ
   tag: allowed
+  음역_eum-yeok:
+    british: jeu — 'j' + 'eu' (palatalized j, 'eu' = Korean 'ㅡ')
+    american: jeu — 'j' + 'eu' (palatalized j, 'eu' = Korean 'ㅡ')
+    australian: jeu — 'j' + 'eu' (palatalized j, 'eu' = Korean 'ㅡ')
 - glyph: 즤
   consonant: ㅈ
   vowel: ㅢ
@@ -2125,18 +2349,30 @@ syllables:
   block_type: A_RightBranch
   ipa: tɕ͈i
   tag: allowed
+  음역_eum-yeok:
+    british: jji — tense 'jj' (strong, held j-like sound), 'i' = 'ee'
+    american: jji — tense 'jj' (strong, held j-like sound), 'i' = 'ee'
+    australian: jji — tense 'jj' (strong, held j-like sound), 'i' = 'ee'
 - glyph: 째
   consonant: ㅉ
   vowel: ㅐ
   block_type: A_RightBranch
   ipa: tɕ͈ɛ
   tag: allowed
+  음역_eum-yeok:
+    british: 'jjeh — ㅉ: tense ''j'' (hold tighter, no aspiration) + ㅐ: like e in ''set'''
+    american: 'jjeh — ㅉ: tense ''j'' (hold tighter, no aspiration) + ㅐ: like e in ''set'''
+    australian: 'jjeh — ㅉ: tense ''j'' (hold tighter, no aspiration) + ㅐ: like e in ''set'''
 - glyph: 쩨
   consonant: ㅉ
   vowel: ㅔ
   block_type: A_RightBranch
   ipa: tɕ͈e
   tag: allowed
+  음역_eum-yeok:
+    british: 'jjeh — ㅉ: tense ''j'' + ㅔ: like e in ''set'''
+    american: 'jjeh — ㅉ: tense ''j'' + ㅔ: like e in ''set'''
+    australian: 'jjeh — ㅉ: tense ''j'' + ㅔ: like e in ''set'''
 - glyph: 쪠
   consonant: ㅉ
   vowel: ㅖ
@@ -2209,6 +2445,10 @@ syllables:
   block_type: D_Horizontal
   ipa: tɕ͈ɯ
   tag: allowed
+  음역_eum-yeok:
+    british: jjeu — tense 'jj' + 'eu' (Korean 'ㅡ')
+    american: jjeu — tense 'jj' + 'eu' (Korean 'ㅡ')
+    australian: jjeu — tense 'jj' + 'eu' (Korean 'ㅡ')
 - glyph: 쯰
   consonant: ㅉ
   vowel: ㅢ
@@ -2245,18 +2485,30 @@ syllables:
   block_type: A_RightBranch
   ipa: tɕʰi
   tag: allowed
+  음역_eum-yeok:
+    british: chi — aspirated 'ch' like in 'cheap', 'i' = 'ee'
+    american: chi — aspirated 'ch' like in 'cheap', 'i' = 'ee'
+    australian: chi — aspirated 'ch' like in 'cheap', 'i' = 'ee'
 - glyph: 채
   consonant: ㅊ
   vowel: ㅐ
   block_type: A_RightBranch
   ipa: tɕʰɛ
   tag: allowed
+  음역_eum-yeok:
+    british: 'ch eh — ㅊ: aspirated ch (like ch in ''chop'' with a puff) + ㅐ: like e in ''set'''
+    american: 'ch eh — ㅊ: aspirated ch (like ch in ''chop'' with a puff) + ㅐ: like e in ''set'''
+    australian: 'ch eh — ㅊ: aspirated ch (like ch in ''chop'' with a puff) + ㅐ: like e in ''set'''
 - glyph: 체
   consonant: ㅊ
   vowel: ㅔ
   block_type: A_RightBranch
   ipa: tɕʰe
   tag: allowed
+  음역_eum-yeok:
+    british: 'ch eh — ㅊ: aspirated ch + ㅔ: like e in ''set'''
+    american: 'ch eh — ㅊ: aspirated ch + ㅔ: like e in ''set'''
+    australian: 'ch eh — ㅊ: aspirated ch + ㅔ: like e in ''set'''
 - glyph: 쳬
   consonant: ㅊ
   vowel: ㅖ
@@ -2329,6 +2581,10 @@ syllables:
   block_type: D_Horizontal
   ipa: tɕʰɯ
   tag: allowed
+  음역_eum-yeok:
+    british: cheu — aspirated 'ch', 'eu' = Korean 'ㅡ'
+    american: cheu — aspirated 'ch', 'eu' = Korean 'ㅡ'
+    australian: cheu — aspirated 'ch', 'eu' = Korean 'ㅡ'
 - glyph: 츼
   consonant: ㅊ
   vowel: ㅢ
@@ -2365,18 +2621,30 @@ syllables:
   block_type: A_RightBranch
   ipa: hi
   tag: allowed
+  음역_eum-yeok:
+    british: hi — 'h' as in 'hat', 'i' = 'ee'
+    american: hi — 'h' as in 'hat', 'i' = 'ee'
+    australian: hi — 'h' as in 'hat', 'i' = 'ee'
 - glyph: 해
   consonant: ㅎ
   vowel: ㅐ
   block_type: A_RightBranch
   ipa: hɛ
   tag: allowed
+  음역_eum-yeok:
+    british: 'heh — ㅎ: h as in ''hat'' + ㅐ: like e in ''set'''
+    american: 'heh — ㅎ: h as in ''hat'' + ㅐ: like e in ''set'''
+    australian: 'heh — ㅎ: h as in ''hat'' + ㅐ: like e in ''set'''
 - glyph: 헤
   consonant: ㅎ
   vowel: ㅔ
   block_type: A_RightBranch
   ipa: he
   tag: allowed
+  음역_eum-yeok:
+    british: 'heh — ㅎ: h + ㅔ: like e in ''set'''
+    american: 'heh — ㅎ: h + ㅔ: like e in ''set'''
+    australian: 'heh — ㅎ: h + ㅔ: like e in ''set'''
 - glyph: 혜
   consonant: ㅎ
   vowel: ㅖ
@@ -2449,6 +2717,10 @@ syllables:
   block_type: D_Horizontal
   ipa: hɯ
   tag: allowed
+  음역_eum-yeok:
+    british: heu — 'h' + 'eu' (Korean 'ㅡ')
+    american: heu — 'h' + 'eu' (Korean 'ㅡ')
+    australian: heu — 'h' + 'eu' (Korean 'ㅡ')
 - glyph: 희
   consonant: ㅎ
   vowel: ㅢ

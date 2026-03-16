@@ -104,3 +104,28 @@ Git
 - Re-run:
   - `./scripts/run_everything.sh`
 - Also run manual UI validation on iPad/iPhone simulators and Android emulator after refactor.
+
+## Latest Update (2026-03-16)
+- Added script: `scripts/generate_brightened_eum_yeok.py`
+  - Uses ChatGPT (OpenAI Responses API) to generate `음역_eum-yeok` for every syllable whose vowel is in the `brightened` stage from `vowels.yaml`.
+  - Generates all required accent keys: `british`, `american`, `australian`.
+  - Can print JSON output, save JSON (`--output-json`), and apply in place to `syllables.yaml` (`--apply`).
+  - Added TLS trust controls: `--ca-bundle` and `SSL_CERT_FILE` support with `certifi` fallback.
+  - Generalized stage selection: accepts `--teaching-stage`, or prompts from console when omitted.
+
+## Latest Script Validation (2026-03-16)
+- `python3 -m py_compile scripts/generate_brightened_eum_yeok.py`: PASS
+- `wc -l scripts/generate_brightened_eum_yeok.py`: `300` lines
+- `python3 /Users/david/PycharmProjects/Hangul_02/scripts/generate_brightened_eum_yeok.py` from `/tmp`:
+  - File path resolution: PASS (no more `FileNotFoundError`)
+  - API call: FAIL in this environment due to TLS certificate trust (`CERTIFICATE_VERIFY_FAILED`)
+- `python3.14 scripts/generate_brightened_eum_yeok.py --output-json scripts/brightened_eum_yeok_dry_run.json`:
+  - PASS
+  - Generated entries for 38 brightened-vowel syllables (all three accents).
+- `python3 scripts/generate_brightened_eum_yeok.py --output-json /tmp/out.json` (no stage, non-interactive):
+  - PASS (expected validation behavior): exits with `Missing teaching stage. Pass --teaching-stage.`
+- Updated stage prompt behavior:
+  - Script now always attempts console input when `--teaching-stage` is missing (even when stdin is not a TTY), then fails only if input is empty/unavailable.
+- `printf 'brightened\n' | python3.14 scripts/generate_brightened_eum_yeok.py --output-json /tmp/stage_prompt_test.json`:
+  - PASS
+  - Prompt accepted stage input from stdin and generated output.
