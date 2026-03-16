@@ -7,18 +7,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="e30c4343-85d7-4d91-97c5-465f4970e188" name="Changes" comment="Post refactoring">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/assets/data/vowels.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/assets/data/vowels.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/integration_test/app_flow_test.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/integration_test/app_flow_test.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/infra/vowel_yaml_loader.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/infra/vowel_yaml_loader.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/controllers/stage_flow_controller.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/controllers/stage_flow_controller.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/stage_app_bar_actions.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/stage_app_bar_actions.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/patrol_test/smoke_test.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/patrol_test/smoke_test.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/test/infra/yaml_loader_test.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/test/infra/yaml_loader_test.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/test/ui/hangul_presenter_stage_progression_test.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/test/ui/hangul_presenter_stage_progression_test.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/test/ui/helpers/hangul_presenter_stage_harness.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/test/ui/helpers/hangul_presenter_stage_harness.dart" afterDir="false" />
-    </list>
+    <list default="true" id="e30c4343-85d7-4d91-97c5-465f4970e188" name="Changes" comment="Post refactoring" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -68,7 +57,7 @@
     "SHELLCHECK.PATH": "/Users/david/Library/Application Support/JetBrains/PyCharm2025.3/plugins/Shell Script/shellcheck",
     "ai.playground.ignore.import.keys.banner.in.settings": "true",
     "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "brightened__vowels",
+    "git-widget-placeholder": "main",
     "last_opened_file_path": "/Users/david/PycharmProjects/Hangul_02",
     "node.js.detected.package.eslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
