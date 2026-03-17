@@ -51,7 +51,7 @@ void main() {
     expect(previousStageButton, findsOneWidget);
 
     await _moveToFirstStage(tester, previousStageButton);
-    expect(find.text("1) Let's start!"), findsOneWidget);
+    expect(_stageTitleStartingWith('1)'), findsOneWidget);
 
     await tester.tap(nextStageButton);
     await tester.pumpAndSettle();
@@ -76,13 +76,20 @@ Future<void> _moveToFirstStage(
   WidgetTester tester,
   Finder previousStageButton,
 ) async {
-  for (var i = 0; i < 6; i++) {
-    if (find.text("1) Let's start!").evaluate().isNotEmpty) {
+  for (var i = 0; i < 12; i++) {
+    if (_stageTitleStartingWith('1)').evaluate().isNotEmpty) {
       return;
     }
     await tester.tap(previousStageButton);
     await tester.pumpAndSettle();
   }
+}
+
+Finder _stageTitleStartingWith(String prefix) {
+  return find.byWidgetPredicate(
+    (widget) => widget is Text && (widget.data?.startsWith(prefix) ?? false),
+    description: 'Text starting with "$prefix"',
+  );
 }
 
 Future<void> _pumpUntilFound(

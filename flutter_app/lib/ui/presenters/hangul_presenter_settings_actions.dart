@@ -15,6 +15,25 @@ void _setControlScope(HangulPresenter presenter, ControlScope scope) {
   presenter.notifyListeners();
 }
 
+void _setIncludeSpecialSyllables(HangulPresenter presenter, bool include) {
+  if (presenter._glyphService.includeSpecialSyllables == include) {
+    return;
+  }
+  presenter._glyphService.setIncludeSpecialSyllables(include);
+  unawaited(presenter._settingsStore.saveIncludeSpecialSyllables(include));
+  presenter._coordinator
+      .onInputsChanged(leadingActive: presenter.leadingActive);
+  if (!presenter._glyphService.isCatalogReady) {
+    unawaited(
+      presenter._glyphService.ensureCatalogLoaded().then((_) {
+        presenter._coordinator
+            .onInputsChanged(leadingActive: presenter.leadingActive);
+      }),
+    );
+  }
+  presenter.notifyListeners();
+}
+
 void _applySettings(
   HangulPresenter presenter, {
   required int wpm,
@@ -23,8 +42,12 @@ void _applySettings(
   bool? leadingAnchorSelected,
   bool? verticalVowelAnchorSelected,
   bool? horizontalVowelAnchorSelected,
+  bool? includeSpecialSyllables,
 }) {
   presenter._settingsController.applySettings(wpm: wpm, accent: accent);
+  if (includeSpecialSyllables != null) {
+    presenter._glyphService.setIncludeSpecialSyllables(includeSpecialSyllables);
+  }
   if (leadingAnchorSelected != null &&
       verticalVowelAnchorSelected != null &&
       horizontalVowelAnchorSelected != null) {
@@ -39,6 +62,16 @@ void _applySettings(
     );
   } else if (controlScope != null) {
     presenter._controlScopeController.setScopeFromSettings(controlScope);
+  }
+  presenter._coordinator
+      .onInputsChanged(leadingActive: presenter.leadingActive);
+  if (!presenter._glyphService.isCatalogReady) {
+    unawaited(
+      presenter._glyphService.ensureCatalogLoaded().then((_) {
+        presenter._coordinator
+            .onInputsChanged(leadingActive: presenter.leadingActive);
+      }),
+    );
   }
   presenter.notifyListeners();
 }

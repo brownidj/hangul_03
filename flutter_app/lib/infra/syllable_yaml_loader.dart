@@ -8,23 +8,36 @@ import 'yaml_loader_error_mapper.dart';
 class SyllableYamlLoader {
   const SyllableYamlLoader();
 
+  static const Set<String> defaultIncludedTags = {'allowed'};
+
   Future<SyllableCatalog> loadCatalog() async {
+    return loadCatalogWithTags(defaultIncludedTags);
+  }
+
+  Future<SyllableCatalog> loadCatalogWithTags(Set<String> includeTags) async {
     try {
       final String yamlText =
           await rootBundle.loadString('assets/data/syllables.yaml');
-      return loadCatalogFromString(yamlText);
+      return loadCatalogFromString(yamlText, includeTags: includeTags);
     } catch (error) {
       throw mapYamlLoadError(error);
     }
   }
 
-  SyllableCatalog loadCatalogFromString(String yamlText) {
+  SyllableCatalog loadCatalogFromString(
+    String yamlText, {
+    Set<String> includeTags = defaultIncludedTags,
+  }) {
     final YamlMap doc = loadYaml(yamlText) as YamlMap;
     final YamlList syllables = doc['syllables'] as YamlList;
 
     final Map<String, String> map = {};
     for (final entry in syllables) {
       final YamlMap syllable = entry as YamlMap;
+      final String tag = _resolveTag(syllable);
+      if (!includeTags.contains(tag)) {
+        continue;
+      }
       final String consonant = syllable['consonant'] as String;
       final String vowel = syllable['vowel'] as String;
       final String glyph = syllable['glyph'] as String;
@@ -44,10 +57,24 @@ class SyllableYamlLoader {
   Future<Map<String, String>> loadSyllableTransliterations(
     String accent,
   ) async {
+    return loadSyllableTransliterationsWithTags(
+      accent,
+      includeTags: defaultIncludedTags,
+    );
+  }
+
+  Future<Map<String, String>> loadSyllableTransliterationsWithTags(
+    String accent, {
+    Set<String> includeTags = defaultIncludedTags,
+  }) async {
     try {
       final String yamlText =
           await rootBundle.loadString('assets/data/syllables.yaml');
-      return loadSyllableTransliterationsFromString(yamlText, accent);
+      return loadSyllableTransliterationsFromString(
+        yamlText,
+        accent,
+        includeTags: includeTags,
+      );
     } catch (error) {
       throw mapYamlLoadError(error);
     }
@@ -55,14 +82,19 @@ class SyllableYamlLoader {
 
   Map<String, String> loadSyllableTransliterationsFromString(
     String yamlText,
-    String accent,
-  ) {
+    String accent, {
+    Set<String> includeTags = defaultIncludedTags,
+  }) {
     final YamlMap doc = loadYaml(yamlText) as YamlMap;
     final YamlList syllables = doc['syllables'] as YamlList;
 
     final Map<String, String> transliterations = {};
     for (final entry in syllables) {
       final YamlMap syllable = entry as YamlMap;
+      final String tag = _resolveTag(syllable);
+      if (!includeTags.contains(tag)) {
+        continue;
+      }
       final String consonant = syllable['consonant'] as String;
       final String vowel = syllable['vowel'] as String;
       final YamlMap? raw = syllable['음역_eum-yeok'] as YamlMap?;
@@ -86,5 +118,11 @@ class SyllableYamlLoader {
     }
 
     return transliterations;
+  }
+
+  String _resolveTag(YamlMap syllable) {
+    final Object? raw = syllable['tag'];
+    final String tag = raw == null ? '' : raw.toString().trim();
+    return tag.isEmpty ? 'allowed' : tag;
   }
 }

@@ -10,6 +10,7 @@ class SettingsStore {
       'vertical_vowel_anchor_selected';
   static const String _keyHorizontalVowelAnchorSelected =
       'horizontal_vowel_anchor_selected';
+  static const String _keyIncludeSpecialSyllables = 'include_special_syllables';
 
   Future<String?> loadAccent() async {
     final prefs = await SharedPreferences.getInstance();
@@ -46,6 +47,11 @@ class SettingsStore {
     return prefs.getBool(_keyHorizontalVowelAnchorSelected);
   }
 
+  Future<bool?> loadIncludeSpecialSyllables() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_keyIncludeSpecialSyllables);
+  }
+
   Future<void> saveAccent(String accent) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_keyAccent, accent);
@@ -79,5 +85,10 @@ class SettingsStore {
   Future<void> saveHorizontalVowelAnchorSelected(bool selected) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_keyHorizontalVowelAnchorSelected, selected);
+  }
+
+  Future<void> saveIncludeSpecialSyllables(bool include) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_keyIncludeSpecialSyllables, include);
   }
 }

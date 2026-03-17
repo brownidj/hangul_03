@@ -4,12 +4,22 @@ import 'package:hangul_02/infra/syllable_yaml_loader.dart';
 import 'package:hangul_02/ui/services/hangul_glyph_service.dart';
 
 class _FakeSyllableYamlLoader extends SyllableYamlLoader {
-  _FakeSyllableYamlLoader(this._catalog);
+  _FakeSyllableYamlLoader(this._catalog, {SyllableCatalog? specialCatalog})
+      : _specialCatalog = specialCatalog;
 
   final SyllableCatalog _catalog;
+  final SyllableCatalog? _specialCatalog;
 
   @override
   Future<SyllableCatalog> loadCatalog() async {
+    return _catalog;
+  }
+
+  @override
+  Future<SyllableCatalog> loadCatalogWithTags(Set<String> includeTags) async {
+    if (includeTags.contains('special') && _specialCatalog != null) {
+      return _specialCatalog!;
+    }
     return _catalog;
   }
 }
@@ -87,5 +97,58 @@ void main() {
       horizontalVowelActive: false,
     );
     expect(after, '가');
+  });
+
+  test('ensureCatalogLoaded uses allowed-only by default', () async {
+    final service = HangulGlyphService(
+      loader: _FakeSyllableYamlLoader(
+        SyllableCatalog({
+          SyllableCatalog.keyOf('ㄱ', 'ㅏ'): '가',
+        }),
+        specialCatalog: SyllableCatalog({
+          SyllableCatalog.keyOf('ㄱ', 'ㅏ'): '가',
+          SyllableCatalog.keyOf('ㄴ', 'ㅒ'): '냬',
+        }),
+      ),
+    );
+
+    await service.ensureCatalogLoaded();
+
+    expect(
+      service.hasAllowedCombination(consonant: 'ㄱ', vowel: 'ㅏ'),
+      isTrue,
+    );
+    expect(
+      service.hasAllowedCombination(consonant: 'ㄴ', vowel: 'ㅒ'),
+      isFalse,
+    );
+  });
+
+  test('includeSpecialSyllables reloads catalog with special combinations', () async {
+    final service = HangulGlyphService(
+      loader: _FakeSyllableYamlLoader(
+        SyllableCatalog({
+          SyllableCatalog.keyOf('ㄱ', 'ㅏ'): '가',
+        }),
+        specialCatalog: SyllableCatalog({
+          SyllableCatalog.keyOf('ㄱ', 'ㅏ'): '가',
+          SyllableCatalog.keyOf('ㄴ', 'ㅒ'): '냬',
+        }),
+      ),
+    );
+
+    await service.ensureCatalogLoaded();
+    expect(
+      service.hasAllowedCombination(consonant: 'ㄴ', vowel: 'ㅒ'),
+      isFalse,
+    );
+
+    service.setIncludeSpecialSyllables(true);
+    await service.ensureCatalogLoaded();
+
+    expect(
+      service.hasAllowedCombination(consonant: 'ㄴ', vowel: 'ㅒ'),
+      isTrue,
+    );
   });
 }

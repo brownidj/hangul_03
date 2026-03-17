@@ -115,19 +115,13 @@ class StageFlowController extends ChangeNotifier {
     return _stageController.setStageIndex(index);
   }
 
-  void onNextStage1({required bool leadingActive}) {
-    _nav.onNextStage1WithPlay(
-      _uiService,
-      leadingActive: leadingActive,
-    );
+  void onNextStage1() {
+    _nav.onNextStage1(_uiService);
     notifyListeners();
   }
 
-  void onPreviousStage1({required bool leadingActive}) {
-    _nav.onPreviousStage1WithPlay(
-      _uiService,
-      leadingActive: leadingActive,
-    );
+  void onPreviousStage1() {
+    _nav.onPreviousStage1(_uiService);
     notifyListeners();
   }
 

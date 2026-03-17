@@ -128,6 +128,26 @@ class SettingsDrawer extends StatelessWidget {
                       ),
                     ],
                   ),
+                  const SizedBox(height: 16),
+                  SwitchListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text(
+                      'Include special syllables',
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: Color(0xFF1F2937),
+                      ),
+                    ),
+                    subtitle: const Text(
+                      'Show rare/marked combinations in selection.',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: Color(0xFF6B7280),
+                      ),
+                    ),
+                    value: presenter.includeSpecialSyllables,
+                    onChanged: presenter.setIncludeSpecialSyllables,
+                  ),
                 ],
               ),
             ),

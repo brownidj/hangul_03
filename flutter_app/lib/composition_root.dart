@@ -110,6 +110,8 @@ class _HangulAppState extends State<HangulApp> {
         await _settingsStore.loadVerticalVowelAnchorSelected();
     final horizontalVowelAnchorSelected =
         await _settingsStore.loadHorizontalVowelAnchorSelected();
+    final includeSpecialSyllables =
+        await _settingsStore.loadIncludeSpecialSyllables();
     final Accent accent = Accent.values.firstWhere(
       (value) => value.key == accentKey,
       orElse: () => Accent.british,
@@ -125,6 +127,7 @@ class _HangulAppState extends State<HangulApp> {
       leadingAnchorSelected: leadingAnchorSelected ?? true,
       verticalVowelAnchorSelected: verticalVowelAnchorSelected ?? false,
       horizontalVowelAnchorSelected: horizontalVowelAnchorSelected ?? false,
+      includeSpecialSyllables: includeSpecialSyllables ?? false,
     );
     if (stageIndex != null) {
       _hangulPresenter.restoreStageIndex(stageIndex);

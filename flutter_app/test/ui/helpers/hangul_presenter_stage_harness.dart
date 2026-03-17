@@ -72,6 +72,9 @@ class FakeSettingsStore extends SettingsStore {
 
   @override
   Future<void> saveHorizontalVowelAnchorSelected(bool selected) async {}
+
+  @override
+  Future<void> saveIncludeSpecialSyllables(bool include) async {}
 }
 
 class FakeSyllableYamlLoader extends SyllableYamlLoader {

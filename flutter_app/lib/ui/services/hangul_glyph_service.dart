@@ -10,6 +10,7 @@ class HangulGlyphService {
   final SyllableYamlLoader _loader;
   SyllableCatalog? _catalog;
   bool _catalogLoading = false;
+  bool _includeSpecialSyllables = false;
 
   Future<void> ensureCatalogLoaded() async {
     if (_catalog != null || _catalogLoading) {
@@ -17,12 +18,38 @@ class HangulGlyphService {
     }
     _catalogLoading = true;
     try {
-      _catalog = await _loader.loadCatalog();
+      _catalog = await _loader.loadCatalogWithTags(
+        _includeSpecialSyllables
+            ? {'allowed', 'special'}
+            : SyllableYamlLoader.defaultIncludedTags,
+      );
     } on Exception {
       _catalog = null;
     } finally {
       _catalogLoading = false;
     }
+  }
+
+  bool get isCatalogReady => _catalog != null;
+  bool get includeSpecialSyllables => _includeSpecialSyllables;
+
+  void setIncludeSpecialSyllables(bool include) {
+    if (_includeSpecialSyllables == include) {
+      return;
+    }
+    _includeSpecialSyllables = include;
+    _catalog = null;
+    _catalogLoading = false;
+  }
+
+  bool hasAllowedCombination({
+    required String consonant,
+    required String vowel,
+  }) {
+    if (_catalog == null) {
+      return false;
+    }
+    return _catalog!.hasCombination(consonant: consonant, vowel: vowel);
   }
 
   bool needsCatalog({

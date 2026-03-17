@@ -162,6 +162,7 @@ class HangulPresenter extends ChangeNotifier {
   String get stageName => _stageFlow.stageName;
   bool get stagePreviousEnabled => _stageFlow.stagePreviousEnabled;
   bool get stageNextEnabled => _stageFlow.stageNextEnabled;
+  bool get includeSpecialSyllables => _glyphService.includeSpecialSyllables;
 
   bool get playEnabled =>
       leadingActive ||
@@ -201,6 +202,8 @@ class HangulPresenter extends ChangeNotifier {
   void setAccent(Accent value) => _setAccent(this, value);
 
   void setControlScope(ControlScope scope) => _setControlScope(this, scope);
+  void setIncludeSpecialSyllables(bool include) =>
+      _setIncludeSpecialSyllables(this, include);
 
   void applySettings({
     required int wpm,
@@ -209,6 +212,7 @@ class HangulPresenter extends ChangeNotifier {
     bool? leadingAnchorSelected,
     bool? verticalVowelAnchorSelected,
     bool? horizontalVowelAnchorSelected,
+    bool? includeSpecialSyllables,
   }) =>
       _applySettings(
         this,
@@ -218,6 +222,7 @@ class HangulPresenter extends ChangeNotifier {
         leadingAnchorSelected: leadingAnchorSelected,
         verticalVowelAnchorSelected: verticalVowelAnchorSelected,
         horizontalVowelAnchorSelected: horizontalVowelAnchorSelected,
+        includeSpecialSyllables: includeSpecialSyllables,
       );
 
   void onNextConsonant() => _onNextConsonant(this);

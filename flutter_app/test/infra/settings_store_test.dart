@@ -40,4 +40,13 @@ void main() {
     final stageIndex = await store.loadStageIndex();
     expect(stageIndex, 2);
   });
+
+  test('SettingsStore persists and reads include special syllables', () async {
+    SharedPreferences.setMockInitialValues({});
+    final store = SettingsStore();
+
+    await store.saveIncludeSpecialSyllables(true);
+    final include = await store.loadIncludeSpecialSyllables();
+    expect(include, isTrue);
+  });
 }

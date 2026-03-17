@@ -9,7 +9,8 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('Stage 1 syllables include 음역_eum-yeok for each accent', () async {
-    final String vowelsYaml = File('assets/data/vowels.yaml').readAsStringSync();
+    final String vowelsYaml =
+        File('assets/data/vowels.yaml').readAsStringSync();
     final String consonantsYaml =
         File('assets/data/consonants.yaml').readAsStringSync();
     final String syllablesYaml =
@@ -90,7 +91,8 @@ void main() {
   test(
       'Highest configured stage syllables have viable TTS glyphs and 음역_eum-yeok accents',
       () {
-    final String vowelsYaml = File('assets/data/vowels.yaml').readAsStringSync();
+    final String vowelsYaml =
+        File('assets/data/vowels.yaml').readAsStringSync();
     final String consonantsYaml =
         File('assets/data/consonants.yaml').readAsStringSync();
     final String syllablesYaml =
@@ -102,6 +104,8 @@ void main() {
       'brightened',
       'y_vowels_1',
       'y_vowels_2',
+      'w_compounds_1',
+      'w_compounds_2',
     };
     const Set<String> highestStageConsonantTags = {'base', 'aspirated'};
 
@@ -132,8 +136,10 @@ void main() {
       final YamlMap syllable = entry as YamlMap;
       final String consonant = (syllable['consonant'] ?? '').toString();
       final String vowel = (syllable['vowel'] ?? '').toString();
+      final String tag = (syllable['tag'] ?? 'allowed').toString();
       if (highestStageConsonants.contains(consonant) &&
-          highestStageVowels.contains(vowel)) {
+          highestStageVowels.contains(vowel) &&
+          tag == 'allowed') {
         highestStageEntries.add(syllable);
       }
     }
@@ -153,7 +159,8 @@ void main() {
       expect(spellingish, isNotNull, reason: 'Missing 음역_eum-yeok for $glyph');
       for (final String accent in ['british', 'american', 'australian']) {
         final String? value = spellingish?[accent] as String?;
-        expect(value, isNotNull, reason: 'Missing 음역_eum-yeok.$accent for $glyph');
+        expect(value, isNotNull,
+            reason: 'Missing 음역_eum-yeok.$accent for $glyph');
         expect(
           value!.trim(),
           isNotEmpty,
@@ -161,5 +168,51 @@ void main() {
         );
       }
     }
+  });
+
+  test('Syllable matrix is complete for all consonant-vowel combinations', () {
+    final String vowelsYaml =
+        File('assets/data/vowels.yaml').readAsStringSync();
+    final String consonantsYaml =
+        File('assets/data/consonants.yaml').readAsStringSync();
+    final String syllablesYaml =
+        File('assets/data/syllables.yaml').readAsStringSync();
+
+    final YamlMap vowelsDoc = loadYaml(vowelsYaml) as YamlMap;
+    final YamlList vowels = vowelsDoc['vowels'] as YamlList;
+    final Set<String> allVowels = {
+      for (final entry in vowels)
+        if (entry is YamlMap) (entry['glyph'] ?? '').toString(),
+    }..remove('');
+
+    final YamlMap consonantsDoc = loadYaml(consonantsYaml) as YamlMap;
+    final YamlList consonants = consonantsDoc['consonants'] as YamlList;
+    final Set<String> allConsonants = {
+      for (final entry in consonants)
+        if (entry is YamlMap) (entry['glyph'] ?? '').toString(),
+    }..remove('');
+
+    final YamlMap syllableDoc = loadYaml(syllablesYaml) as YamlMap;
+    final YamlList syllables = syllableDoc['syllables'] as YamlList;
+    final Set<String> keys = {
+      for (final entry in syllables)
+        if (entry is YamlMap)
+          '${(entry['consonant'] ?? '').toString()}|${(entry['vowel'] ?? '').toString()}',
+    };
+
+    final List<String> missing = [];
+    for (final consonant in allConsonants) {
+      for (final vowel in allVowels) {
+        final key = '$consonant|$vowel';
+        if (!keys.contains(key)) {
+          missing.add(key);
+        }
+      }
+    }
+    expect(
+      missing,
+      isEmpty,
+      reason: 'Missing syllable rows for: ${missing.join(', ')}',
+    );
   });
 }

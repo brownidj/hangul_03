@@ -3366,3 +3366,105 @@ syllables:
   block_type: D_Horizontal
   ipa: hɰi
   tag: allowed
+
+# Matrix-complete rare/marked ㅒ combinations.
+- glyph: 꺠
+  consonant: ㄲ
+  vowel: ㅒ
+  block_type: A_RightBranch
+  ipa: k͈jɛ
+  tag: special
+- glyph: 컈
+  consonant: ㅋ
+  vowel: ㅒ
+  block_type: A_RightBranch
+  ipa: kʰjɛ
+  tag: special
+- glyph: 냬
+  consonant: ㄴ
+  vowel: ㅒ
+  block_type: A_RightBranch
+  ipa: njɛ
+  tag: special
+  음역_eum-yeok:
+    british: nyae — n + yae (short e)
+    american: nyae — n + yae (short e)
+    australian: nyae — n + yae (short e)
+- glyph: 댸
+  consonant: ㄷ
+  vowel: ㅒ
+  block_type: A_RightBranch
+  ipa: tjɛ
+  tag: special
+- glyph: 떄
+  consonant: ㄸ
+  vowel: ㅒ
+  block_type: A_RightBranch
+  ipa: t͈jɛ
+  tag: special
+- glyph: 턔
+  consonant: ㅌ
+  vowel: ㅒ
+  block_type: A_RightBranch
+  ipa: tʰjɛ
+  tag: special
+- glyph: 럐
+  consonant: ㄹ
+  vowel: ㅒ
+  block_type: A_RightBranch
+  ipa: ɾjɛ
+  tag: special
+- glyph: 먜
+  consonant: ㅁ
+  vowel: ㅒ
+  block_type: A_RightBranch
+  ipa: mjɛ
+  tag: special
+- glyph: 뱨
+  consonant: ㅂ
+  vowel: ㅒ
+  block_type: A_RightBranch
+  ipa: pjɛ
+  tag: special
+- glyph: 뺴
+  consonant: ㅃ
+  vowel: ㅒ
+  block_type: A_RightBranch
+  ipa: p͈jɛ
+  tag: special
+- glyph: 퍠
+  consonant: ㅍ
+  vowel: ㅒ
+  block_type: A_RightBranch
+  ipa: pʰjɛ
+  tag: special
+- glyph: 섀
+  consonant: ㅅ
+  vowel: ㅒ
+  block_type: A_RightBranch
+  ipa: ɕɛ
+  tag: special
+- glyph: 썌
+  consonant: ㅆ
+  vowel: ㅒ
+  block_type: A_RightBranch
+  ipa: ɕ͈ɛ
+  tag: special
+- glyph: 쨰
+  consonant: ㅉ
+  vowel: ㅒ
+  block_type: A_RightBranch
+  ipa: tɕ͈ɛ
+  tag: special
+- glyph: 챼
+  consonant: ㅊ
+  vowel: ㅒ
+  block_type: A_RightBranch
+  ipa: tɕʰɛ
+  tag: special
+- glyph: 햬
+  consonant: ㅎ
+  vowel: ㅒ
+  block_type: A_RightBranch
+  ipa: hjɛ
+  tag: special

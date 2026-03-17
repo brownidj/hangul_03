@@ -23,6 +23,7 @@ class ConsonantController extends ChangeNotifier {
   ConsonantLoadState get state => _state;
   HangulError? get error => _error;
   String get currentConsonant => _cycle?.current ?? '';
+  List<String> get consonants => _cycle?.glyphs ?? const [];
 
   Future<void> load() async {
     return _loadForTeachingStages(_teachingStages);

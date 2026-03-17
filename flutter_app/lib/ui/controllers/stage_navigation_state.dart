@@ -172,34 +172,6 @@ class StageNavigationState {
     _reloadStageVowels(stageController, verticalController, horizontalController);
   }
 
-  void onNextStage1WithPlay(
-    HangulUIService uiService, {
-    required bool leadingActive,
-  }) {
-    onNextStage1(uiService);
-    if (playHasBeenClicked) {
-      uiService.onPlayTapped(
-        leadingActive: leadingActive,
-        verticalVowelActive: verticalVowelActive,
-        horizontalVowelActive: horizontalVowelActive,
-      );
-    }
-  }
-
-  void onPreviousStage1WithPlay(
-    HangulUIService uiService, {
-    required bool leadingActive,
-  }) {
-    onPreviousStage1(uiService);
-    if (playHasBeenClicked) {
-      uiService.onPlayTapped(
-        leadingActive: leadingActive,
-        verticalVowelActive: verticalVowelActive,
-        horizontalVowelActive: horizontalVowelActive,
-      );
-    }
-  }
-
   void _reloadStageVowels(
     StageController stageController,
     VerticalVowelController verticalController,

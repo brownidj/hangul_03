@@ -76,9 +76,11 @@ syllables:
   - glyph: "가"
     consonant: "ㄱ"
     vowel: "ㅏ"
+    tag: allowed
   - glyph: "나"
     consonant: "ㄴ"
     vowel: "ㅏ"
+    tag: special
 ''';
 
 void main() {
@@ -146,12 +148,14 @@ void main() {
 
   test('VowelYamlLoader maps stages 7 and 8 to split w-compounds', () async {
     const loader = VowelYamlLoader();
-    final wCompounds1 = loader.loadVowelsByTeachingStageAndOrientationFromString(
+    final wCompounds1 =
+        loader.loadVowelsByTeachingStageAndOrientationFromString(
       _vowelsYaml,
       7,
       'vertical',
     );
-    final wCompounds2 = loader.loadVowelsByTeachingStageAndOrientationFromString(
+    final wCompounds2 =
+        loader.loadVowelsByTeachingStageAndOrientationFromString(
       _vowelsYaml,
       8,
       'vertical',
@@ -188,7 +192,17 @@ void main() {
     const loader = SyllableYamlLoader();
     final catalog = loader.loadCatalogFromString(_syllablesYaml);
     expect(catalog.glyphFor(consonant: 'ㄱ', vowel: 'ㅏ'), '가');
-    expect(catalog.glyphFor(consonant: 'ㄴ', vowel: 'ㅏ'), '나');
+    expect(catalog.glyphFor(consonant: 'ㄴ', vowel: 'ㅏ'), isNull);
     expect(catalog.glyphFor(consonant: 'ㄷ', vowel: 'ㅏ'), isNull);
+  });
+
+  test('SyllableYamlLoader can include special-tag rows on demand', () async {
+    const loader = SyllableYamlLoader();
+    final catalog = loader.loadCatalogFromString(
+      _syllablesYaml,
+      includeTags: {'allowed', 'special'},
+    );
+    expect(catalog.glyphFor(consonant: 'ㄱ', vowel: 'ㅏ'), '가');
+    expect(catalog.glyphFor(consonant: 'ㄴ', vowel: 'ㅏ'), '나');
   });
 }

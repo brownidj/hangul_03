@@ -107,6 +107,7 @@ void main() {
       aspiratedConsonants: ['ㅋ', 'ㅌ', 'ㅍ'],
       catalogEntries: {
         SyllableCatalog.keyOf('ㄱ', 'v1'): 'A',
+        SyllableCatalog.keyOf('ㄴ', 'v1'): 'A2',
         SyllableCatalog.keyOf('ㅋ', 'v1'): 'B',
         SyllableCatalog.keyOf('ㅌ', 'v1'): 'C',
         SyllableCatalog.keyOf('ㅍ', 'v1'): 'D',
@@ -207,8 +208,10 @@ void main() {
 
     await advanceStage(harness);
     expect(harness.presenter.stageName, '7) W-compounds (1)');
-    expect(harness.verticalController.vowels, ['v1', 'v2', 'vb', 'vy1', 'vy2', 'vw1']);
-    expect(harness.horizontalController.vowels, ['h1', 'h2', 'hy1', 'hy2', 'hw1']);
+    expect(harness.verticalController.vowels,
+        ['v1', 'v2', 'vb', 'vy1', 'vy2', 'vw1']);
+    expect(
+        harness.horizontalController.vowels, ['h1', 'h2', 'hy1', 'hy2', 'hw1']);
 
     await advanceStage(harness);
     expect(harness.presenter.stageName, '8) W-compounds (2)');
