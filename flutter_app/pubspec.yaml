@@ -1,5 +1,5 @@
 name: hangul_02
-version: 0.1.0
+version: 0.2.1+46
 publish_to: 'none'
 
 environment:
@@ -12,6 +12,7 @@ dependencies:
   flutter_tts: ^4.0.2
   http: ^1.2.1
   path_provider: ^2.1.4
+  package_info_plus: ^8.0.2
   shared_preferences: ^2.2.3
   yaml: ^3.1.2
 
@@ -29,6 +30,7 @@ flutter_launcher_icons:
   image_path: assets/images/icons/new_app_icon.png
   android: true
   ios: true
+  remove_alpha_ios: true
   web:
     generate: true
     image_path: assets/images/icons/new_app_icon.png
@@ -55,6 +57,7 @@ flutter:
     - assets/images/icons/AU_flag_icon.png
     - assets/images/icons/UK_flag_icon.png
     - assets/images/icons/US_flag_icon.png
+    - shorebird.yaml
 
 patrol:
   android:

@@ -159,6 +159,7 @@ class HangulPresenter extends ChangeNotifier {
   bool get playHasBeenClicked => _stageFlow.playHasBeenClicked;
   int get wpm => audioSelection.selectedWpm;
   int get stageIndex => _stageFlow.stageIndex;
+  List<String> get stageNames => _stageFlow.stageNames;
   String get stageName => _stageFlow.stageName;
   bool get stagePreviousEnabled => _stageFlow.stagePreviousEnabled;
   bool get stageNextEnabled => _stageFlow.stageNextEnabled;
@@ -232,6 +233,8 @@ class HangulPresenter extends ChangeNotifier {
   void onPreviousStage() => _onPreviousStage(this);
 
   void onNextStage() => _onNextStage(this);
+
+  void onSelectStage(int stageIndex) => _onSelectStage(this, stageIndex);
 
   void onNextVerticalVowel() => _onNextVerticalVowel(this);
 

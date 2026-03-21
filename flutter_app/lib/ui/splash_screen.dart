@@ -1,12 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
-class SplashScreen extends StatelessWidget {
+class SplashScreen extends StatefulWidget {
   const SplashScreen({
     super.key,
     required this.onStart,
   });
 
   final VoidCallback onStart;
+
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> {
+  late final Future<String> _versionLabel = _loadVersionLabel();
+
+  Future<String> _loadVersionLabel() async {
+    final info = await PackageInfo.fromPlatform();
+    return 'v${info.version} (${info.buildNumber})';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -18,6 +31,35 @@ class SplashScreen extends StatelessWidget {
             child: Image.asset(
               'assets/images/splash_screens/portrait.png',
               fit: BoxFit.cover,
+            ),
+          ),
+          SafeArea(
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: Padding(
+                padding: const EdgeInsets.only(top: 16),
+                child: FutureBuilder<String>(
+                  future: _versionLabel,
+                  builder: (context, snapshot) {
+                    final String label = snapshot.data ?? '';
+                    return Text(
+                      label,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        shadows: [
+                          Shadow(
+                            blurRadius: 4,
+                            color: Colors.black54,
+                            offset: Offset(0, 1),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                ),
+              ),
             ),
           ),
           SafeArea(
@@ -63,7 +105,7 @@ class SplashScreen extends StatelessWidget {
                     ),
                     const SizedBox(height: 12),
                     FilledButton(
-                      onPressed: onStart,
+                      onPressed: widget.onStart,
                       style: FilledButton.styleFrom(
                         backgroundColor: const Color(0xFFF7F7F7),
                         foregroundColor: const Color(0xFF1F2937),

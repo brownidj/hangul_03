@@ -19,8 +19,10 @@ class StageFlowController extends ChangeNotifier {
       TeachingStage(name: '4) More base consonants', teachingStages: [1, 2, 3]),
       TeachingStage(name: '5) Y-vowels (1)', teachingStages: [1, 2, 3, 5]),
       TeachingStage(name: '6) Y-vowels (2)', teachingStages: [1, 2, 3, 5, 6]),
-      TeachingStage(name: '7) W-compounds (1)', teachingStages: [1, 2, 3, 5, 6, 7]),
-      TeachingStage(name: '8) W-compounds (2)', teachingStages: [1, 2, 3, 5, 6, 7, 8]),
+      TeachingStage(
+          name: '7) W-compounds (1)', teachingStages: [1, 2, 3, 5, 6, 7]),
+      TeachingStage(
+          name: '8) W-compounds (2)', teachingStages: [1, 2, 3, 5, 6, 7, 8]),
     ],
   })  : _verticalController = verticalController,
         _horizontalController = horizontalController,
@@ -41,6 +43,7 @@ class StageFlowController extends ChangeNotifier {
   bool get playHasBeenClicked => _nav.playHasBeenClicked;
 
   int get stageIndex => _stageController.stageIndex;
+  List<String> get stageNames => _stageController.stageNames;
   String get stageName => _stageController.stageName;
   bool get stagePreviousEnabled => _stageController.hasPrevious;
   bool get stageNextEnabled => _stageController.hasNext;

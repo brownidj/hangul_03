@@ -19,10 +19,8 @@ void main() {
       await _moveToFirstStage($);
       await $.waitUntilVisible($("1) Let's start!"));
 
-      await $(AppBar).$(Icons.chevron_right).tap();
-      await $.waitUntilVisible($('2) More stems'));
-      await $(AppBar).$(Icons.chevron_right).tap();
-      await $.waitUntilVisible($('3) Brightened vowels'));
+      await _selectStage($, '2) More stems');
+      await _selectStage($, '3) Brightened vowels');
 
       await $('Play').tap();
       await $.waitUntilVisible($('Repeat'));
@@ -35,7 +33,13 @@ Future<void> _moveToFirstStage(PatrolIntegrationTester $) async {
     if (find.text("1) Let's start!").evaluate().isNotEmpty) {
       return;
     }
-    await $(AppBar).$(Icons.chevron_left).tap();
-    await $.pumpAndSettle();
+    await _selectStage($, "1) Let's start!");
   }
+}
+
+Future<void> _selectStage(PatrolIntegrationTester $, String stageLabel) async {
+  await $(AppBar).$(Icons.arrow_drop_down).tap();
+  await $.pumpAndSettle();
+  await $(stageLabel).tap();
+  await $.pumpAndSettle();
 }

@@ -22,57 +22,41 @@ class StageAppBarActions extends StatelessWidget {
     return ListenableBuilder(
       listenable: presenter,
       builder: (context, _) {
-        final Widget stageTitle = Text(
-          presenter.stageName,
-          style: const TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-            color: Color(0xFF1F2937),
+        final Widget selector = DropdownButtonHideUnderline(
+          child: DropdownButton<int>(
+            value: presenter.stageIndex,
+            icon: const Icon(Icons.arrow_drop_down, size: 18),
+            style: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+              color: Color(0xFF1F2937),
+            ),
+            items: [
+              for (var i = 0; i < presenter.stageNames.length; i++)
+                DropdownMenuItem<int>(
+                  value: i,
+                  child: Text(presenter.stageNames[i]),
+                ),
+            ],
+            onChanged: (value) {
+              if (value == null) {
+                return;
+              }
+              presenter.onSelectStage(value);
+            },
           ),
         );
 
         return Padding(
           padding: const EdgeInsets.only(right: 12),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              FilledButton(
-                onPressed: presenter.stagePreviousEnabled
-                    ? presenter.onPreviousStage
-                    : null,
-                style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFFF7F7F7),
-                  foregroundColor: const Color(0xFF1F2937),
-                  minimumSize: const Size(32, 28),
-                  padding: EdgeInsets.zero,
-                  shape: const StadiumBorder(),
-                ),
-                child: const Icon(Icons.chevron_left, size: 18),
-              ),
-              const SizedBox(width: 6),
-              presenter.stageName == _brightenedVowelsStageName
-                  ? Tooltip(
-                      message: _brightenedVowelsTooltipMessage,
-                      triggerMode: TooltipTriggerMode.longPress,
-                      showDuration: const Duration(seconds: 10),
-                      child: stageTitle,
-                    )
-                  : stageTitle,
-              const SizedBox(width: 6),
-              FilledButton(
-                onPressed:
-                    presenter.stageNextEnabled ? presenter.onNextStage : null,
-                style: FilledButton.styleFrom(
-                  backgroundColor: const Color(0xFFF7F7F7),
-                  foregroundColor: const Color(0xFF1F2937),
-                  minimumSize: const Size(32, 28),
-                  padding: EdgeInsets.zero,
-                  shape: const StadiumBorder(),
-                ),
-                child: const Icon(Icons.chevron_right, size: 18),
-              ),
-            ],
-          ),
+          child: presenter.stageName == _brightenedVowelsStageName
+              ? Tooltip(
+                  message: _brightenedVowelsTooltipMessage,
+                  triggerMode: TooltipTriggerMode.longPress,
+                  showDuration: const Duration(seconds: 10),
+                  child: selector,
+                )
+              : selector,
         );
       },
     );

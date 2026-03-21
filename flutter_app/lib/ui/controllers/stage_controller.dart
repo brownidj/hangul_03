@@ -13,6 +13,7 @@ class StageController extends ChangeNotifier {
   int _index;
 
   TeachingStage get currentStage => _stages[_index];
+  List<String> get stageNames => _stages.map((stage) => stage.name).toList();
   int get stageIndex => _index;
   String get stageName => currentStage.name;
   List<int> get teachingStages => currentStage.teachingStages;

@@ -26,7 +26,7 @@ void main() {
     expect(find.byType(AppBar), findsOneWidget);
   });
 
-  testWidgets('navigates stages from app bar controls', (tester) async {
+  testWidgets('navigates stages from app bar dropdown', (tester) async {
     await tester.pumpWidget(const HangulApp());
     await tester.tap(find.text('Start'));
     await tester.pump();
@@ -37,28 +37,16 @@ void main() {
       timeout: const Duration(seconds: 15),
     );
 
-    final Finder appBar = find.byType(AppBar);
-    final Finder nextStageButton = find.descendant(
-      of: appBar,
-      matching: find.widgetWithIcon(FilledButton, Icons.chevron_right),
-    );
-    final Finder previousStageButton = find.descendant(
-      of: appBar,
-      matching: find.widgetWithIcon(FilledButton, Icons.chevron_left),
-    );
+    final Finder stageDropdown = find.byType(DropdownButton<int>);
+    expect(stageDropdown, findsOneWidget);
 
-    expect(nextStageButton, findsOneWidget);
-    expect(previousStageButton, findsOneWidget);
-
-    await _moveToFirstStage(tester, previousStageButton);
+    await _selectStage(tester, stageDropdown, "1) Let's start!");
     expect(_stageTitleStartingWith('1)'), findsOneWidget);
 
-    await tester.tap(nextStageButton);
-    await tester.pumpAndSettle();
+    await _selectStage(tester, stageDropdown, '2) More stems');
     expect(find.text('2) More stems'), findsOneWidget);
 
-    await tester.tap(nextStageButton);
-    await tester.pumpAndSettle();
+    await _selectStage(tester, stageDropdown, '3) Brightened vowels');
     expect(find.text('3) Brightened vowels'), findsOneWidget);
 
     final Finder playButton = find.widgetWithText(FilledButton, 'Play');
@@ -66,23 +54,20 @@ void main() {
     await tester.tap(playButton);
     await tester.pumpAndSettle();
 
-    await tester.tap(previousStageButton);
-    await tester.pumpAndSettle();
+    await _selectStage(tester, stageDropdown, '2) More stems');
     expect(find.text('2) More stems'), findsOneWidget);
   });
 }
 
-Future<void> _moveToFirstStage(
+Future<void> _selectStage(
   WidgetTester tester,
-  Finder previousStageButton,
+  Finder stageDropdown,
+  String stageLabel,
 ) async {
-  for (var i = 0; i < 12; i++) {
-    if (_stageTitleStartingWith('1)').evaluate().isNotEmpty) {
-      return;
-    }
-    await tester.tap(previousStageButton);
-    await tester.pumpAndSettle();
-  }
+  await tester.tap(stageDropdown);
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(stageLabel).last);
+  await tester.pumpAndSettle();
 }
 
 Finder _stageTitleStartingWith(String prefix) {

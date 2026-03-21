@@ -21,6 +21,7 @@ class Panel extends StatelessWidget {
     this.onAnchorPressed,
     this.anchorSelected = false,
     this.anchorEnabled = true,
+    this.anchorTooltipMessage,
   });
 
   final String label;
@@ -41,6 +42,7 @@ class Panel extends StatelessWidget {
   final VoidCallback? onAnchorPressed;
   final bool anchorSelected;
   final bool anchorEnabled;
+  final String? anchorTooltipMessage;
 
   @override
   Widget build(BuildContext context) {
@@ -98,24 +100,11 @@ class Panel extends StatelessWidget {
               child: Row(
                 children: [
                   if (showAnchor)
-                    IconButton(
+                    _AnchorIconButton(
                       onPressed:
                           anchorEnabled ? (onAnchorPressed ?? () {}) : null,
-                      icon: const Icon(Icons.anchor),
-                      isSelected: anchorSelected,
-                      selectedIcon: const Icon(Icons.anchor),
-                      iconSize: 18,
-                      style: IconButton.styleFrom(
-                        backgroundColor: anchorSelected
-                            ? const Color(0xFF1F2937)
-                            : const Color(0xFFF7F7F7),
-                        foregroundColor: anchorSelected
-                            ? Colors.white
-                            : const Color(0xFF1F2937),
-                        minimumSize: const Size(32, 32),
-                        padding: EdgeInsets.zero,
-                        shape: const CircleBorder(),
-                      ),
+                      selected: anchorSelected,
+                      tooltipMessage: anchorTooltipMessage,
                     ),
                 ],
               ),
@@ -154,6 +143,46 @@ class Panel extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+class _AnchorIconButton extends StatelessWidget {
+  const _AnchorIconButton({
+    required this.onPressed,
+    required this.selected,
+    this.tooltipMessage,
+  });
+
+  final VoidCallback? onPressed;
+  final bool selected;
+  final String? tooltipMessage;
+
+  @override
+  Widget build(BuildContext context) {
+    final Widget button = IconButton(
+      onPressed: onPressed,
+      icon: const Icon(Icons.anchor),
+      isSelected: selected,
+      selectedIcon: const Icon(Icons.anchor),
+      iconSize: 18,
+      style: IconButton.styleFrom(
+        backgroundColor:
+            selected ? const Color(0xFF1F2937) : const Color(0xFFF7F7F7),
+        foregroundColor: selected ? Colors.white : const Color(0xFF1F2937),
+        minimumSize: const Size(32, 32),
+        padding: EdgeInsets.zero,
+        shape: const CircleBorder(),
+      ),
+    );
+    if (tooltipMessage == null || tooltipMessage!.isEmpty) {
+      return button;
+    }
+    return Tooltip(
+      message: tooltipMessage!,
+      triggerMode: TooltipTriggerMode.longPress,
+      showDuration: const Duration(seconds: 10),
+      child: button,
     );
   }
 }

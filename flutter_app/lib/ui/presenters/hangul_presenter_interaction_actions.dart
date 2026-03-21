@@ -60,6 +60,19 @@ void _onNextStage(HangulPresenter presenter) {
   presenter.notifyListeners();
 }
 
+void _onSelectStage(HangulPresenter presenter, int stageIndex) {
+  final bool changed = presenter._stageFlow.setStageIndex(stageIndex);
+  if (changed) {
+    unawaited(
+      presenter.consonantController.loadForTeachingStages(
+        _consonantStagesForStageIndex(presenter.stageIndex),
+      ),
+    );
+    unawaited(presenter._settingsStore.saveStageIndex(presenter.stageIndex));
+  }
+  presenter.notifyListeners();
+}
+
 void _onNextVerticalVowel(HangulPresenter presenter) {
   presenter._stageFlow.onNextVerticalVowel();
   _skipUnavailableVowelSelections(
