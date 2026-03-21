@@ -1,5 +1,5 @@
 name: hangul_02
-version: 0.2.1+148
+version: 0.2.1+150
 publish_to: 'none'
 
 environment:
@@ -61,4 +61,4 @@ flutter:
 
 patrol:
   android:
-    package_name: com.example.hangul_02
+    package_name: org.topository.sayithangul

@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
@@ -5,8 +7,37 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+val keystoreProperties = Properties()
+val keystorePropertiesFile = rootProject.file("key.properties")
+if (!keystorePropertiesFile.exists()) {
+    throw GradleException(
+        "Missing android/key.properties for release signing. " +
+            "Create it with storeFile, storePassword, keyAlias, and keyPassword.",
+    )
+}
+keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
+
+fun requiredKeystoreProperty(name: String): String {
+    val direct = keystoreProperties.getProperty(name)?.trim()
+    if (!direct.isNullOrEmpty()) {
+        return direct
+    }
+    val fallbackKey = keystoreProperties.stringPropertyNames().firstOrNull {
+        it.endsWith(name)
+    }
+    val fallback = fallbackKey?.let { keystoreProperties.getProperty(it)?.trim() }
+    if (!fallback.isNullOrEmpty()) {
+        return fallback
+    }
+    val availableKeys = keystoreProperties.stringPropertyNames().sorted().joinToString(", ")
+    throw GradleException(
+        "Missing '$name' in android/key.properties. " +
+            "Available keys: [$availableKeys]",
+    )
+}
+
 android {
-    namespace = "com.example.hangul_02"
+    namespace = "org.topository.sayithangul"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -21,7 +52,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.hangul_02"
+        applicationId = "org.topository.sayithangul"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -36,11 +67,18 @@ android {
         execution = "ANDROIDX_TEST_ORCHESTRATOR"
     }
 
+    signingConfigs {
+        create("release") {
+            storeFile = rootProject.file(requiredKeystoreProperty("storeFile"))
+            storePassword = requiredKeystoreProperty("storePassword")
+            keyAlias = requiredKeystoreProperty("keyAlias")
+            keyPassword = requiredKeystoreProperty("keyPassword")
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("release")
         }
     }
 }

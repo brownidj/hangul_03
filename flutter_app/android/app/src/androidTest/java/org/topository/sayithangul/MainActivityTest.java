@@ -1,4 +1,4 @@
-package com.example.hangul_02;
+package org.topository.sayithangul;
 
 import androidx.test.platform.app.InstrumentationRegistry;
 import org.junit.Test;
