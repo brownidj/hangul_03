@@ -476,7 +476,7 @@
 			baseConfigurationReference = 57C4EE54163D4650AECDA6E7 /* Pods-RunnerTests.debug.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				CURRENT_PROJECT_VERSION = 47;
+				CURRENT_PROJECT_VERSION = 148;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 0.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.hangul02.RunnerTests;
@@ -491,7 +491,7 @@
 			baseConfigurationReference = CFAAFCB0CC50864E6E5D7AF7 /* Pods-RunnerTests.release.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				CURRENT_PROJECT_VERSION = 47;
+				CURRENT_PROJECT_VERSION = 148;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 0.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.hangul02.RunnerTests;
@@ -506,7 +506,7 @@
 			baseConfigurationReference = F059AD82A0B2ECCC86A32E16 /* Pods-RunnerTests.profile.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
-				CURRENT_PROJECT_VERSION = 47;
+				CURRENT_PROJECT_VERSION = 148;
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 0.2.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.hangul02.RunnerTests;
