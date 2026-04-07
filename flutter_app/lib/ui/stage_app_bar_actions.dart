@@ -53,6 +53,32 @@ class StageAppBarActions extends StatelessWidget {
             },
           ),
         );
+        final Widget? batchimActivitySelector = presenter.isBatchimStage
+            ? DropdownButtonHideUnderline(
+                child: DropdownButton<BatchimActivityMode>(
+                  value: presenter.batchimActivityMode,
+                  icon: const Icon(Icons.arrow_drop_down, size: 18),
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF1F2937),
+                  ),
+                  items: [
+                    for (final mode in presenter.batchimActivityModes)
+                      DropdownMenuItem<BatchimActivityMode>(
+                        value: mode,
+                        child: Text(presenter.batchimActivityLabel(mode)),
+                      ),
+                  ],
+                  onChanged: (value) {
+                    if (value == null) {
+                      return;
+                    }
+                    presenter.setBatchimActivityMode(value);
+                  },
+                ),
+              )
+            : null;
 
         final String? tooltipMessage =
             presenter.stageName == _brightenedVowelsStageName
@@ -63,14 +89,26 @@ class StageAppBarActions extends StatelessWidget {
 
         return Padding(
           padding: const EdgeInsets.only(right: 12),
-          child: tooltipMessage == null
-              ? selector
-              : Tooltip(
-                  message: tooltipMessage,
-                  triggerMode: TooltipTriggerMode.longPress,
-                  showDuration: const Duration(seconds: 10),
-                  child: selector,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              tooltipMessage == null
+                  ? selector
+                  : Tooltip(
+                      message: tooltipMessage,
+                      triggerMode: TooltipTriggerMode.longPress,
+                      showDuration: const Duration(seconds: 10),
+                      child: selector,
+                    ),
+              if (batchimActivitySelector != null) ...[
+                const SizedBox(width: 8),
+                Tooltip(
+                  message: 'Stage 9 activity',
+                  child: batchimActivitySelector,
                 ),
+              ],
+            ],
+          ),
         );
       },
     );

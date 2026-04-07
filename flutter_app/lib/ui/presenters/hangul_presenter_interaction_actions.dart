@@ -37,6 +37,7 @@ void _onPreviousConsonant(HangulPresenter presenter) {
 void _onPreviousStage(HangulPresenter presenter) {
   final bool changed = presenter._stageFlow.onPreviousStage();
   if (changed) {
+    presenter._resetBatchimActivityMode();
     unawaited(
       presenter.consonantController.loadForTeachingStages(
         _consonantStagesForStageIndex(presenter.stageIndex),
@@ -51,6 +52,7 @@ void _onPreviousStage(HangulPresenter presenter) {
 void _onNextStage(HangulPresenter presenter) {
   final bool changed = presenter._stageFlow.onNextStage();
   if (changed) {
+    presenter._resetBatchimActivityMode();
     unawaited(
       presenter.consonantController.loadForTeachingStages(
         _consonantStagesForStageIndex(presenter.stageIndex),
@@ -65,6 +67,7 @@ void _onNextStage(HangulPresenter presenter) {
 void _onSelectStage(HangulPresenter presenter, int stageIndex) {
   final bool changed = presenter._stageFlow.setStageIndex(stageIndex);
   if (changed) {
+    presenter._resetBatchimActivityMode();
     unawaited(
       presenter.consonantController.loadForTeachingStages(
         _consonantStagesForStageIndex(presenter.stageIndex),
@@ -171,6 +174,7 @@ void _onPreviousStage1(HangulPresenter presenter) {
 
 void _restoreStageIndex(HangulPresenter presenter, int stageIndex) {
   presenter._stageFlow.setStageIndex(stageIndex);
+  presenter._resetBatchimActivityMode();
   unawaited(
     presenter.consonantController.loadForTeachingStages(
       _consonantStagesForStageIndex(presenter.stageIndex),

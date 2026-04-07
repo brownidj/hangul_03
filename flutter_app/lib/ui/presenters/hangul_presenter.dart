@@ -30,6 +30,129 @@ import '../control_scope.dart';
 part 'hangul_presenter_settings_actions.dart';
 part 'hangul_presenter_interaction_actions.dart';
 
+enum BatchimActivityMode {
+  learn,
+  exerciseA,
+  exerciseB,
+  exerciseC,
+}
+
+class BatchimExerciseAQuestion {
+  const BatchimExerciseAQuestion({
+    required this.prompt,
+    required this.words,
+    required this.sameFinalSound,
+    required this.explanation,
+  });
+
+  final String prompt;
+  final List<String> words;
+  final bool sameFinalSound;
+  final String explanation;
+}
+
+class BatchimExerciseBQuestion {
+  const BatchimExerciseBQuestion({
+    required this.word,
+    required this.correctBucket,
+  });
+
+  final String word;
+  final String correctBucket;
+}
+
+class BatchimExerciseCQuestion {
+  const BatchimExerciseCQuestion({
+    required this.leftWord,
+    required this.rightWord,
+    required this.targetEnding,
+    required this.correctSide,
+    required this.explanation,
+  });
+
+  final String leftWord;
+  final String rightWord;
+  final String targetEnding;
+  final int correctSide;
+  final String explanation;
+}
+
+const List<BatchimExerciseAQuestion> _batchimExerciseAQuestions =
+    <BatchimExerciseAQuestion>[
+  BatchimExerciseAQuestion(
+    prompt: 'Do these end with the same final sound?',
+    words: ['옷', '낮', '꽃', '빛'],
+    sameFinalSound: true,
+    explanation:
+        'Yes. In final position, these neutralize to the ㄷ-family clipped [t̚] ending.',
+  ),
+  BatchimExerciseAQuestion(
+    prompt: 'Do these end with the same final sound?',
+    words: ['국', '굴'],
+    sameFinalSound: false,
+    explanation: 'No. 국 ends in ㄱ-final [k̚], while 굴 ends in ㄹ-final [l].',
+  ),
+  BatchimExerciseAQuestion(
+    prompt: 'Do these end with the same final sound?',
+    words: ['밥', '갑'],
+    sameFinalSound: true,
+    explanation: 'Yes. Both end in the ㅂ-final clipped [p̚] sound.',
+  ),
+];
+
+const List<BatchimExerciseBQuestion> _batchimExerciseBQuestions =
+    <BatchimExerciseBQuestion>[
+  BatchimExerciseBQuestion(word: '국', correctBucket: 'ㄱ'),
+  BatchimExerciseBQuestion(word: '눈', correctBucket: 'ㄴ'),
+  BatchimExerciseBQuestion(word: '옷', correctBucket: 'ㄷ'),
+  BatchimExerciseBQuestion(word: '발', correctBucket: 'ㄹ'),
+  BatchimExerciseBQuestion(word: '밤', correctBucket: 'ㅁ'),
+  BatchimExerciseBQuestion(word: '밥', correctBucket: 'ㅂ'),
+  BatchimExerciseBQuestion(word: '강', correctBucket: 'ㅇ'),
+];
+
+const List<BatchimExerciseCQuestion> _batchimExerciseCQuestions =
+    <BatchimExerciseCQuestion>[
+  BatchimExerciseCQuestion(
+    leftWord: '밤',
+    rightWord: '밥',
+    targetEnding: 'm',
+    correctSide: 0,
+    explanation: '밤 ends with ㅁ-final [m]. 밥 ends with ㅂ-final [p̚].',
+  ),
+  BatchimExerciseCQuestion(
+    leftWord: '강',
+    rightWord: '감',
+    targetEnding: 'ng',
+    correctSide: 0,
+    explanation: '강 ends with ㅇ-final [ŋ]. 감 ends with ㅁ-final [m].',
+  ),
+  BatchimExerciseCQuestion(
+    leftWord: '밥',
+    rightWord: '박',
+    targetEnding: 'clipped p',
+    correctSide: 0,
+    explanation: '밥 ends with ㅂ-final [p̚]. 박 ends with ㄱ-final [k̚].',
+  ),
+  BatchimExerciseCQuestion(
+    leftWord: '옷',
+    rightWord: '온',
+    targetEnding: 'clipped t',
+    correctSide: 0,
+    explanation: '옷 ends in the ㄷ-family [t̚]. 온 ends with ㄴ-final [n].',
+  ),
+];
+
+const List<String> _batchimBuckets = <String>[
+  'ㄱ',
+  'ㄴ',
+  'ㄷ',
+  'ㄹ',
+  'ㅁ',
+  'ㅂ',
+  'ㅇ'
+];
+
 class HangulPresenter extends ChangeNotifier {
   HangulPresenter({
     required this.verticalVowelController,
@@ -125,6 +248,12 @@ class HangulPresenter extends ChangeNotifier {
   late final StageFlowController _stageFlow;
   late final FinalConsonantController _finalConsonantController;
   String _hangulGlyph = '';
+  BatchimActivityMode _batchimActivityMode = BatchimActivityMode.learn;
+  int _exerciseAIndex = 0;
+  int _exerciseBIndex = 0;
+  int _exerciseCIndex = 0;
+  String _exerciseFeedback = '';
+  bool? _exerciseCorrect;
 
   bool get leadingActive => _panelActivationController.leadingActive;
   bool get verticalVowelActive => _stageFlow.verticalVowelActive;
@@ -177,6 +306,35 @@ class HangulPresenter extends ChangeNotifier {
   bool get stageNextEnabled => _stageFlow.stageNextEnabled;
   bool get includeSpecialSyllables => _glyphService.includeSpecialSyllables;
   bool get isBatchimStage => stageIndex >= 8;
+  BatchimActivityMode get batchimActivityMode => _batchimActivityMode;
+  List<BatchimActivityMode> get batchimActivityModes =>
+      BatchimActivityMode.values;
+  BatchimExerciseAQuestion get exerciseAQuestion =>
+      _batchimExerciseAQuestions[_exerciseAIndex];
+  BatchimExerciseBQuestion get exerciseBQuestion =>
+      _batchimExerciseBQuestions[_exerciseBIndex];
+  BatchimExerciseCQuestion get exerciseCQuestion =>
+      _batchimExerciseCQuestions[_exerciseCIndex];
+  List<String> get batchimBuckets => _batchimBuckets;
+  String get exerciseFeedback => _exerciseFeedback;
+  bool? get exerciseCorrect => _exerciseCorrect;
+  int get exerciseIndex {
+    return switch (_batchimActivityMode) {
+      BatchimActivityMode.exerciseA => _exerciseAIndex,
+      BatchimActivityMode.exerciseB => _exerciseBIndex,
+      BatchimActivityMode.exerciseC => _exerciseCIndex,
+      BatchimActivityMode.learn => 0,
+    };
+  }
+
+  int get exerciseCount {
+    return switch (_batchimActivityMode) {
+      BatchimActivityMode.exerciseA => _batchimExerciseAQuestions.length,
+      BatchimActivityMode.exerciseB => _batchimExerciseBQuestions.length,
+      BatchimActivityMode.exerciseC => _batchimExerciseCQuestions.length,
+      BatchimActivityMode.learn => 0,
+    };
+  }
 
   bool get playEnabled =>
       leadingActive ||
@@ -218,6 +376,68 @@ class HangulPresenter extends ChangeNotifier {
   void setControlScope(ControlScope scope) => _setControlScope(this, scope);
   void setIncludeSpecialSyllables(bool include) =>
       _setIncludeSpecialSyllables(this, include);
+  void setBatchimActivityMode(BatchimActivityMode mode) {
+    if (_batchimActivityMode == mode) {
+      return;
+    }
+    _batchimActivityMode = mode;
+    _exerciseFeedback = '';
+    _exerciseCorrect = null;
+    notifyListeners();
+  }
+
+  String batchimActivityLabel(BatchimActivityMode mode) {
+    return switch (mode) {
+      BatchimActivityMode.learn => 'Learn',
+      BatchimActivityMode.exerciseA => 'A: Same sound',
+      BatchimActivityMode.exerciseB => 'B: 7 endings',
+      BatchimActivityMode.exerciseC => 'C: Minimal pairs',
+    };
+  }
+
+  void nextBatchimExerciseItem() {
+    switch (_batchimActivityMode) {
+      case BatchimActivityMode.exerciseA:
+        _exerciseAIndex =
+            (_exerciseAIndex + 1) % _batchimExerciseAQuestions.length;
+      case BatchimActivityMode.exerciseB:
+        _exerciseBIndex =
+            (_exerciseBIndex + 1) % _batchimExerciseBQuestions.length;
+      case BatchimActivityMode.exerciseC:
+        _exerciseCIndex =
+            (_exerciseCIndex + 1) % _batchimExerciseCQuestions.length;
+      case BatchimActivityMode.learn:
+        return;
+    }
+    _exerciseFeedback = '';
+    _exerciseCorrect = null;
+    notifyListeners();
+  }
+
+  void submitExerciseAAnswer(bool sameFinalSound) {
+    final bool correct = sameFinalSound == exerciseAQuestion.sameFinalSound;
+    _exerciseCorrect = correct;
+    _exerciseFeedback =
+        '${correct ? 'Correct.' : 'Not quite.'} ${exerciseAQuestion.explanation}';
+    notifyListeners();
+  }
+
+  void submitExerciseBAnswer(String selectedBucket) {
+    final bool correct = selectedBucket == exerciseBQuestion.correctBucket;
+    _exerciseCorrect = correct;
+    _exerciseFeedback = correct
+        ? 'Correct. ${exerciseBQuestion.word} ends in the ${exerciseBQuestion.correctBucket}-final bucket.'
+        : 'Not quite. ${exerciseBQuestion.word} ends in the ${exerciseBQuestion.correctBucket}-final bucket.';
+    notifyListeners();
+  }
+
+  void submitExerciseCAnswer(int side) {
+    final bool correct = side == exerciseCQuestion.correctSide;
+    _exerciseCorrect = correct;
+    _exerciseFeedback =
+        '${correct ? 'Correct.' : 'Not quite.'} ${exerciseCQuestion.explanation}';
+    notifyListeners();
+  }
 
   void applySettings({
     required int wpm,
@@ -294,5 +514,14 @@ class HangulPresenter extends ChangeNotifier {
 
   void _onFinalConsonantChanged() {
     _coordinator.onInputsChanged(leadingActive: leadingActive);
+  }
+
+  void _resetBatchimActivityMode() {
+    _batchimActivityMode = BatchimActivityMode.learn;
+    _exerciseAIndex = 0;
+    _exerciseBIndex = 0;
+    _exerciseCIndex = 0;
+    _exerciseFeedback = '';
+    _exerciseCorrect = null;
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangul_02/domain/syllable_catalog.dart';
+import 'package:hangul_02/ui/presenters/hangul_presenter.dart';
 
 import 'helpers/hangul_presenter_stage_harness.dart';
 
@@ -242,5 +243,88 @@ void main() {
       harness.horizontalController.vowels,
       ['h1', 'h2', 'hy1', 'hy2', 'hw1', 'hw2'],
     );
+  });
+
+  test('Stage 9 activity mode supports A/B/C exercise flows', () async {
+    final harness = HangulPresenterStageHarness(
+      vertical: ['v1'],
+      horizontal: ['h1'],
+      verticalStage2: ['v2'],
+      horizontalStage2: ['h2'],
+      stage3Vertical: ['vb'],
+      stage3Horizontal: const [],
+      stage5Vertical: ['vy1'],
+      stage5Horizontal: ['hy1'],
+      stage6Vertical: ['vy2'],
+      stage6Horizontal: ['hy2'],
+      stage7Vertical: ['vw1'],
+      stage7Horizontal: ['hw1'],
+      stage8Vertical: ['vw2'],
+      stage8Horizontal: ['hw2'],
+      catalogEntries: {
+        SyllableCatalog.keyOf('ㄱ', 'v1'): '가',
+        SyllableCatalog.keyOf('ㄱ', 'h1'): '고',
+      },
+    );
+    await harness.loadControllers();
+    for (var i = 0; i < 8; i++) {
+      await advanceStage(harness);
+    }
+
+    expect(harness.presenter.stageName, '9) Batchim basics');
+
+    harness.presenter.setBatchimActivityMode(BatchimActivityMode.exerciseA);
+    expect(harness.presenter.exerciseCount, greaterThan(0));
+    harness.presenter.submitExerciseAAnswer(true);
+    expect(harness.presenter.exerciseFeedback, isNotEmpty);
+
+    harness.presenter.setBatchimActivityMode(BatchimActivityMode.exerciseB);
+    harness.presenter.submitExerciseBAnswer('ㄱ');
+    expect(harness.presenter.exerciseFeedback, isNotEmpty);
+
+    harness.presenter.setBatchimActivityMode(BatchimActivityMode.exerciseC);
+    harness.presenter.submitExerciseCAnswer(0);
+    expect(harness.presenter.exerciseFeedback, isNotEmpty);
+
+    final int previousIndex = harness.presenter.exerciseIndex;
+    harness.presenter.nextBatchimExerciseItem();
+    expect(harness.presenter.exerciseIndex, isNot(previousIndex));
+  });
+
+  test('Changing stage resets batchim activity mode to Learn', () async {
+    final harness = HangulPresenterStageHarness(
+      vertical: ['v1'],
+      horizontal: ['h1'],
+      verticalStage2: ['v2'],
+      horizontalStage2: ['h2'],
+      stage3Vertical: ['vb'],
+      stage3Horizontal: const [],
+      stage5Vertical: ['vy1'],
+      stage5Horizontal: ['hy1'],
+      stage6Vertical: ['vy2'],
+      stage6Horizontal: ['hy2'],
+      stage7Vertical: ['vw1'],
+      stage7Horizontal: ['hw1'],
+      stage8Vertical: ['vw2'],
+      stage8Horizontal: ['hw2'],
+      catalogEntries: {
+        SyllableCatalog.keyOf('ㄱ', 'v1'): '가',
+        SyllableCatalog.keyOf('ㄱ', 'h1'): '고',
+      },
+    );
+    await harness.loadControllers();
+    for (var i = 0; i < 8; i++) {
+      await advanceStage(harness);
+    }
+
+    harness.presenter.setBatchimActivityMode(BatchimActivityMode.exerciseB);
+    expect(
+        harness.presenter.batchimActivityMode, BatchimActivityMode.exerciseB);
+
+    harness.presenter.onPreviousStage();
+    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(Duration.zero);
+
+    expect(harness.presenter.batchimActivityMode, BatchimActivityMode.learn);
   });
 }
