@@ -51,6 +51,7 @@ flutter:
   assets:
     - assets/audio/
     - assets/data/consonants.yaml
+    - assets/data/finals.yaml
     - assets/data/syllables.yaml
     - assets/data/vowels.yaml
     - assets/images/splash_screens/portrait.png

@@ -42,6 +42,7 @@ void _onPreviousStage(HangulPresenter presenter) {
         _consonantStagesForStageIndex(presenter.stageIndex),
       ),
     );
+    unawaited(_syncFinalConsonantsForStage(presenter));
     unawaited(presenter._settingsStore.saveStageIndex(presenter.stageIndex));
   }
   presenter.notifyListeners();
@@ -55,6 +56,7 @@ void _onNextStage(HangulPresenter presenter) {
         _consonantStagesForStageIndex(presenter.stageIndex),
       ),
     );
+    unawaited(_syncFinalConsonantsForStage(presenter));
     unawaited(presenter._settingsStore.saveStageIndex(presenter.stageIndex));
   }
   presenter.notifyListeners();
@@ -68,6 +70,7 @@ void _onSelectStage(HangulPresenter presenter, int stageIndex) {
         _consonantStagesForStageIndex(presenter.stageIndex),
       ),
     );
+    unawaited(_syncFinalConsonantsForStage(presenter));
     unawaited(presenter._settingsStore.saveStageIndex(presenter.stageIndex));
   }
   presenter.notifyListeners();
@@ -127,7 +130,10 @@ void _onPlayTapped(HangulPresenter presenter) {
   if (!presenter.playEnabled) {
     return;
   }
-  presenter._playFlow.onPlayTapped(leadingActive: presenter.leadingActive);
+  presenter._playFlow.onPlayTapped(
+    leadingActive: presenter.leadingActive,
+    syllableGlyph: presenter.hangulGlyph,
+  );
   presenter._stageFlow
       .onPlayTapped(presenter.consonantController.currentConsonant);
   presenter.notifyListeners();
@@ -140,7 +146,10 @@ void _onNextStage1(HangulPresenter presenter) {
     forward: true,
   );
   if (presenter.playHasBeenClicked) {
-    presenter._playFlow.onPlayTapped(leadingActive: presenter.leadingActive);
+    presenter._playFlow.onPlayTapped(
+      leadingActive: presenter.leadingActive,
+      syllableGlyph: presenter.hangulGlyph,
+    );
   }
   presenter.notifyListeners();
 }
@@ -152,7 +161,10 @@ void _onPreviousStage1(HangulPresenter presenter) {
     forward: false,
   );
   if (presenter.playHasBeenClicked) {
-    presenter._playFlow.onPlayTapped(leadingActive: presenter.leadingActive);
+    presenter._playFlow.onPlayTapped(
+      leadingActive: presenter.leadingActive,
+      syllableGlyph: presenter.hangulGlyph,
+    );
   }
   presenter.notifyListeners();
 }
@@ -164,6 +176,25 @@ void _restoreStageIndex(HangulPresenter presenter, int stageIndex) {
       _consonantStagesForStageIndex(presenter.stageIndex),
     ),
   );
+  unawaited(_syncFinalConsonantsForStage(presenter));
+}
+
+Future<void> _syncFinalConsonantsForStage(HangulPresenter presenter) async {
+  if (presenter.isBatchimStage) {
+    await presenter._finalConsonantController.loadBatchimBasics();
+    presenter.setTerminatingActive(true);
+    return;
+  }
+  presenter._finalConsonantController.clear();
+  presenter.setTerminatingActive(false);
+}
+
+void _onNextTerminatingConsonant(HangulPresenter presenter) {
+  presenter._finalConsonantController.next();
+}
+
+void _onPreviousTerminatingConsonant(HangulPresenter presenter) {
+  presenter._finalConsonantController.previous();
 }
 
 List<String> _consonantStagesForStageIndex(int stageIndex) {
@@ -192,6 +223,10 @@ bool _currentSelectionIsAllowed(HangulPresenter presenter) {
   return presenter._glyphService.hasAllowedCombination(
     consonant: presenter.consonantGlyph,
     vowel: _selectedVowel(presenter),
+    finalConsonant: presenter.terminatingActive &&
+            presenter.terminatingConsonantGlyph.isNotEmpty
+        ? presenter.terminatingConsonantGlyph
+        : null,
   );
 }
 

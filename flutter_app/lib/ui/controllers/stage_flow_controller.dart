@@ -23,6 +23,8 @@ class StageFlowController extends ChangeNotifier {
           name: '7) W-compounds (1)', teachingStages: [1, 2, 3, 5, 6, 7]),
       TeachingStage(
           name: '8) W-compounds (2)', teachingStages: [1, 2, 3, 5, 6, 7, 8]),
+      TeachingStage(
+          name: '9) Batchim basics', teachingStages: [1, 2, 3, 5, 6, 7, 8]),
     ],
   })  : _verticalController = verticalController,
         _horizontalController = horizontalController,

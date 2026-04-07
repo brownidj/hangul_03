@@ -15,6 +15,8 @@ class HangulStateCoordinator {
     required HangulGlyphService glyphService,
     required void Function(String glyph) onGlyphUpdated,
     required void Function() onStateUpdated,
+    bool Function()? isTerminatingActive,
+    String Function()? selectedFinalConsonant,
   })  : _stageFlow = stageFlow,
         _consonantController = consonantController,
         _verticalVowelController = verticalVowelController,
@@ -22,7 +24,9 @@ class HangulStateCoordinator {
         _pronunciationHintController = pronunciationHintController,
         _glyphService = glyphService,
         _onGlyphUpdated = onGlyphUpdated,
-        _onStateUpdated = onStateUpdated;
+        _onStateUpdated = onStateUpdated,
+        _isTerminatingActive = isTerminatingActive ?? _defaultInactive,
+        _selectedFinalConsonant = selectedFinalConsonant ?? _defaultFinal;
 
   final StageFlowController _stageFlow;
   final ConsonantController _consonantController;
@@ -32,6 +36,8 @@ class HangulStateCoordinator {
   final HangulGlyphService _glyphService;
   final void Function(String glyph) _onGlyphUpdated;
   final void Function() _onStateUpdated;
+  final bool Function() _isTerminatingActive;
+  final String Function() _selectedFinalConsonant;
 
   void onInputsChanged({required bool leadingActive}) {
     _refreshState(leadingActive);
@@ -57,6 +63,8 @@ class HangulStateCoordinator {
       leadingActive: leadingActive,
       verticalVowelActive: _stageFlow.verticalVowelActive,
       horizontalVowelActive: _stageFlow.horizontalVowelActive,
+      terminatingActive: _isTerminatingActive(),
+      finalConsonant: _selectedFinalConsonant(),
     );
     _onGlyphUpdated(glyph);
 
@@ -68,7 +76,13 @@ class HangulStateCoordinator {
       consonant: _consonantController.currentConsonant,
       verticalVowel: _verticalVowelController.currentVowel,
       horizontalVowel: _horizontalVowelController.currentVowel,
+      terminatingActive: _isTerminatingActive(),
+      finalConsonant: _selectedFinalConsonant(),
     );
     _onStateUpdated();
   }
 }
+
+bool _defaultInactive() => false;
+
+String _defaultFinal() => '';

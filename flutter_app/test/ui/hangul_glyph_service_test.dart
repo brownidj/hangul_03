@@ -124,7 +124,8 @@ void main() {
     );
   });
 
-  test('includeSpecialSyllables reloads catalog with special combinations', () async {
+  test('includeSpecialSyllables reloads catalog with special combinations',
+      () async {
     final service = HangulGlyphService(
       loader: _FakeSyllableYamlLoader(
         SyllableCatalog({
@@ -150,5 +151,30 @@ void main() {
       service.hasAllowedCombination(consonant: 'ㄴ', vowel: 'ㅒ'),
       isTrue,
     );
+  });
+
+  test('getGlyph resolves CVC when final consonant is active', () async {
+    final service = HangulGlyphService(
+      loader: _FakeSyllableYamlLoader(
+        SyllableCatalog({
+          SyllableCatalog.keyOf('ㄱ', 'ㅏ'): '가',
+          SyllableCatalog.keyOf('ㄱ', 'ㅏ', finalConsonant: 'ㄱ'): '각',
+        }),
+      ),
+    );
+
+    await service.ensureCatalogLoaded();
+    final glyph = service.getGlyph(
+      consonant: 'ㄱ',
+      verticalVowel: 'ㅏ',
+      horizontalVowel: 'ㅗ',
+      leadingActive: true,
+      verticalVowelActive: true,
+      horizontalVowelActive: false,
+      terminatingActive: true,
+      finalConsonant: 'ㄱ',
+    );
+
+    expect(glyph, '각');
   });
 }

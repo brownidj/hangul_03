@@ -233,7 +233,9 @@ class HangulPanelsLayout extends StatelessWidget {
                         children: [
                           Expanded(
                             child: Panel(
-                              label: 'Terminating Consonant',
+                              label: presenter.terminatingConsonantGlyph.isEmpty
+                                  ? 'Terminating Consonant'
+                                  : presenter.terminatingConsonantGlyph,
                               labelStyle: const TextStyle(
                                 fontSize: 140,
                                 fontWeight: FontWeight.w600,
@@ -243,8 +245,13 @@ class HangulPanelsLayout extends StatelessWidget {
                                   ? PanelPalette.finalHit
                                   : PanelPalette.finalBase,
                               isActive: presenter.terminatingActive,
+                              onPrevious:
+                                  presenter.onPreviousTerminatingConsonant,
+                              onNext: presenter.onNextTerminatingConsonant,
                               onActivateChanged: presenter.setTerminatingActive,
-                              showActivation: false,
+                              showControls: presenter.isBatchimStage &&
+                                  presenter.terminatingActive,
+                              showActivation: presenter.isBatchimStage,
                               glyphTopOffset: 18,
                             ),
                           ),

@@ -140,7 +140,7 @@ void main() {
     expect(harness.presenter.consonantGlyph, 'ㅍ');
   });
 
-  test('Stages progress through stage 8 with w-compounds wired', () async {
+  test('Stages progress through stage 9 with batchim basics wired', () async {
     final harness = HangulPresenterStageHarness(
       vertical: ['v1'],
       horizontal: ['h1'],
@@ -216,7 +216,24 @@ void main() {
     await advanceStage(harness);
     expect(harness.presenter.stageName, '8) W-compounds (2)');
     expect(harness.presenter.stagePreviousEnabled, isTrue);
+    expect(harness.presenter.stageNextEnabled, isTrue);
+    expect(
+      harness.verticalController.vowels,
+      ['v1', 'v2', 'vb', 'vy1', 'vy2', 'vw1', 'vw2'],
+    );
+    expect(
+      harness.horizontalController.vowels,
+      ['h1', 'h2', 'hy1', 'hy2', 'hw1', 'hw2'],
+    );
+
+    await advanceStage(harness);
+    expect(harness.presenter.stageName, '9) Batchim basics');
+    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(Duration.zero);
+    expect(harness.presenter.stagePreviousEnabled, isTrue);
     expect(harness.presenter.stageNextEnabled, isFalse);
+    expect(harness.presenter.terminatingActive, isTrue);
+    expect(harness.presenter.terminatingConsonantGlyph, isNotEmpty);
     expect(
       harness.verticalController.vowels,
       ['v1', 'v2', 'vb', 'vy1', 'vy2', 'vw1', 'vw2'],

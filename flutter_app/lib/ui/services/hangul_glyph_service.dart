@@ -45,11 +45,16 @@ class HangulGlyphService {
   bool hasAllowedCombination({
     required String consonant,
     required String vowel,
+    String? finalConsonant,
   }) {
     if (_catalog == null) {
       return false;
     }
-    return _catalog!.hasCombination(consonant: consonant, vowel: vowel);
+    return _catalog!.hasCombination(
+      consonant: consonant,
+      vowel: vowel,
+      finalConsonant: finalConsonant,
+    );
   }
 
   bool needsCatalog({
@@ -75,6 +80,8 @@ class HangulGlyphService {
     required bool leadingActive,
     required bool verticalVowelActive,
     required bool horizontalVowelActive,
+    bool terminatingActive = false,
+    String finalConsonant = '',
   }) {
     final bool vowelActive = verticalVowelActive || horizontalVowelActive;
     final PlayMode mode = resolvePlayMode(
@@ -90,6 +97,9 @@ class HangulGlyphService {
       return _catalog!.glyphFor(
             consonant: consonant,
             vowel: vowel,
+            finalConsonant: terminatingActive && finalConsonant.isNotEmpty
+                ? finalConsonant
+                : null,
           ) ??
           '';
     }

@@ -6,11 +6,13 @@ import '../../domain/audio_selection.dart';
 import '../../domain/accent.dart';
 import '../../domain/hangul_errors.dart';
 import '../../infra/consonant_yaml_loader.dart';
+import '../../infra/final_yaml_loader.dart';
 import '../../infra/syllable_yaml_loader.dart';
 import '../../infra/settings_store.dart';
 import '../../infra/vowel_yaml_loader.dart';
 import '../controllers/horizontal_vowel_controller.dart';
 import '../controllers/consonant_controller.dart';
+import '../controllers/final_consonant_controller.dart';
 import '../controllers/pronunciation_hint_controller.dart';
 import '../controllers/anchor_toggle_controller.dart';
 import '../controllers/control_scope_controller.dart';
@@ -39,6 +41,7 @@ class HangulPresenter extends ChangeNotifier {
     required ConsonantYamlLoader consonantLoader,
     required VowelYamlLoader vowelLoader,
     required SettingsStore settingsStore,
+    FinalConsonantController? finalConsonantController,
   }) {
     _syllableLoader = syllableLoader;
     _glyphService = HangulGlyphService(loader: _syllableLoader);
@@ -46,6 +49,8 @@ class HangulPresenter extends ChangeNotifier {
     _anchorToggleController = AnchorToggleController(
       settingsStore: _settingsStore,
     );
+    _finalConsonantController = finalConsonantController ??
+        FinalConsonantController(loader: const FinalYamlLoader());
     _stageFlow = StageFlowController(
       verticalController: verticalVowelController,
       horizontalController: horizontalVowelController,
@@ -75,6 +80,9 @@ class HangulPresenter extends ChangeNotifier {
       glyphService: _glyphService,
       onGlyphUpdated: (glyph) => _hangulGlyph = glyph,
       onStateUpdated: notifyListeners,
+      isTerminatingActive: () => _panelActivationController.terminatingActive,
+      selectedFinalConsonant: () =>
+          _finalConsonantController.currentFinalConsonant,
     );
     _playFlow = PlayFlowController(
       stageFlow: _stageFlow,
@@ -95,6 +103,7 @@ class HangulPresenter extends ChangeNotifier {
       onAnyChange: notifyListeners,
     );
     _coordinator.bind();
+    _finalConsonantController.addListener(_onFinalConsonantChanged);
   }
 
   final VerticalVowelController verticalVowelController;
@@ -114,6 +123,7 @@ class HangulPresenter extends ChangeNotifier {
   late final HangulCoordinator _coordinator;
   late final PanelActivationController _panelActivationController;
   late final StageFlowController _stageFlow;
+  late final FinalConsonantController _finalConsonantController;
   String _hangulGlyph = '';
 
   bool get leadingActive => _panelActivationController.leadingActive;
@@ -148,6 +158,8 @@ class HangulPresenter extends ChangeNotifier {
   String get consonantGlyph => consonantController.currentConsonant;
   String get verticalVowelGlyph => verticalVowelController.currentVowel;
   String get horizontalVowelGlyph => horizontalVowelController.currentVowel;
+  String get terminatingConsonantGlyph =>
+      _finalConsonantController.currentFinalConsonant;
   String get hangulGlyph => _hangulGlyph;
   String get consonantHintText =>
       _pronunciationHintController.consonantHintText;
@@ -164,6 +176,7 @@ class HangulPresenter extends ChangeNotifier {
   bool get stagePreviousEnabled => _stageFlow.stagePreviousEnabled;
   bool get stageNextEnabled => _stageFlow.stageNextEnabled;
   bool get includeSpecialSyllables => _glyphService.includeSpecialSyllables;
+  bool get isBatchimStage => stageIndex >= 8;
 
   bool get playEnabled =>
       leadingActive ||
@@ -244,6 +257,11 @@ class HangulPresenter extends ChangeNotifier {
 
   void onPreviousHorizontalVowel() => _onPreviousHorizontalVowel(this);
 
+  void onNextTerminatingConsonant() => _onNextTerminatingConsonant(this);
+
+  void onPreviousTerminatingConsonant() =>
+      _onPreviousTerminatingConsonant(this);
+
   void onPlayTapped() => _onPlayTapped(this);
 
   void onNextStage1() => _onNextStage1(this);
@@ -254,27 +272,27 @@ class HangulPresenter extends ChangeNotifier {
       _restoreStageIndex(this, stageIndex);
 
   String? _mapError(HangulError? error) {
-    if (error == null) {
-      return null;
-    }
-    switch (error.code) {
-      case HangulErrorCode.assetMissing:
-        return 'Missing audio or data asset.';
-      case HangulErrorCode.invalidFormat:
-        return 'Invalid data format.';
-      case HangulErrorCode.emptyDataset:
-        return 'No data available.';
-      case HangulErrorCode.unknown:
-        return 'Unexpected error.';
-    }
+    return switch (error?.code) {
+      null => null,
+      HangulErrorCode.assetMissing => 'Missing audio or data asset.',
+      HangulErrorCode.invalidFormat => 'Invalid data format.',
+      HangulErrorCode.emptyDataset => 'No data available.',
+      HangulErrorCode.unknown => 'Unexpected error.',
+    };
   }
 
   @override
   void dispose() {
     _coordinator.unbind();
+    _finalConsonantController.removeListener(_onFinalConsonantChanged);
+    _finalConsonantController.dispose();
     _anchorToggleController.dispose();
     _controlScopeController.dispose();
     _stageFlow.dispose();
     super.dispose();
+  }
+
+  void _onFinalConsonantChanged() {
+    _coordinator.onInputsChanged(leadingActive: leadingActive);
   }
 }

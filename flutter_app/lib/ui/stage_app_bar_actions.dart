@@ -3,11 +3,18 @@ import 'package:flutter/material.dart';
 import 'presenters/hangul_presenter.dart';
 
 const String _brightenedVowelsStageName = '3) Brightened vowels';
+const String _batchimBasicsStageName = '9) Batchim basics';
 const String _brightenedVowelsTooltipMessage =
     "Brightened vowels (high frequency): \n• We've added ㅐ, ㅔ "
     "(very common; many modern speakers merge them-fine, but we still teach "
     "both spellings). \n• ㅚ and ㅟ the horizontal brightened vowels are now "
     'taught in a different stage.';
+const String _batchimBasicsTooltipMessage =
+    "Batchim (final consonant) basics:\n"
+    "• Syllables can be C+V+(final).\n"
+    "• Start with finals: ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ.\n"
+    "• Final sounds collapse to 7 buckets.\n"
+    "• Big rule: ㄷ/ㅌ/ㅅ/ㅆ/ㅈ/ㅊ/ㅎ often end as clipped [t̚].";
 
 class StageAppBarActions extends StatelessWidget {
   const StageAppBarActions({
@@ -47,16 +54,23 @@ class StageAppBarActions extends StatelessWidget {
           ),
         );
 
+        final String? tooltipMessage =
+            presenter.stageName == _brightenedVowelsStageName
+                ? _brightenedVowelsTooltipMessage
+                : presenter.stageName == _batchimBasicsStageName
+                    ? _batchimBasicsTooltipMessage
+                    : null;
+
         return Padding(
           padding: const EdgeInsets.only(right: 12),
-          child: presenter.stageName == _brightenedVowelsStageName
-              ? Tooltip(
-                  message: _brightenedVowelsTooltipMessage,
+          child: tooltipMessage == null
+              ? selector
+              : Tooltip(
+                  message: tooltipMessage,
                   triggerMode: TooltipTriggerMode.longPress,
                   showDuration: const Duration(seconds: 10),
                   child: selector,
-                )
-              : selector,
+                ),
         );
       },
     );

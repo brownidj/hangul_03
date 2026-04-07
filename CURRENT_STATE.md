@@ -1,6 +1,6 @@
 code prompt
 
-Last Updated (UTC): 2026-03-21T05:06:02Z
+Last Updated (UTC): 2026-04-07T00:07:18Z
 
 
 Architecture & Separation of Concerns
@@ -199,3 +199,54 @@ Git
   - `ios/Podfile`: explicit `platform :ios, '13.0'`
   - `ios/Flutter/Release.xcconfig`: include `Pods-Runner.profile.xcconfig`
 - `cd ios && pod install`: PASS (no prior platform/custom-base-config warnings shown)
+
+## Latest Update (2026-04-07)
+- Kept current `8) W-compounds (2)` unchanged and added:
+  - `9) Batchim basics`
+  - File: `flutter_app/lib/ui/controllers/stage_flow_controller.dart`
+- Added Stage 9 learner guidance tooltip for 받침 basics:
+  - Includes C+V+(final), starter finals (`ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ`), and the `ㄷ` neutralization bucket summary.
+  - File: `flutter_app/lib/ui/stage_app_bar_actions.dart`
+- Added new 받침 dataset:
+  - `flutter_app/assets/data/finals.yaml`
+  - Added to assets in `flutter_app/pubspec.yaml`
+- Added new domain and infra foundations for final sound set teaching:
+  - `flutter_app/lib/domain/final_sound_set.dart`
+  - `flutter_app/lib/infra/final_yaml_loader.dart`
+- Updated highest-stage automation selector string:
+  - `scripts/run_everything.sh`
+  - plain-name now targets: `Stages progress through stage 9 with batchim basics wired`
+- Updated tests:
+  - `flutter_app/test/ui/hangul_presenter_stage_progression_test.dart` (now verifies progression through Stage 9)
+  - `flutter_app/test/infra/yaml_loader_test.dart` (new `FinalYamlLoader` tests)
+  - `flutter_app/test/domain/final_sound_set_test.dart` (new rules tests)
+
+## Latest Verification (2026-04-07)
+- `flutter test test/domain/final_sound_set_test.dart test/infra/yaml_loader_test.dart test/ui/hangul_presenter_stage_progression_test.dart`: PASS
+- `./scripts/check_file_sizes.sh flutter_app`: PASS
+
+## Latest Update (2026-04-07, Stage 9 implementation)
+- Implemented first interactive Stage 9 C+V+(final) path (without changing Stage 8 numbering).
+- Added final consonant controller and wiring:
+  - `flutter_app/lib/ui/controllers/final_consonant_controller.dart`
+  - Presenter now syncs finals by stage and auto-enables terminating panel in Stage 9.
+- Extended syllable schema and lookup to support optional `final_consonant`:
+  - `flutter_app/lib/domain/syllable_catalog.dart`
+  - `flutter_app/lib/infra/syllable_yaml_loader.dart`
+  - `flutter_app/lib/ui/services/hangul_glyph_service.dart`
+  - `flutter_app/lib/ui/coordinators/hangul_state_coordinator.dart`
+  - `flutter_app/lib/ui/controllers/pronunciation_hint_controller.dart`
+- Updated Stage 9 UI interaction:
+  - Terminating panel now shows selected final consonant and supports prev/next controls in Stage 9.
+  - File: `flutter_app/lib/ui/hangul_panels_layout.dart`
+- Updated play flow so CVC selection can play the displayed composed glyph directly:
+  - `flutter_app/lib/ui/controllers/play_flow_controller.dart`
+  - `flutter_app/lib/ui/services/hangul_ui_service.dart`
+  - `flutter_app/lib/ui/effects/play_effects.dart`
+  - `flutter_app/lib/ui/presenters/hangul_presenter_interaction_actions.dart`
+- Added focused CVC rows to `syllables.yaml` for the `가` family (`각/간/갇/갈/감/갑/강`) using `final_consonant`.
+- Added Stage profile mapping for `9` / `batchim basics` in `scripts/generate_eum_yeok.py`.
+
+## Latest Verification (2026-04-07, Stage 9 implementation)
+- `flutter test test/domain/syllable_catalog_test.dart test/infra/yaml_loader_test.dart test/ui/hangul_glyph_service_test.dart test/ui/hangul_presenter_stage_progression_test.dart test/ui/hangul_state_coordinator_test.dart test/ui/hangul_coordinator_panel_activation_test.dart`: PASS
+- `./scripts/check_file_sizes.sh flutter_app`: PASS

@@ -34,7 +34,10 @@ class PlayFlowController extends ChangeNotifier {
     _suppressConsonantReset = false;
   }
 
-  void onPlayTapped({required bool leadingActive}) {
+  void onPlayTapped({
+    required bool leadingActive,
+    String? syllableGlyph,
+  }) {
     if (!leadingActive &&
         !_stageFlow.verticalVowelActive &&
         !_stageFlow.horizontalVowelActive) {
@@ -44,6 +47,7 @@ class PlayFlowController extends ChangeNotifier {
       leadingActive: leadingActive,
       verticalVowelActive: _stageFlow.verticalVowelActive,
       horizontalVowelActive: _stageFlow.horizontalVowelActive,
+      syllableGlyph: syllableGlyph,
     );
   }
 }

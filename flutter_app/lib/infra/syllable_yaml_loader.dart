@@ -40,8 +40,14 @@ class SyllableYamlLoader {
       }
       final String consonant = syllable['consonant'] as String;
       final String vowel = syllable['vowel'] as String;
+      final String finalConsonant =
+          (syllable['final_consonant'] as String? ?? '').trim();
       final String glyph = syllable['glyph'] as String;
-      map[SyllableCatalog.keyOf(consonant, vowel)] = glyph;
+      map[SyllableCatalog.keyOf(
+        consonant,
+        vowel,
+        finalConsonant: finalConsonant.isEmpty ? null : finalConsonant,
+      )] = glyph;
     }
 
     if (map.isEmpty) {
@@ -97,6 +103,8 @@ class SyllableYamlLoader {
       }
       final String consonant = syllable['consonant'] as String;
       final String vowel = syllable['vowel'] as String;
+      final String finalConsonant =
+          (syllable['final_consonant'] as String? ?? '').trim();
       final YamlMap? raw = syllable['음역_eum-yeok'] as YamlMap?;
       if (raw == null) {
         continue;
@@ -113,7 +121,11 @@ class SyllableYamlLoader {
         }
       }
       if (hint != null && hint.isNotEmpty) {
-        transliterations[SyllableCatalog.keyOf(consonant, vowel)] = hint;
+        transliterations[SyllableCatalog.keyOf(
+          consonant,
+          vowel,
+          finalConsonant: finalConsonant.isEmpty ? null : finalConsonant,
+        )] = hint;
       }
     }
 

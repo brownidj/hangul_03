@@ -61,6 +61,7 @@ class HangulUIService {
     required bool leadingActive,
     required bool verticalVowelActive,
     required bool horizontalVowelActive,
+    String? syllableGlyph,
   }) {
     final bool effectiveVowelActive =
         verticalVowelActive || horizontalVowelActive;
@@ -75,6 +76,7 @@ class HangulUIService {
       mode: mode,
       consonant: consonantController.currentConsonant,
       vowel: selectedVowel,
+      syllableGlyph: syllableGlyph,
     );
   }
 }

@@ -1,0 +1,45 @@
+finals:
+  - glyph: "ㄱ"
+    teaching_stage: batchim_basics
+    final_sound_bucket: "ㄱ"
+    ipa_final: "k̚"
+    learner_hint: "clipped k"
+  - glyph: "ㄴ"
+    teaching_stage: batchim_basics
+    final_sound_bucket: "ㄴ"
+    ipa_final: "n"
+    learner_hint: "n"
+  - glyph: "ㄷ"
+    teaching_stage: batchim_basics
+    final_sound_bucket: "ㄷ"
+    ipa_final: "t̚"
+    learner_hint: "clipped t"
+  - glyph: "ㄹ"
+    teaching_stage: batchim_basics
+    final_sound_bucket: "ㄹ"
+    ipa_final: "l"
+    learner_hint: "l"
+  - glyph: "ㅁ"
+    teaching_stage: batchim_basics
+    final_sound_bucket: "ㅁ"
+    ipa_final: "m"
+    learner_hint: "m"
+  - glyph: "ㅂ"
+    teaching_stage: batchim_basics
+    final_sound_bucket: "ㅂ"
+    ipa_final: "p̚"
+    learner_hint: "clipped p"
+  - glyph: "ㅇ"
+    teaching_stage: batchim_basics
+    final_sound_bucket: "ㅇ"
+    ipa_final: "ŋ"
+    learner_hint: "ng"
+
+neutralization:
+  "ㄱ": ["ㄱ", "ㅋ", "ㄲ"]
+  "ㄴ": ["ㄴ"]
+  "ㄷ": ["ㄷ", "ㅌ", "ㅅ", "ㅆ", "ㅈ", "ㅊ", "ㅎ"]
+  "ㄹ": ["ㄹ"]
+  "ㅁ": ["ㅁ"]
+  "ㅂ": ["ㅂ", "ㅍ"]
+  "ㅇ": ["ㅇ"]

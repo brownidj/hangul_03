@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangul_02/infra/consonant_yaml_loader.dart';
+import 'package:hangul_02/infra/final_yaml_loader.dart';
 import 'package:hangul_02/infra/syllable_yaml_loader.dart';
 import 'package:hangul_02/infra/vowel_yaml_loader.dart';
 
@@ -81,6 +82,40 @@ syllables:
     consonant: "ㄴ"
     vowel: "ㅏ"
     tag: special
+  - glyph: "각"
+    consonant: "ㄱ"
+    vowel: "ㅏ"
+    final_consonant: "ㄱ"
+    tag: allowed
+    음역_eum-yeok:
+      british: "gak"
+''';
+
+const String _finalsYaml = '''
+finals:
+  - glyph: "ㄱ"
+    teaching_stage: batchim_basics
+    final_sound_bucket: "ㄱ"
+  - glyph: "ㄴ"
+    teaching_stage: batchim_basics
+    final_sound_bucket: "ㄴ"
+  - glyph: "ㄷ"
+    teaching_stage: batchim_basics
+    final_sound_bucket: "ㄷ"
+  - glyph: "ㄹ"
+    teaching_stage: batchim_basics
+    final_sound_bucket: "ㄹ"
+  - glyph: "ㅁ"
+    teaching_stage: batchim_basics
+    final_sound_bucket: "ㅁ"
+  - glyph: "ㅂ"
+    teaching_stage: batchim_basics
+    final_sound_bucket: "ㅂ"
+  - glyph: "ㅇ"
+    teaching_stage: batchim_basics
+    final_sound_bucket: "ㅇ"
+neutralization:
+  "ㄷ": ["ㄷ", "ㅌ", "ㅅ", "ㅆ", "ㅈ", "ㅊ", "ㅎ"]
 ''';
 
 void main() {
@@ -204,5 +239,43 @@ void main() {
     );
     expect(catalog.glyphFor(consonant: 'ㄱ', vowel: 'ㅏ'), '가');
     expect(catalog.glyphFor(consonant: 'ㄴ', vowel: 'ㅏ'), '나');
+  });
+
+  test('SyllableYamlLoader supports final_consonant keys', () async {
+    const loader = SyllableYamlLoader();
+    final catalog = loader.loadCatalogFromString(_syllablesYaml);
+    expect(
+      catalog.glyphFor(consonant: 'ㄱ', vowel: 'ㅏ', finalConsonant: 'ㄱ'),
+      '각',
+    );
+  });
+
+  test('SyllableYamlLoader transliterations include final_consonant keys', () {
+    const loader = SyllableYamlLoader();
+    final transliterations = loader.loadSyllableTransliterationsFromString(
+      _syllablesYaml,
+      'british',
+      includeTags: {'allowed'},
+    );
+    expect(transliterations['ㄱ|ㅏ|ㄱ'], 'gak');
+  });
+
+  test('FinalYamlLoader returns the Stage 9 batchim basics set', () async {
+    const loader = FinalYamlLoader();
+    final finals = loader.loadBatchimBasicsFinalsFromString(_finalsYaml);
+    expect(finals, ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅇ']);
+  });
+
+  test('FinalYamlLoader expands ㄷ neutralization spellings', () async {
+    const loader = FinalYamlLoader();
+    final mapping =
+        loader.loadFinalSoundBucketsByWrittenFinalFromString(_finalsYaml);
+    expect(mapping['ㄷ'], 'ㄷ');
+    expect(mapping['ㅌ'], 'ㄷ');
+    expect(mapping['ㅅ'], 'ㄷ');
+    expect(mapping['ㅆ'], 'ㄷ');
+    expect(mapping['ㅈ'], 'ㄷ');
+    expect(mapping['ㅊ'], 'ㄷ');
+    expect(mapping['ㅎ'], 'ㄷ');
   });
 }

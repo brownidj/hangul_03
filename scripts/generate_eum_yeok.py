@@ -24,11 +24,13 @@ STAGE_PROFILES = {
     "2": (["1", "2"], ["base"]),
     "3": (["1", "2", "brightened"], ["base"]),
     "4": (["1", "2", "brightened"], ["base", "aspirated"]),
+    "9": (["1", "2", "brightened", "y_vowels_1", "y_vowels_2", "w_compounds_1", "w_compounds_2"], ["base", "aspirated"]),
     "lets start": (["1"], ["base"]),
     "let's start": (["1"], ["base"]),
     "more stems": (["1", "2"], ["base"]),
     "brightened vowels": (["1", "2", "brightened"], ["base"]),
     "more base consonants": (["1", "2", "brightened"], ["base", "aspirated"]),
+    "batchim basics": (["1", "2", "brightened", "y_vowels_1", "y_vowels_2", "w_compounds_1", "w_compounds_2"], ["base", "aspirated"]),
     "brightened": (["1", "2", "brightened"], ["base"]),
 }
 

@@ -31,9 +31,11 @@ class PronunciationHintController extends ChangeNotifier {
   bool _leadingActive = false;
   bool _vowelActive = false;
   bool _horizontalVowelActive = false;
+  bool _terminatingActive = false;
   String _consonant = '';
   String _verticalVowel = '';
   String _horizontalVowel = '';
+  String _finalConsonant = '';
 
   String get consonantHintText => _consonantHintText;
   String get syllableHintText => _syllableHintText;
@@ -58,6 +60,8 @@ class PronunciationHintController extends ChangeNotifier {
     required String consonant,
     required String verticalVowel,
     required String horizontalVowel,
+    bool terminatingActive = false,
+    String finalConsonant = '',
   }) {
     _leadingActive = leadingActive;
     _vowelActive = vowelActive;
@@ -65,6 +69,8 @@ class PronunciationHintController extends ChangeNotifier {
     _consonant = consonant;
     _verticalVowel = verticalVowel;
     _horizontalVowel = horizontalVowel;
+    _terminatingActive = terminatingActive;
+    _finalConsonant = finalConsonant;
     _refreshHints();
   }
 
@@ -87,7 +93,9 @@ class PronunciationHintController extends ChangeNotifier {
     if (_leadingActive && _vowelActive) {
       final String vowel =
           _horizontalVowelActive ? _horizontalVowel : _verticalVowel;
-      final String key = '$_consonant|$vowel';
+      final String key = (_terminatingActive && _finalConsonant.isNotEmpty)
+          ? '$_consonant|$vowel|$_finalConsonant'
+          : '$_consonant|$vowel';
       final String? hint = _syllableTransliterations![key];
       if (hint != null && hint.isNotEmpty) {
         _syllableHintText = 'Approximatly: ${hint.trim()}';

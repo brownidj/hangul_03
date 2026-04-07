@@ -5,7 +5,7 @@ class SyllableCatalog {
     }
     for (final key in _map.keys) {
       final parts = key.split('|');
-      if (parts.length != 2) {
+      if (parts.length < 2 || parts.length > 3) {
         continue;
       }
       final consonant = parts[0];
@@ -19,11 +19,30 @@ class SyllableCatalog {
   final Map<String, Set<String>> _vowelsByConsonant = {};
   final Map<String, Set<String>> _consonantsByVowel = {};
 
-  String? glyphFor({required String consonant, required String vowel}) {
+  String? glyphFor({
+    required String consonant,
+    required String vowel,
+    String? finalConsonant,
+  }) {
+    if (finalConsonant != null && finalConsonant.isNotEmpty) {
+      final String? cvc = _map[_key(consonant, vowel, finalConsonant)];
+      if (cvc != null) {
+        return cvc;
+      }
+    }
     return _map[_key(consonant, vowel)];
   }
 
-  bool hasCombination({required String consonant, required String vowel}) {
+  bool hasCombination({
+    required String consonant,
+    required String vowel,
+    String? finalConsonant,
+  }) {
+    if (finalConsonant != null && finalConsonant.isNotEmpty) {
+      if (_map.containsKey(_key(consonant, vowel, finalConsonant))) {
+        return true;
+      }
+    }
     return _map.containsKey(_key(consonant, vowel));
   }
 
@@ -35,7 +54,17 @@ class SyllableCatalog {
     return _consonantsByVowel[vowel] ?? const <String>{};
   }
 
-  static String keyOf(String consonant, String vowel) => _key(consonant, vowel);
+  static String keyOf(
+    String consonant,
+    String vowel, {
+    String? finalConsonant,
+  }) =>
+      _key(consonant, vowel, finalConsonant);
 
-  static String _key(String consonant, String vowel) => '$consonant|$vowel';
+  static String _key(String consonant, String vowel, [String? finalConsonant]) {
+    if (finalConsonant == null || finalConsonant.isEmpty) {
+      return '$consonant|$vowel';
+    }
+    return '$consonant|$vowel|$finalConsonant';
+  }
 }

@@ -180,7 +180,7 @@ run_step "flutter test" flutter test
 if [[ -f "$HIGHEST_STAGE_TEST_TARGET" ]]; then
   run_step "highest stage progression test (${HIGHEST_STAGE_TEST_TARGET})" \
     flutter test "$HIGHEST_STAGE_TEST_TARGET" \
-      --plain-name "Stages progress through stage 8 with w-compounds wired"
+      --plain-name "Stages progress through stage 9 with batchim basics wired"
 else
   printf '\n==> skipping highest stage progression test (missing %s)\n' \
     "$HIGHEST_STAGE_TEST_TARGET"

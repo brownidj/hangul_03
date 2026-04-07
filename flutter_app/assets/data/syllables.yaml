@@ -21,6 +21,83 @@ syllables:
     british: ka, like "cat" (UK). Not "car".
     american: ka, like "cat" (US). Not "car".
     australian: ka, like "cat" (AU). Not "car".
+- glyph: 각
+  consonant: ㄱ
+  vowel: ㅏ
+  final_consonant: ㄱ
+  block_type: A_RightBranch_Final
+  ipa: kak̚
+  tag: allowed
+  음역_eum-yeok:
+    british: gak (clipped k at the end)
+    american: gak (clipped k at the end)
+    australian: gak (clipped k at the end)
+- glyph: 간
+  consonant: ㄱ
+  vowel: ㅏ
+  final_consonant: ㄴ
+  block_type: A_RightBranch_Final
+  ipa: kan
+  tag: allowed
+  음역_eum-yeok:
+    british: gan (n at the end)
+    american: gan (n at the end)
+    australian: gan (n at the end)
+- glyph: 갇
+  consonant: ㄱ
+  vowel: ㅏ
+  final_consonant: ㄷ
+  block_type: A_RightBranch_Final
+  ipa: kat̚
+  tag: allowed
+  음역_eum-yeok:
+    british: gat (clipped t at the end)
+    american: gat (clipped t at the end)
+    australian: gat (clipped t at the end)
+- glyph: 갈
+  consonant: ㄱ
+  vowel: ㅏ
+  final_consonant: ㄹ
+  block_type: A_RightBranch_Final
+  ipa: kal
+  tag: allowed
+  음역_eum-yeok:
+    british: gal (l at the end)
+    american: gal (l at the end)
+    australian: gal (l at the end)
+- glyph: 감
+  consonant: ㄱ
+  vowel: ㅏ
+  final_consonant: ㅁ
+  block_type: A_RightBranch_Final
+  ipa: kam
+  tag: allowed
+  음역_eum-yeok:
+    british: gam (m at the end)
+    american: gam (m at the end)
+    australian: gam (m at the end)
+- glyph: 갑
+  consonant: ㄱ
+  vowel: ㅏ
+  final_consonant: ㅂ
+  block_type: A_RightBranch_Final
+  ipa: kap̚
+  tag: allowed
+  음역_eum-yeok:
+    british: gap (clipped p at the end)
+    american: gap (clipped p at the end)
+    australian: gap (clipped p at the end)
+- glyph: 강
+  consonant: ㄱ
+  vowel: ㅏ
+  final_consonant: ㅇ
+  block_type: A_RightBranch_Final
+  ipa: kaŋ
+  tag: allowed
+  음역_eum-yeok:
+    british: gang (ng at the end)
+    american: gang (ng at the end)
+    australian: gang (ng at the end)
 - glyph: 갸
   consonant: ㄱ
   vowel: ㅑ
