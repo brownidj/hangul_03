@@ -3,9 +3,9 @@
 ## Implementation Plan (Batchim Basics)
 
 ## Progress Snapshot
-- Complete: 1, 2, most of 3, most of 5, most of 6, most of 7, 8
-- In progress: remaining Stage 9 CVC data expansion in 3
-- Pending: full learner exercise UI implementation from the Exercises section
+- Complete: 1, 2, 3, 4 (core rules), 5, 6, 7, 8
+- In progress: learner-facing exercise UX/polish and curriculum sequencing details
+- Pending: full exercise-mode implementation from the Exercises section
 
 ### 1. Lock Scope + Stage Numbering (Complete)
 - Decide whether 받침 basics is:
@@ -25,7 +25,7 @@
 - Create an infra loader parallel to existing loaders (same style as `consonant_yaml_loader.dart`).
 - Status: `finals.yaml`, `final_yaml_loader.dart`, and `final_sound_set.dart` are implemented and tested.
 
-### 3. Extend Syllable Schema from CV to CVC (In Progress)
+### 3. Extend Syllable Schema from CV to CVC (Complete)
 - Current system is CV-only (`consonant|vowel`) in `syllable_catalog.dart`.
 - Add optional `final_consonant` to syllable rows and evolve keying to `consonant|vowel|final`.
 - Keep backward compatibility for existing CV rows during migration.
@@ -33,8 +33,8 @@
 - Status:
 - Schema/keying with optional `final_consonant` is implemented.
 - CV backward compatibility is implemented.
-- Focused CVC rows are partially expanded.
-- Remaining gap (full Stage 9 matrix): `1344` missing combinations.
+- Stage 9 matrix expansion is complete.
+- Remaining gap (full Stage 9 matrix): `0` missing combinations.
 
 ### 4. Teach Final-Sound Neutralization Explicitly (Complete for core rules)
 - Add a normalization helper/service in domain:
@@ -49,7 +49,7 @@
 - Stage tooltip teaching copy is implemented.
 - Full exercise-specific UI text flows are pending.
 
-### 5. UI Flow Changes for C+V+(Final) (Mostly Complete)
+### 5. UI Flow Changes for C+V+(Final) (Complete)
 - Add a third selector/controller for final consonant (active only in batchim stage).
 - Update presenter/coordinator flow to support selecting final consonant and composing CVC glyphs.
 - Preserve current behavior outside batchim stage.
@@ -62,8 +62,9 @@
 - CVC composition and play path are implemented.
 - Selection skip logic for unavailable finals is implemented.
 - Behavior outside Stage 9 remains unchanged.
+- Stage 9 now enforces strict final lookup (no CV fallback while final is active).
 
-### 6. Stage Gating and Data Loading (Mostly Complete)
+### 6. Stage Gating and Data Loading (Complete)
 - Wire stage scope so batchim stage loads:
 - prior vowel/consonant scope (as today)
 - plus new finals scope.
@@ -75,7 +76,7 @@
 - `generate_eum_yeok.py` Stage 9 profile exists.
 - No vowel stage renumbering required.
 
-### 7. Tests (Must Update with Feature) (Mostly Complete)
+### 7. Tests (Must Update with Feature) (Complete for current scope)
 - Add/adjust tests for:
 - final neutralization mapping (ㄷ bucket coverage)
 - stage progression with new batchim stage label/index
@@ -87,8 +88,8 @@
 - `run_everything.sh` (plain-name stage test string).
 - Status:
 - All listed test areas have been updated.
-- Additional coverage now checks focused CVC batch completeness.
-- Remaining test work should track full Stage 9 matrix expansion batches.
+- Additional coverage checks CVC batch completeness and strict-final no-fallback behavior.
+- Stage 9 matrix expansion batches are complete.
 
 ### 8. Verification Pass (Complete for current batches)
 - Run:

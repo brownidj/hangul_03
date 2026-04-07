@@ -28,7 +28,7 @@ class HangulPronunciationHints extends StatelessWidget {
             text,
             style: const TextStyle(
               color: Colors.black,
-              fontSize: 23,
+              fontSize: 19,
               fontWeight: FontWeight.w500,
             ),
           ),
@@ -58,7 +58,7 @@ class HangulPronunciationHints extends StatelessWidget {
               text: TextSpan(
                 style: const TextStyle(
                   color: Colors.black,
-                  fontSize: 24,
+                  fontSize: 20,
                   fontWeight: FontWeight.w500,
                 ),
                 children: [
@@ -67,7 +67,7 @@ class HangulPronunciationHints extends StatelessWidget {
                     text: text.substring(prefix.length),
                     style: const TextStyle(
                       fontWeight: FontWeight.bold,
-                      fontSize: 26,
+                      fontSize: 22,
                     ),
                   ),
                 ],

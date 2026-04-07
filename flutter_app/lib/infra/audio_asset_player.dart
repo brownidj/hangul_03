@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/services.dart';
+import 'package:yaml/yaml.dart';
 
 import 'audio_constants.dart';
 import 'audio_debug_flags.dart';
@@ -14,6 +15,8 @@ class AudioAssetPlayer {
 
   AudioPlayer? _player;
   final AudioDebugLogger _logger;
+  bool _audioIndexLoadAttempted = false;
+  Map<String, String> _audioIndex = const {};
 
   Future<AudioPlayer> _ensurePlayer() async {
     final AudioPlayer player = _player ?? AudioPlayer();
@@ -47,15 +50,60 @@ class AudioAssetPlayer {
     String glyph,
     List<int> preferredWpm,
   ) async {
+    await _ensureAudioIndexLoaded();
     for (final int wpm in preferredWpm) {
-      final String asset =
+      final String? indexed = _assetPathFromIndex(glyph, wpm);
+      if (indexed != null && await _assetExists(indexed)) {
+        return indexed;
+      }
+      final String fallback =
           'audio/${glyph}__${AudioConstants.voiceName}__${wpm}.wav';
-      if (await _assetExists(asset)) {
-        return asset;
+      if (await _assetExists(fallback)) {
+        return fallback;
       }
     }
     return null;
   }
+
+  Future<void> _ensureAudioIndexLoaded() async {
+    if (_audioIndexLoadAttempted) {
+      return;
+    }
+    _audioIndexLoadAttempted = true;
+    try {
+      final String yamlText =
+          await rootBundle.loadString('assets/data/audio_index.yaml');
+      _audioIndex = _parseAudioIndex(yamlText);
+    } catch (_) {
+      _audioIndex = const {};
+    }
+  }
+
+  String? _assetPathFromIndex(String glyph, int wpm) {
+    final String key = _audioIndexKey(glyph, wpm);
+    return _audioIndex[key];
+  }
+
+  Map<String, String> _parseAudioIndex(String yamlText) {
+    final YamlMap doc = loadYaml(yamlText) as YamlMap;
+    final YamlMap? index = doc['audio_index'] as YamlMap?;
+    if (index == null) {
+      return const {};
+    }
+    final Map<String, String> parsed = {};
+    for (final entry in index.entries) {
+      final String? key = entry.key is String ? entry.key as String : null;
+      final String? value =
+          entry.value is String ? entry.value as String : null;
+      if (key == null || key.isEmpty || value == null || value.isEmpty) {
+        continue;
+      }
+      parsed[key] = value;
+    }
+    return parsed;
+  }
+
+  String _audioIndexKey(String glyph, int wpm) => '$glyph|$wpm';
 
   Future<bool> _assetExists(String asset) async {
     try {

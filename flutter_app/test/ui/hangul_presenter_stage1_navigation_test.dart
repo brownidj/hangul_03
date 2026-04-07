@@ -31,6 +31,7 @@ class _RecordingHangulUIService extends HangulUIService {
     required bool leadingActive,
     required bool verticalVowelActive,
     required bool horizontalVowelActive,
+    String? syllableGlyph,
   }) {
     if (!leadingActive && !verticalVowelActive && !horizontalVowelActive) {
       return;
