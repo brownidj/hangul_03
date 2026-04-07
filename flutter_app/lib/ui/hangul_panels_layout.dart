@@ -14,7 +14,7 @@ const String _vowelAnchorTooltip =
     'When this icon is black, you can advance or retreat the vowels and the '
     'leading consonants will play in sequence.';
 
-class HangulPanelsLayout extends StatelessWidget {
+class HangulPanelsLayout extends StatefulWidget {
   const HangulPanelsLayout({
     super.key,
     required this.presenter,
@@ -23,31 +23,41 @@ class HangulPanelsLayout extends StatelessWidget {
   final HangulPresenter presenter;
 
   @override
+  State<HangulPanelsLayout> createState() => _HangulPanelsLayoutState();
+}
+
+class _HangulPanelsLayoutState extends State<HangulPanelsLayout> {
+  late final ScrollController _hintsScrollController;
+
+  @override
+  void initState() {
+    super.initState();
+    _hintsScrollController = ScrollController();
+  }
+
+  @override
+  void dispose() {
+    _hintsScrollController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final presenter = widget.presenter;
     final double panelWidth =
         MediaQuery.of(context).size.width - (LayoutConstants.pad * 2);
     final double panelHeight = panelWidth;
-    final double innerWidth = panelWidth -
-        (LayoutConstants.frameMargin * 2) -
-        (LayoutConstants.border * 2);
     final double innerHeight = panelHeight -
         (LayoutConstants.frameMargin * 2) -
         (LayoutConstants.border * 2);
-    final double availableHeight = innerHeight - LayoutConstants.gap;
-    double topHeight = (availableHeight * 5 / 8) - 50;
-    if (topHeight < 0) {
-      topHeight = 0;
-    }
-    if (topHeight > availableHeight) {
-      topHeight = availableHeight;
-    }
-    final double bottomHeight = availableHeight - topHeight;
-    final double leftColumnHeight = topHeight;
-    double leftTopHeight = (leftColumnHeight - LayoutConstants.gap) / 2;
-    if (leftTopHeight < 0) {
-      leftTopHeight = 0;
-    }
-    final double leftBottomHeight = leftTopHeight;
+    final double gap = LayoutConstants.gap;
+    final double leftPanelHeight =
+        ((innerHeight - (gap * 2)) / 3).clamp(0, double.infinity);
+    final double verticalVowelHeight = leftPanelHeight;
+    final double composedGlyphHeight = leftPanelHeight * 1.25;
+    final double hintsHeight =
+        (innerHeight - verticalVowelHeight - composedGlyphHeight - (gap * 2))
+            .clamp(0, double.infinity);
 
     return Padding(
       padding: const EdgeInsets.only(
@@ -67,171 +77,76 @@ class HangulPanelsLayout extends StatelessWidget {
               decoration: const BoxDecoration(color: Colors.white),
               child: Padding(
                 padding: const EdgeInsets.all(LayoutConstants.frameMargin),
-                child: Column(
+                child: Row(
                   children: [
-                    SizedBox(
-                      height: topHeight,
-                      child: Row(
+                    Expanded(
+                      child: Column(
                         children: [
-                          Expanded(
-                            child: Column(
-                              children: [
-                                SizedBox(
-                                  height: leftTopHeight,
-                                  child: Panel(
-                                    label: presenter.consonantGlyph,
-                                    labelStyle: const TextStyle(
-                                      fontSize: 140,
-                                      fontWeight: FontWeight.w600,
-                                      color: PanelPalette.text,
-                                    ),
-                                    color: presenter.leadingActive
-                                        ? PanelPalette.leadingHit
-                                        : PanelPalette.leadingBase,
-                                    showControls:
-                                        presenter.leadingAnchorSelected,
-                                    onPrevious: presenter.onPreviousConsonant,
-                                    onNext: presenter.onNextConsonant,
-                                    isActive: presenter.leadingActive,
-                                    onActivateChanged:
-                                        presenter.setLeadingActive,
-                                    showActivation: false,
-                                    showAnchor: true,
-                                    anchorSelected:
-                                        presenter.leadingAnchorSelected,
-                                    onAnchorPressed:
-                                        presenter.toggleLeadingAnchor,
-                                    anchorTooltipMessage: _leadingAnchorTooltip,
-                                    glyphTopOffset: 18,
-                                  ),
-                                ),
-                                const SizedBox(height: LayoutConstants.gap),
-                                SizedBox(
-                                  height: leftBottomHeight,
-                                  child: Panel(
-                                    label: presenter.horizontalVowelGlyph,
-                                    labelStyle: const TextStyle(
-                                      fontSize: 140,
-                                      fontWeight: FontWeight.w600,
-                                      color: PanelPalette.text,
-                                    ),
-                                    color: presenter.horizontalVowelActive
-                                        ? PanelPalette.vowelHit
-                                        : PanelPalette.vowelBase,
-                                    onPrevious:
-                                        presenter.onPreviousHorizontalVowel,
-                                    onNext: presenter.onNextHorizontalVowel,
-                                    isActive: presenter.horizontalVowelActive,
-                                    onActivateChanged:
-                                        presenter.setHorizontalVowelActive,
-                                    showControls: presenter
-                                            .horizontalVowelActive &&
-                                        (presenter
-                                                .verticalVowelAnchorSelected ||
-                                            presenter
-                                                .horizontalVowelAnchorSelected),
-                                    showActivation: false,
-                                    showAnchor: true,
-                                    anchorSelected: presenter
-                                            .horizontalVowelActive &&
-                                        (presenter
-                                                .verticalVowelAnchorSelected ||
-                                            presenter
-                                                .horizontalVowelAnchorSelected),
-                                    anchorEnabled: !presenter
-                                            .verticalVowelActive ||
-                                        (presenter.horizontalVowelActive &&
-                                            (presenter
-                                                    .verticalVowelAnchorSelected ||
-                                                presenter
-                                                    .horizontalVowelAnchorSelected)),
-                                    onAnchorPressed:
-                                        presenter.toggleHorizontalVowelAnchor,
-                                    anchorTooltipMessage: _vowelAnchorTooltip,
-                                    glyphTopOffset: -12,
-                                  ),
-                                ),
-                              ],
+                          SizedBox(
+                            height: leftPanelHeight,
+                            child: Panel(
+                              label: presenter.consonantGlyph,
+                              labelStyle: const TextStyle(
+                                fontSize: 140,
+                                fontWeight: FontWeight.w600,
+                                color: PanelPalette.text,
+                              ),
+                              color: presenter.leadingActive
+                                  ? PanelPalette.leadingHit
+                                  : PanelPalette.leadingBase,
+                              showControls: presenter.leadingAnchorSelected,
+                              onPrevious: presenter.onPreviousConsonant,
+                              onNext: presenter.onNextConsonant,
+                              isActive: presenter.leadingActive,
+                              onActivateChanged: presenter.setLeadingActive,
+                              showActivation: false,
+                              showAnchor: true,
+                              anchorSelected: presenter.leadingAnchorSelected,
+                              onAnchorPressed: presenter.toggleLeadingAnchor,
+                              anchorTooltipMessage: _leadingAnchorTooltip,
+                              glyphTopOffset: 18,
                             ),
                           ),
-                          const SizedBox(width: LayoutConstants.gap),
-                          Expanded(
-                            child: Column(
-                              children: [
-                                SizedBox(
-                                  height: leftTopHeight,
-                                  child: Panel(
-                                    label: presenter.verticalVowelGlyph,
-                                    labelStyle: const TextStyle(
-                                      fontSize: 140,
-                                      fontWeight: FontWeight.w600,
-                                      color: PanelPalette.text,
-                                    ),
-                                    color: presenter.verticalVowelActive
-                                        ? PanelPalette.vowelHit
-                                        : PanelPalette.vowelBase,
-                                    onPrevious:
-                                        presenter.onPreviousVerticalVowel,
-                                    onNext: presenter.onNextVerticalVowel,
-                                    isActive: presenter.verticalVowelActive,
-                                    onActivateChanged:
-                                        presenter.setVerticalVowelActive,
-                                    showControls: presenter
-                                            .verticalVowelActive &&
-                                        (presenter
-                                                .verticalVowelAnchorSelected ||
-                                            presenter
-                                                .horizontalVowelAnchorSelected),
-                                    showActivation: false,
-                                    showAnchor: true,
-                                    anchorSelected: presenter
-                                            .verticalVowelActive &&
-                                        (presenter
-                                                .verticalVowelAnchorSelected ||
-                                            presenter
-                                                .horizontalVowelAnchorSelected),
-                                    anchorEnabled: !presenter
-                                            .horizontalVowelActive ||
-                                        (presenter.verticalVowelActive &&
-                                            (presenter
-                                                    .verticalVowelAnchorSelected ||
-                                                presenter
-                                                    .horizontalVowelAnchorSelected)),
-                                    onAnchorPressed:
-                                        presenter.toggleVerticalVowelAnchor,
-                                    anchorTooltipMessage: _vowelAnchorTooltip,
-                                    glyphTopOffset: 18,
-                                  ),
-                                ),
-                                const SizedBox(height: LayoutConstants.gap),
-                                SizedBox(
-                                  height: leftBottomHeight,
-                                  child: Panel(
-                                    label: presenter.hangulGlyph,
-                                    labelStyle: const TextStyle(
-                                      fontSize: 140,
-                                      fontWeight: FontWeight.w600,
-                                      color: PanelPalette.text,
-                                    ),
-                                    color: Colors.white,
-                                    isActive: true,
-                                    showActivation: false,
-                                    showControls: false,
-                                    glyphTopOffset: 18,
-                                  ),
-                                ),
-                              ],
+                          const SizedBox(height: LayoutConstants.gap),
+                          SizedBox(
+                            height: leftPanelHeight,
+                            child: Panel(
+                              label: presenter.horizontalVowelGlyph,
+                              labelStyle: const TextStyle(
+                                fontSize: 140,
+                                fontWeight: FontWeight.w600,
+                                color: PanelPalette.text,
+                              ),
+                              color: presenter.horizontalVowelActive
+                                  ? PanelPalette.vowelHit
+                                  : PanelPalette.vowelBase,
+                              onPrevious: presenter.onPreviousHorizontalVowel,
+                              onNext: presenter.onNextHorizontalVowel,
+                              isActive: presenter.horizontalVowelActive,
+                              onActivateChanged:
+                                  presenter.setHorizontalVowelActive,
+                              showControls: presenter.horizontalVowelActive &&
+                                  (presenter.verticalVowelAnchorSelected ||
+                                      presenter.horizontalVowelAnchorSelected),
+                              showActivation: false,
+                              showAnchor: true,
+                              anchorSelected: presenter.horizontalVowelActive &&
+                                  (presenter.verticalVowelAnchorSelected ||
+                                      presenter.horizontalVowelAnchorSelected),
+                              anchorEnabled: !presenter.verticalVowelActive ||
+                                  (presenter.horizontalVowelActive &&
+                                      (presenter.verticalVowelAnchorSelected ||
+                                          presenter
+                                              .horizontalVowelAnchorSelected)),
+                              onAnchorPressed:
+                                  presenter.toggleHorizontalVowelAnchor,
+                              anchorTooltipMessage: _vowelAnchorTooltip,
+                              glyphTopOffset: -12,
                             ),
                           ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: LayoutConstants.gap),
-                    SizedBox(
-                      height: bottomHeight,
-                      child: Row(
-                        children: [
-                          Expanded(
+                          const SizedBox(height: LayoutConstants.gap),
+                          SizedBox(
+                            height: leftPanelHeight,
                             child: Panel(
                               label: presenter.terminatingConsonantGlyph.isEmpty
                                   ? 'Terminating Consonant'
@@ -255,8 +170,78 @@ class HangulPanelsLayout extends StatelessWidget {
                               glyphTopOffset: 18,
                             ),
                           ),
-                          const SizedBox(width: LayoutConstants.gap),
-                          Expanded(
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: LayoutConstants.gap),
+                    Expanded(
+                      child: Column(
+                        children: [
+                          SizedBox(
+                            height: verticalVowelHeight,
+                            child: Panel(
+                              label: presenter.verticalVowelGlyph,
+                              labelStyle: const TextStyle(
+                                fontSize: 140,
+                                fontWeight: FontWeight.w600,
+                                color: PanelPalette.text,
+                              ),
+                              color: presenter.verticalVowelActive
+                                  ? PanelPalette.vowelHit
+                                  : PanelPalette.vowelBase,
+                              onPrevious: presenter.onPreviousVerticalVowel,
+                              onNext: presenter.onNextVerticalVowel,
+                              isActive: presenter.verticalVowelActive,
+                              onActivateChanged:
+                                  presenter.setVerticalVowelActive,
+                              showControls: presenter.verticalVowelActive &&
+                                  (presenter.verticalVowelAnchorSelected ||
+                                      presenter.horizontalVowelAnchorSelected),
+                              showActivation: false,
+                              showAnchor: true,
+                              anchorSelected: presenter.verticalVowelActive &&
+                                  (presenter.verticalVowelAnchorSelected ||
+                                      presenter.horizontalVowelAnchorSelected),
+                              anchorEnabled: !presenter.horizontalVowelActive ||
+                                  (presenter.verticalVowelActive &&
+                                      (presenter.verticalVowelAnchorSelected ||
+                                          presenter
+                                              .horizontalVowelAnchorSelected)),
+                              onAnchorPressed:
+                                  presenter.toggleVerticalVowelAnchor,
+                              anchorTooltipMessage: _vowelAnchorTooltip,
+                              glyphTopOffset: 18,
+                            ),
+                          ),
+                          const SizedBox(height: LayoutConstants.gap),
+                          SizedBox(
+                            height: composedGlyphHeight,
+                            child: Panel(
+                              label: '',
+                              color: Colors.white,
+                              isActive: true,
+                              showActivation: false,
+                              showControls: false,
+                              centerLabelVertically: true,
+                              labelPadding: const EdgeInsets.all(16),
+                              labelWidget: FittedBox(
+                                fit: BoxFit.contain,
+                                child: Text(
+                                  presenter.hangulGlyph,
+                                  style: const TextStyle(
+                                    fontSize: 280,
+                                    fontWeight: FontWeight.w600,
+                                    color: PanelPalette.text,
+                                    height: 1.0,
+                                  ),
+                                ),
+                              ),
+                              glyphTopOffset: 0,
+                            ),
+                          ),
+                          const SizedBox(height: LayoutConstants.gap),
+                          SizedBox(
+                            height: hintsHeight,
                             child: Panel(
                               label: '',
                               labelStyle: const TextStyle(
@@ -271,8 +256,16 @@ class HangulPanelsLayout extends StatelessWidget {
                               labelAlignment: Alignment.topLeft,
                               labelTextAlign: TextAlign.left,
                               labelPadding: EdgeInsets.zero,
-                              labelWidget: HangulPronunciationHints(
-                                  presenter: presenter),
+                              labelWidget: Scrollbar(
+                                controller: _hintsScrollController,
+                                thumbVisibility: true,
+                                trackVisibility: true,
+                                child: SingleChildScrollView(
+                                  controller: _hintsScrollController,
+                                  child: HangulPronunciationHints(
+                                      presenter: presenter),
+                                ),
+                              ),
                               glyphTopOffset: 0,
                             ),
                           ),

@@ -22,6 +22,7 @@ class Panel extends StatelessWidget {
     this.anchorSelected = false,
     this.anchorEnabled = true,
     this.anchorTooltipMessage,
+    this.centerLabelVertically = false,
   });
 
   final String label;
@@ -43,6 +44,7 @@ class Panel extends StatelessWidget {
   final bool anchorSelected;
   final bool anchorEnabled;
   final String? anchorTooltipMessage;
+  final bool centerLabelVertically;
 
   @override
   Widget build(BuildContext context) {
@@ -53,30 +55,53 @@ class Panel extends StatelessWidget {
       ),
       child: Stack(
         children: [
-          Positioned(
-            top: glyphTopOffset,
-            left: 0,
-            right: 0,
-            child: Align(
-              alignment: labelAlignment,
-              child: isActive
-                  ? Padding(
-                      padding: labelPadding,
-                      child: labelWidget ??
-                          Text(
-                            label,
-                            textAlign: labelTextAlign,
-                            style: labelStyle ??
-                                const TextStyle(
-                                  fontSize: 28,
-                                  fontWeight: FontWeight.bold,
-                                  color: Color(0xFF1F2937),
-                                ),
-                          ),
-                    )
-                  : const SizedBox.shrink(),
+          if (centerLabelVertically)
+            Positioned.fill(
+              child: Align(
+                alignment: labelAlignment,
+                child: isActive
+                    ? Padding(
+                        padding: labelPadding,
+                        child: labelWidget ??
+                            Text(
+                              label,
+                              textAlign: labelTextAlign,
+                              style: labelStyle ??
+                                  const TextStyle(
+                                    fontSize: 28,
+                                    fontWeight: FontWeight.bold,
+                                    color: Color(0xFF1F2937),
+                                  ),
+                            ),
+                      )
+                    : const SizedBox.shrink(),
+              ),
+            )
+          else
+            Positioned(
+              top: glyphTopOffset,
+              left: 0,
+              right: 0,
+              child: Align(
+                alignment: labelAlignment,
+                child: isActive
+                    ? Padding(
+                        padding: labelPadding,
+                        child: labelWidget ??
+                            Text(
+                              label,
+                              textAlign: labelTextAlign,
+                              style: labelStyle ??
+                                  const TextStyle(
+                                    fontSize: 28,
+                                    fontWeight: FontWeight.bold,
+                                    color: Color(0xFF1F2937),
+                                  ),
+                            ),
+                      )
+                    : const SizedBox.shrink(),
+              ),
             ),
-          ),
           if (showActivation)
             Positioned(
               top: 6,
