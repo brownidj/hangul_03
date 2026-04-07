@@ -98,6 +98,83 @@ syllables:
     british: gang (ng at the end)
     american: gang (ng at the end)
     australian: gang (ng at the end)
+- glyph: 박
+  consonant: ㅂ
+  vowel: ㅏ
+  final_consonant: ㄱ
+  block_type: A_RightBranch_Final
+  ipa: pak̚
+  tag: allowed
+  음역_eum-yeok:
+    british: bak (clipped k at the end)
+    american: bak (clipped k at the end)
+    australian: bak (clipped k at the end)
+- glyph: 반
+  consonant: ㅂ
+  vowel: ㅏ
+  final_consonant: ㄴ
+  block_type: A_RightBranch_Final
+  ipa: pan
+  tag: allowed
+  음역_eum-yeok:
+    british: ban (n at the end)
+    american: ban (n at the end)
+    australian: ban (n at the end)
+- glyph: 받
+  consonant: ㅂ
+  vowel: ㅏ
+  final_consonant: ㄷ
+  block_type: A_RightBranch_Final
+  ipa: pat̚
+  tag: allowed
+  음역_eum-yeok:
+    british: bat (clipped t at the end)
+    american: bat (clipped t at the end)
+    australian: bat (clipped t at the end)
+- glyph: 발
+  consonant: ㅂ
+  vowel: ㅏ
+  final_consonant: ㄹ
+  block_type: A_RightBranch_Final
+  ipa: pal
+  tag: allowed
+  음역_eum-yeok:
+    british: bal (l at the end)
+    american: bal (l at the end)
+    australian: bal (l at the end)
+- glyph: 밤
+  consonant: ㅂ
+  vowel: ㅏ
+  final_consonant: ㅁ
+  block_type: A_RightBranch_Final
+  ipa: pam
+  tag: allowed
+  음역_eum-yeok:
+    british: bam (m at the end)
+    american: bam (m at the end)
+    australian: bam (m at the end)
+- glyph: 밥
+  consonant: ㅂ
+  vowel: ㅏ
+  final_consonant: ㅂ
+  block_type: A_RightBranch_Final
+  ipa: pap̚
+  tag: allowed
+  음역_eum-yeok:
+    british: bap (clipped p at the end)
+    american: bap (clipped p at the end)
+    australian: bap (clipped p at the end)
+- glyph: 방
+  consonant: ㅂ
+  vowel: ㅏ
+  final_consonant: ㅇ
+  block_type: A_RightBranch_Final
+  ipa: paŋ
+  tag: allowed
+  음역_eum-yeok:
+    british: bang (ng at the end)
+    american: bang (ng at the end)
+    australian: bang (ng at the end)
 - glyph: 갸
   consonant: ㄱ
   vowel: ㅑ

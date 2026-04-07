@@ -215,4 +215,29 @@ void main() {
       reason: 'Missing syllable rows for: ${missing.join(', ')}',
     );
   });
+
+  test('Batchim focused CVC sets cover 7 finals for 가 and 바', () {
+    final String syllablesYaml =
+        File('assets/data/syllables.yaml').readAsStringSync();
+    final YamlMap syllableDoc = loadYaml(syllablesYaml) as YamlMap;
+    final YamlList syllables = syllableDoc['syllables'] as YamlList;
+
+    final Set<String> targets = {
+      for (final entry in syllables)
+        if (entry is YamlMap)
+          '${(entry['consonant'] ?? '').toString()}|'
+              '${(entry['vowel'] ?? '').toString()}|'
+              '${(entry['final_consonant'] ?? '').toString()}',
+    };
+
+    for (final base in ['ㄱ|ㅏ', 'ㅂ|ㅏ']) {
+      for (final finalConsonant in ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅇ']) {
+        expect(
+          targets.contains('$base|$finalConsonant'),
+          isTrue,
+          reason: 'Missing focused CVC row for $base + $finalConsonant',
+        );
+      }
+    }
+  });
 }

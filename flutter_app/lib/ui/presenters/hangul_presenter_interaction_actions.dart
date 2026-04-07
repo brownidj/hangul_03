@@ -183,6 +183,10 @@ Future<void> _syncFinalConsonantsForStage(HangulPresenter presenter) async {
   if (presenter.isBatchimStage) {
     await presenter._finalConsonantController.loadBatchimBasics();
     presenter.setTerminatingActive(true);
+    _skipUnavailableFinalSelections(
+      presenter,
+      forward: true,
+    );
     return;
   }
   presenter._finalConsonantController.clear();
@@ -191,10 +195,18 @@ Future<void> _syncFinalConsonantsForStage(HangulPresenter presenter) async {
 
 void _onNextTerminatingConsonant(HangulPresenter presenter) {
   presenter._finalConsonantController.next();
+  _skipUnavailableFinalSelections(
+    presenter,
+    forward: true,
+  );
 }
 
 void _onPreviousTerminatingConsonant(HangulPresenter presenter) {
   presenter._finalConsonantController.previous();
+  _skipUnavailableFinalSelections(
+    presenter,
+    forward: false,
+  );
 }
 
 List<String> _consonantStagesForStageIndex(int stageIndex) {
@@ -292,5 +304,30 @@ void _skipUnavailableVowelSelections(
       presenter,
       forward: forward,
     );
+  }
+}
+
+void _skipUnavailableFinalSelections(
+  HangulPresenter presenter, {
+  required bool forward,
+}) {
+  if (!presenter.terminatingActive ||
+      !_shouldFilterToAllowedSyllables(presenter)) {
+    return;
+  }
+  final int attempts =
+      presenter._finalConsonantController.finalConsonants.length;
+  if (attempts <= 0) {
+    return;
+  }
+  for (var i = 0; i < attempts; i++) {
+    if (_currentSelectionIsAllowed(presenter)) {
+      return;
+    }
+    if (forward) {
+      presenter._finalConsonantController.next();
+    } else {
+      presenter._finalConsonantController.previous();
+    }
   }
 }
