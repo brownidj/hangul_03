@@ -23,11 +23,15 @@ class SyllableCatalog {
     required String consonant,
     required String vowel,
     String? finalConsonant,
+    bool allowCvFallback = true,
   }) {
     if (finalConsonant != null && finalConsonant.isNotEmpty) {
       final String? cvc = _map[_key(consonant, vowel, finalConsonant)];
       if (cvc != null) {
         return cvc;
+      }
+      if (!allowCvFallback) {
+        return null;
       }
     }
     return _map[_key(consonant, vowel)];
@@ -37,10 +41,14 @@ class SyllableCatalog {
     required String consonant,
     required String vowel,
     String? finalConsonant,
+    bool allowCvFallback = true,
   }) {
     if (finalConsonant != null && finalConsonant.isNotEmpty) {
       if (_map.containsKey(_key(consonant, vowel, finalConsonant))) {
         return true;
+      }
+      if (!allowCvFallback) {
+        return false;
       }
     }
     return _map.containsKey(_key(consonant, vowel));

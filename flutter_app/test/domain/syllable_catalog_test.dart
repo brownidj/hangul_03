@@ -42,4 +42,30 @@ void main() {
       reason: 'Falls back to CV key for unsupported finals.',
     );
   });
+
+  test('SyllableCatalog can disable CV fallback for final lookup', () {
+    final catalog = SyllableCatalog({
+      SyllableCatalog.keyOf('ㄱ', 'ㅏ'): '가',
+      SyllableCatalog.keyOf('ㄱ', 'ㅏ', finalConsonant: 'ㄱ'): '각',
+    });
+
+    expect(
+      catalog.glyphFor(
+        consonant: 'ㄱ',
+        vowel: 'ㅏ',
+        finalConsonant: 'ㄴ',
+        allowCvFallback: false,
+      ),
+      isNull,
+    );
+    expect(
+      catalog.hasCombination(
+        consonant: 'ㄱ',
+        vowel: 'ㅏ',
+        finalConsonant: 'ㄴ',
+        allowCvFallback: false,
+      ),
+      isFalse,
+    );
+  });
 }

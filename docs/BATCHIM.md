@@ -2,13 +2,19 @@
 
 ## Implementation Plan (Batchim Basics)
 
-### 1. Lock Scope + Stage Numbering
+## Progress Snapshot
+- Complete: 1, 2, most of 3, most of 5, most of 6, most of 7, 8
+- In progress: remaining Stage 9 CVC data expansion in 3
+- Pending: full learner exercise UI implementation from the Exercises section
+
+### 1. Lock Scope + Stage Numbering (Complete)
 - Decide whether 받침 basics is:
 - `9) 받침 basics` (recommended, minimal churn), or
 - a true new `8)` (requires renumbering current `8) W-compounds (2)` and all tests/scripts).
 - Update stage labels in `stage_flow_controller.dart` and any hardcoded stage-name expectations in tests/scripts.
+- Status: `9) Batchim basics` added; Stage 8 kept as-is.
 
-### 2. Add a First-Class 받침 Data Model
+### 2. Add a First-Class 받침 Data Model (Complete)
 - Introduce a small curated finals dataset (for this stage only): `ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ`.
 - Add a new YAML file (e.g. `assets/data/finals.yaml`) containing:
 - glyph
@@ -17,14 +23,20 @@
 - learner hint text
 - neutralization examples (`ㅅ/ㅈ/ㅊ/ㅌ/ㅎ -> ㄷ bucket`).
 - Create an infra loader parallel to existing loaders (same style as `consonant_yaml_loader.dart`).
+- Status: `finals.yaml`, `final_yaml_loader.dart`, and `final_sound_set.dart` are implemented and tested.
 
-### 3. Extend Syllable Schema from CV to CVC
+### 3. Extend Syllable Schema from CV to CVC (In Progress)
 - Current system is CV-only (`consonant|vowel`) in `syllable_catalog.dart`.
 - Add optional `final_consonant` to syllable rows and evolve keying to `consonant|vowel|final`.
 - Keep backward compatibility for existing CV rows during migration.
 - Add a focused set of CVC rows in `syllables.yaml` for the new stage rather than full combinatorial expansion.
+- Status:
+- Schema/keying with optional `final_consonant` is implemented.
+- CV backward compatibility is implemented.
+- Focused CVC rows are partially expanded.
+- Remaining gap (full Stage 9 matrix): `1344` missing combinations.
 
-### 4. Teach Final-Sound Neutralization Explicitly
+### 4. Teach Final-Sound Neutralization Explicitly (Complete for core rules)
 - Add a normalization helper/service in domain:
 - input: written final consonant
 - output: audible final bucket (7 outcomes)
@@ -32,8 +44,12 @@
 - Use this service for:
 - display hint text in UI
 - pronunciation metadata generation path (if present).
+- Status:
+- Core mapping and tests are implemented.
+- Stage tooltip teaching copy is implemented.
+- Full exercise-specific UI text flows are pending.
 
-### 5. UI Flow Changes for C+V+(Final)
+### 5. UI Flow Changes for C+V+(Final) (Mostly Complete)
 - Add a third selector/controller for final consonant (active only in batchim stage).
 - Update presenter/coordinator flow to support selecting final consonant and composing CVC glyphs.
 - Preserve current behavior outside batchim stage.
@@ -41,16 +57,25 @@
 - `hangul_presenter.dart`
 - `hangul_presenter_interaction_actions.dart`
 - `hangul_state_coordinator.dart`
+- Status:
+- Third selector/controller is implemented and active in Stage 9.
+- CVC composition and play path are implemented.
+- Selection skip logic for unavailable finals is implemented.
+- Behavior outside Stage 9 remains unchanged.
 
-### 6. Stage Gating and Data Loading
+### 6. Stage Gating and Data Loading (Mostly Complete)
 - Wire stage scope so batchim stage loads:
 - prior vowel/consonant scope (as today)
 - plus new finals scope.
 - Update stage/profile references in:
 - `vowel_yaml_loader.dart` (if numbering changes)
 - `generate_eum_yeok.py` stage profiles.
+- Status:
+- Stage 9 gating for finals is implemented.
+- `generate_eum_yeok.py` Stage 9 profile exists.
+- No vowel stage renumbering required.
 
-### 7. Tests (Must Update with Feature)
+### 7. Tests (Must Update with Feature) (Mostly Complete)
 - Add/adjust tests for:
 - final neutralization mapping (ㄷ bucket coverage)
 - stage progression with new batchim stage label/index
@@ -60,13 +85,18 @@
 - `yaml_loader_test.dart`
 - `syllable_yaml_loader_test.dart`
 - `run_everything.sh` (plain-name stage test string).
+- Status:
+- All listed test areas have been updated.
+- Additional coverage now checks focused CVC batch completeness.
+- Remaining test work should track full Stage 9 matrix expansion batches.
 
-### 8. Verification Pass
+### 8. Verification Pass (Complete for current batches)
 - Run:
 - `flutter test test/ui/hangul_presenter_stage_progression_test.dart`
 - `flutter test test/infra/yaml_loader_test.dart test/infra/syllable_yaml_loader_test.dart`
 - `./scripts/check_file_sizes.sh flutter_app`
 - Then update `CURRENT_STATE.md` with architecture/test results.
+- Status: completed multiple times for the implemented batches and reflected in `CURRENT_STATE.md`.
 
 ## Exercises (Short, High-Yield)
 

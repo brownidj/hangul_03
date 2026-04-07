@@ -65,6 +65,7 @@ class HangulStateCoordinator {
       horizontalVowelActive: _stageFlow.horizontalVowelActive,
       terminatingActive: _isTerminatingActive(),
       finalConsonant: _selectedFinalConsonant(),
+      strictFinalRequired: _isTerminatingActive() && _stageFlow.stageIndex >= 8,
     );
     _onGlyphUpdated(glyph);
 

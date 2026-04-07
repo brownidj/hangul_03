@@ -177,4 +177,30 @@ void main() {
 
     expect(glyph, '각');
   });
+
+  test('getGlyph does not fall back to CV when strictFinalRequired is true',
+      () async {
+    final service = HangulGlyphService(
+      loader: _FakeSyllableYamlLoader(
+        SyllableCatalog({
+          SyllableCatalog.keyOf('ㄱ', 'ㅏ'): '가',
+        }),
+      ),
+    );
+
+    await service.ensureCatalogLoaded();
+    final glyph = service.getGlyph(
+      consonant: 'ㄱ',
+      verticalVowel: 'ㅏ',
+      horizontalVowel: 'ㅗ',
+      leadingActive: true,
+      verticalVowelActive: true,
+      horizontalVowelActive: false,
+      terminatingActive: true,
+      finalConsonant: 'ㄱ',
+      strictFinalRequired: true,
+    );
+
+    expect(glyph, '');
+  });
 }

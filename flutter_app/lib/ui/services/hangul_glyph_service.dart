@@ -46,6 +46,7 @@ class HangulGlyphService {
     required String consonant,
     required String vowel,
     String? finalConsonant,
+    bool strictFinalRequired = false,
   }) {
     if (_catalog == null) {
       return false;
@@ -54,6 +55,7 @@ class HangulGlyphService {
       consonant: consonant,
       vowel: vowel,
       finalConsonant: finalConsonant,
+      allowCvFallback: !strictFinalRequired,
     );
   }
 
@@ -82,6 +84,7 @@ class HangulGlyphService {
     required bool horizontalVowelActive,
     bool terminatingActive = false,
     String finalConsonant = '',
+    bool strictFinalRequired = false,
   }) {
     final bool vowelActive = verticalVowelActive || horizontalVowelActive;
     final PlayMode mode = resolvePlayMode(
@@ -100,6 +103,7 @@ class HangulGlyphService {
             finalConsonant: terminatingActive && finalConsonant.isNotEmpty
                 ? finalConsonant
                 : null,
+            allowCvFallback: !strictFinalRequired,
           ) ??
           '';
     }

@@ -239,6 +239,8 @@ bool _currentSelectionIsAllowed(HangulPresenter presenter) {
             presenter.terminatingConsonantGlyph.isNotEmpty
         ? presenter.terminatingConsonantGlyph
         : null,
+    strictFinalRequired:
+        presenter.isBatchimStage && presenter.terminatingActive,
   );
 }
 
