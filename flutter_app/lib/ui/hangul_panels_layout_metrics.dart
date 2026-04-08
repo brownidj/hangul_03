@@ -30,7 +30,9 @@ _PanelsLayoutMetrics _computePanelsLayoutMetrics({
   required bool showExercisesPanel,
 }) {
   final double panelWidth = constraints.maxWidth - (LayoutConstants.pad * 2);
-  final double availableBodyHeight = constraints.maxHeight;
+  final double availableBodyHeight =
+      (constraints.maxHeight - (LayoutConstants.pad * 2))
+          .clamp(0, double.infinity);
 
   double panelHeight = panelWidth;
   double exercisesPanelHeight = 0;

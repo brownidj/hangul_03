@@ -224,4 +224,32 @@ void main() {
       ['h1', 'h2', 'hy1', 'hy2', 'hw1', 'hw2'],
     );
   });
+
+  test(
+      'Returning from Batchim basics (1) to lesson 8 restores anchor state for < and > controls',
+      () async {
+    final harness = buildFullStageHarness(
+      catalogEntries: fullStageCatalogWithStem(''),
+    );
+
+    await harness.loadControllers();
+    await advanceStages(harness, 8);
+
+    expect(harness.presenter.stageName, '9) Batchim basics (1)');
+    expect(harness.presenter.leadingAnchorSelected, isFalse);
+    expect(harness.presenter.terminatingAnchorSelected, isTrue);
+
+    harness.presenter.onPreviousStage();
+    await settleStageTransition();
+
+    expect(harness.presenter.stageName, '8) W-compounds (2)');
+    expect(harness.presenter.isBatchimStage, isFalse);
+    expect(harness.presenter.terminatingAnchorSelected, isFalse);
+    expect(harness.presenter.leadingAnchorSelected, isTrue);
+
+    harness.presenter.setLeadingActive(true);
+    harness.presenter.onPlayTapped();
+    expect(harness.presenter.stage1NavEnabled, isTrue);
+    expect(harness.presenter.playHasBeenClicked, isTrue);
+  });
 }

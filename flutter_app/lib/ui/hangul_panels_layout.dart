@@ -27,7 +27,7 @@ class HangulPanelsLayout extends StatefulWidget {
 
 class _HangulPanelsLayoutState extends State<HangulPanelsLayout> {
   late final ScrollController _exercisesScrollController;
-  static const bool _showExercisesPanel = false;
+  static const bool _showExercisesPanel = true;
 
   @override
   void initState() {

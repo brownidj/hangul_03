@@ -114,35 +114,54 @@ extension _HangulPanelsSections on _HangulPanelsLayoutState {
         const SizedBox(height: LayoutConstants.gap),
         SizedBox(
           height: leftPanelHeight,
-          child: Panel(
-            label: presenter.terminatingConsonantGlyph.isEmpty
-                ? 'Terminating Consonant'
-                : presenter.terminatingConsonantGlyph,
-            labelStyle: const TextStyle(
-              fontSize: 140,
-              fontWeight: FontWeight.w600,
-              color: PanelPalette.text,
-            ),
-            color: presenter.terminatingActive
-                ? PanelPalette.finalHit
-                : PanelPalette.finalBase,
-            isActive: presenter.terminatingActive,
-            onPrevious: presenter.onPreviousTerminatingConsonant,
-            onNext: presenter.onNextTerminatingConsonant,
-            showControls: presenter.isBatchimStage &&
-                presenter.terminatingActive &&
-                presenter.terminatingAnchorSelected,
-            showActivation: false,
-            showAnchor: presenter.isBatchimStage,
-            anchorSelected: presenter.isBatchimStage &&
-                presenter.terminatingActive &&
-                presenter.terminatingAnchorSelected,
-            anchorEnabled:
-                presenter.isBatchimStage && presenter.terminatingActive,
-            onAnchorPressed: presenter.toggleTerminatingAnchor,
-            anchorTooltipMessage: _terminatingAnchorTooltip,
-            glyphTopOffset: 18,
-          ),
+          child: (() {
+            if (!presenter.isBatchimStage) {
+              return const Panel(
+                label: 'Terminating consonant is not used yet.',
+                labelStyle: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.w500,
+                  color: PanelPalette.text,
+                ),
+                color: PanelPalette.finalBase,
+                isActive: true,
+                showActivation: false,
+                showControls: false,
+                showAnchor: false,
+                centerLabelVertically: true,
+                labelAlignment: Alignment.center,
+                labelTextAlign: TextAlign.center,
+                labelPadding: EdgeInsets.symmetric(horizontal: 16),
+                glyphTopOffset: 0,
+              );
+            }
+            return Panel(
+              label: presenter.terminatingConsonantGlyph.isEmpty
+                  ? 'Terminating Consonant'
+                  : presenter.terminatingConsonantGlyph,
+              labelStyle: const TextStyle(
+                fontSize: 140,
+                fontWeight: FontWeight.w600,
+                color: PanelPalette.text,
+              ),
+              color: presenter.terminatingActive
+                  ? PanelPalette.finalHit
+                  : PanelPalette.finalBase,
+              isActive: presenter.terminatingActive,
+              onPrevious: presenter.onPreviousTerminatingConsonant,
+              onNext: presenter.onNextTerminatingConsonant,
+              showControls: presenter.terminatingActive &&
+                  presenter.terminatingAnchorSelected,
+              showActivation: false,
+              showAnchor: true,
+              anchorSelected: presenter.terminatingActive &&
+                  presenter.terminatingAnchorSelected,
+              anchorEnabled: presenter.terminatingActive,
+              onAnchorPressed: presenter.toggleTerminatingAnchor,
+              anchorTooltipMessage: _terminatingAnchorTooltip,
+              glyphTopOffset: 18,
+            );
+          })(),
         ),
       ],
     );
