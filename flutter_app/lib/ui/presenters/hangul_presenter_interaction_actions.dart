@@ -187,6 +187,7 @@ Future<void> _syncFinalConsonantsForStage(HangulPresenter presenter) async {
   if (presenter.isBatchimStage) {
     await presenter._finalConsonantController.loadBatchimBasics();
     presenter.setTerminatingActive(true);
+    presenter.enforceAnchorPolicyForStage();
     _skipUnavailableFinalSelections(
       presenter,
       forward: true,
@@ -195,6 +196,7 @@ Future<void> _syncFinalConsonantsForStage(HangulPresenter presenter) async {
   }
   presenter._finalConsonantController.clear();
   presenter.setTerminatingActive(false);
+  presenter.enforceAnchorPolicyForStage();
 }
 
 void _onNextTerminatingConsonant(HangulPresenter presenter) {
@@ -203,6 +205,9 @@ void _onNextTerminatingConsonant(HangulPresenter presenter) {
     presenter,
     forward: true,
   );
+  if (presenter.terminatingAnchorSelected) {
+    presenter._stageFlow.resetPlayState();
+  }
 }
 
 void _onPreviousTerminatingConsonant(HangulPresenter presenter) {
@@ -211,6 +216,9 @@ void _onPreviousTerminatingConsonant(HangulPresenter presenter) {
     presenter,
     forward: false,
   );
+  if (presenter.terminatingAnchorSelected) {
+    presenter._stageFlow.resetPlayState();
+  }
 }
 
 List<String> _consonantStagesForStageIndex(int stageIndex) {

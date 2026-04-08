@@ -17,6 +17,7 @@ class AnchorToggleController extends ChangeNotifier {
   bool get leadingSelected => _state.leadingSelected;
   bool get verticalVowelSelected => _state.verticalVowelSelected;
   bool get horizontalVowelSelected => _state.horizontalVowelSelected;
+  bool get terminatingSelected => _state.terminatingSelected;
 
   void toggleLeading() {
     _state.toggleLeading();
@@ -30,15 +31,21 @@ class AnchorToggleController extends ChangeNotifier {
     _state.toggleHorizontalVowel();
   }
 
+  void toggleTerminating() {
+    _state.toggleTerminating();
+  }
+
   void applySelections({
     required bool leadingSelected,
     required bool verticalVowelSelected,
     required bool horizontalVowelSelected,
+    required bool terminatingSelected,
   }) {
     _state.setSelections(
       leadingSelected: leadingSelected,
       verticalVowelSelected: verticalVowelSelected,
       horizontalVowelSelected: horizontalVowelSelected,
+      terminatingSelected: terminatingSelected,
     );
   }
 
@@ -48,6 +55,7 @@ class AnchorToggleController extends ChangeNotifier {
         leadingSelected: true,
         verticalVowelSelected: false,
         horizontalVowelSelected: false,
+        terminatingSelected: false,
       );
       return;
     }
@@ -55,11 +63,24 @@ class AnchorToggleController extends ChangeNotifier {
       leadingSelected: false,
       verticalVowelSelected: _state.verticalVowelSelected,
       horizontalVowelSelected: _state.horizontalVowelSelected,
+      terminatingSelected: false,
+    );
+  }
+
+  void clearTerminating() {
+    if (!_state.terminatingSelected) {
+      return;
+    }
+    _state.setSelections(
+      leadingSelected: _state.leadingSelected,
+      verticalVowelSelected: _state.verticalVowelSelected,
+      horizontalVowelSelected: _state.horizontalVowelSelected,
+      terminatingSelected: false,
     );
   }
 
   ControlScope? get impliedScope {
-    if (_state.leadingSelected) {
+    if (_state.leadingSelected || _state.terminatingSelected) {
       return ControlScope.consonant;
     }
     if (_state.verticalVowelSelected || _state.horizontalVowelSelected) {
@@ -70,10 +91,12 @@ class AnchorToggleController extends ChangeNotifier {
 
   void _onStateChanged() {
     _settingsStore.saveLeadingAnchorSelected(_state.leadingSelected);
-    _settingsStore.saveVerticalVowelAnchorSelected(_state.verticalVowelSelected);
+    _settingsStore
+        .saveVerticalVowelAnchorSelected(_state.verticalVowelSelected);
     _settingsStore.saveHorizontalVowelAnchorSelected(
       _state.horizontalVowelSelected,
     );
+    _settingsStore.saveTerminatingAnchorSelected(_state.terminatingSelected);
     notifyListeners();
   }
 

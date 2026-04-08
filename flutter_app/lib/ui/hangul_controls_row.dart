@@ -23,8 +23,26 @@ class HangulControlsRow extends StatelessWidget {
     return Row(
       key: const Key('controls_row'),
       children: [
+        Tooltip(
+          message: 'Auto mode',
+          child: FilledButton(
+            onPressed: null,
+            style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xFFF7F7F7),
+              foregroundColor: PanelPalette.text,
+              disabledBackgroundColor: const Color(0xFFE5E7EB),
+              disabledForegroundColor: const Color(0xFF6B7280),
+              minimumSize: const Size(40, 40),
+              padding: EdgeInsets.zero,
+              shape: const StadiumBorder(),
+            ),
+            child: const Icon(Icons.autorenew, size: 18),
+          ),
+        ),
+        const SizedBox(width: 8),
         FilledButton(
-          onPressed: presenter.leadingAnchorSelected
+          onPressed: (presenter.leadingAnchorSelected ||
+                  presenter.terminatingAnchorSelected)
               ? (presenter.stage1NavEnabled ? presenter.onPreviousStage1 : null)
               : (presenter.verticalVowelAnchorSelected ||
                       presenter.horizontalVowelAnchorSelected)
@@ -52,7 +70,8 @@ class HangulControlsRow extends StatelessWidget {
         ),
         const SizedBox(width: 12),
         FilledButton(
-          onPressed: presenter.leadingAnchorSelected
+          onPressed: (presenter.leadingAnchorSelected ||
+                  presenter.terminatingAnchorSelected)
               ? (presenter.stage1NavEnabled ? presenter.onNextStage1 : null)
               : (presenter.verticalVowelAnchorSelected ||
                       presenter.horizontalVowelAnchorSelected)

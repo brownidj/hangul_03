@@ -42,6 +42,7 @@ void _applySettings(
   bool? leadingAnchorSelected,
   bool? verticalVowelAnchorSelected,
   bool? horizontalVowelAnchorSelected,
+  bool? terminatingAnchorSelected,
   bool? includeSpecialSyllables,
 }) {
   presenter._settingsController.applySettings(wpm: wpm, accent: accent);
@@ -50,11 +51,13 @@ void _applySettings(
   }
   if (leadingAnchorSelected != null &&
       verticalVowelAnchorSelected != null &&
-      horizontalVowelAnchorSelected != null) {
+      horizontalVowelAnchorSelected != null &&
+      terminatingAnchorSelected != null) {
     presenter._anchorToggleController.applySelections(
       leadingSelected: leadingAnchorSelected,
       verticalVowelSelected: verticalVowelAnchorSelected,
       horizontalVowelSelected: horizontalVowelAnchorSelected,
+      terminatingSelected: terminatingAnchorSelected,
     );
     presenter._controlScopeController.syncFromAnchors(
       save: true,

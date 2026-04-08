@@ -58,6 +58,9 @@ class _FakeSettingsStore extends SettingsStore {
   Future<void> saveHorizontalVowelAnchorSelected(bool selected) async {}
 
   @override
+  Future<void> saveTerminatingAnchorSelected(bool selected) async {}
+
+  @override
   Future<void> saveIncludeSpecialSyllables(bool include) async {}
 }
 

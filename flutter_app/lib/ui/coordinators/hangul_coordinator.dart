@@ -122,7 +122,8 @@ class HangulCoordinator {
   void _onAnchorTogglesChanged() {
     if (_anchorToggleController != null &&
         (_anchorToggleController!.verticalVowelSelected ||
-            _anchorToggleController!.horizontalVowelSelected)) {
+            _anchorToggleController!.horizontalVowelSelected ||
+            _anchorToggleController!.terminatingSelected)) {
       _stageFlowController?.resetPlayState();
     }
     _onAnyChange?.call();

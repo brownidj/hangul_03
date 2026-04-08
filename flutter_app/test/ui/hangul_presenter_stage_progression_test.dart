@@ -141,7 +141,7 @@ void main() {
     expect(harness.presenter.consonantGlyph, 'ㅍ');
   });
 
-  test('Stages progress through stage 9 with batchim basics wired', () async {
+  test('Stages progress through stage 10 with batchim basics wired', () async {
     final harness = HangulPresenterStageHarness(
       vertical: ['v1'],
       horizontal: ['h1'],
@@ -228,13 +228,35 @@ void main() {
     );
 
     await advanceStage(harness);
-    expect(harness.presenter.stageName, '9) Batchim basics');
+    expect(harness.presenter.stageName, '9) Batchim basics (1)');
     await Future<void>.delayed(Duration.zero);
     await Future<void>.delayed(Duration.zero);
     expect(harness.presenter.stagePreviousEnabled, isTrue);
-    expect(harness.presenter.stageNextEnabled, isFalse);
+    expect(harness.presenter.stageNextEnabled, isTrue);
     expect(harness.presenter.terminatingActive, isTrue);
     expect(harness.presenter.terminatingConsonantGlyph, isNotEmpty);
+    expect(harness.presenter.leadingAnchorEnabled, isFalse);
+    expect(harness.presenter.leadingAnchorSelected, isFalse);
+    expect(harness.presenter.terminatingAnchorSelected, isTrue);
+    expect(
+      harness.verticalController.vowels,
+      ['v1', 'v2', 'vb', 'vy1', 'vy2', 'vw1', 'vw2'],
+    );
+    expect(
+      harness.horizontalController.vowels,
+      ['h1', 'h2', 'hy1', 'hy2', 'hw1', 'hw2'],
+    );
+
+    await advanceStage(harness);
+    expect(harness.presenter.stageName, '10) Batchim basics (2)');
+    expect(harness.presenter.stagePreviousEnabled, isTrue);
+    expect(harness.presenter.stageNextEnabled, isFalse);
+    expect(harness.presenter.terminatingActive, isTrue);
+    expect(harness.presenter.leadingAnchorEnabled, isTrue);
+    expect(harness.presenter.leadingAnchorSelected, isTrue);
+    expect(harness.presenter.terminatingAnchorSelected, isTrue);
+    expect(harness.presenter.verticalVowelAnchorSelected, isFalse);
+    expect(harness.presenter.horizontalVowelAnchorSelected, isFalse);
     expect(
       harness.verticalController.vowels,
       ['v1', 'v2', 'vb', 'vy1', 'vy2', 'vw1', 'vw2'],
@@ -245,7 +267,7 @@ void main() {
     );
   });
 
-  test('Stage 9 activity mode supports A/B/C exercise flows', () async {
+  test('Batchim activity mode supports A/B/C exercise flows', () async {
     final harness = HangulPresenterStageHarness(
       vertical: ['v1'],
       horizontal: ['h1'],
@@ -271,7 +293,9 @@ void main() {
       await advanceStage(harness);
     }
 
-    expect(harness.presenter.stageName, '9) Batchim basics');
+    expect(harness.presenter.stageName, '9) Batchim basics (1)');
+    expect(
+        harness.presenter.batchimActivityMode, BatchimActivityMode.exerciseA);
 
     harness.presenter.setBatchimActivityMode(BatchimActivityMode.exerciseA);
     expect(harness.presenter.exerciseCount, greaterThan(0));
@@ -291,7 +315,8 @@ void main() {
     expect(harness.presenter.exerciseIndex, isNot(previousIndex));
   });
 
-  test('Changing stage resets batchim activity mode to Learn', () async {
+  test('Changing stage resets batchim activity mode to Learn outside Batchim',
+      () async {
     final harness = HangulPresenterStageHarness(
       vertical: ['v1'],
       horizontal: ['h1'],

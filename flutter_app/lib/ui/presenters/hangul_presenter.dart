@@ -248,7 +248,7 @@ class HangulPresenter extends ChangeNotifier {
   late final StageFlowController _stageFlow;
   late final FinalConsonantController _finalConsonantController;
   String _hangulGlyph = '';
-  BatchimActivityMode _batchimActivityMode = BatchimActivityMode.learn;
+  BatchimActivityMode _batchimActivityMode = BatchimActivityMode.exerciseA;
   int _exerciseAIndex = 0;
   int _exerciseBIndex = 0;
   int _exerciseCIndex = 0;
@@ -264,6 +264,8 @@ class HangulPresenter extends ChangeNotifier {
       _anchorToggleController.verticalVowelSelected;
   bool get horizontalVowelAnchorSelected =>
       _anchorToggleController.horizontalVowelSelected;
+  bool get terminatingAnchorSelected =>
+      _anchorToggleController.terminatingSelected;
 
   bool get isLoading =>
       verticalVowelController.state == VerticalVowelLoadState.loading ||
@@ -294,6 +296,8 @@ class HangulPresenter extends ChangeNotifier {
       _pronunciationHintController.consonantHintText;
   String get syllableHintText => _pronunciationHintController.syllableHintText;
   String get vowelHintText => _pronunciationHintController.vowelHintText;
+  String get terminatingHintText =>
+      _pronunciationHintController.terminatingHintText;
   Accent get accent => _pronunciationHintController.accent;
   ControlScope get controlScope => _controlScopeController.scope;
   bool get stage1NavEnabled => _stageFlow.stage1NavEnabled;
@@ -306,6 +310,9 @@ class HangulPresenter extends ChangeNotifier {
   bool get stageNextEnabled => _stageFlow.stageNextEnabled;
   bool get includeSpecialSyllables => _glyphService.includeSpecialSyllables;
   bool get isBatchimStage => stageIndex >= 8;
+  bool get isBatchimBasicsStage1 => stageIndex == 8;
+  bool get isBatchimBasicsStage2 => stageIndex == 9;
+  bool get leadingAnchorEnabled => !isBatchimBasicsStage1;
   BatchimActivityMode get batchimActivityMode => _batchimActivityMode;
   List<BatchimActivityMode> get batchimActivityModes =>
       BatchimActivityMode.values;
@@ -354,19 +361,35 @@ class HangulPresenter extends ChangeNotifier {
   }
 
   void toggleLeadingAnchor() {
+    if (!leadingAnchorEnabled) {
+      return;
+    }
     _anchorToggleController.toggleLeading();
   }
 
   void toggleVerticalVowelAnchor() {
+    if (isBatchimStage) {
+      return;
+    }
     _anchorToggleController.toggleVerticalVowel();
   }
 
   void toggleHorizontalVowelAnchor() {
+    if (isBatchimStage) {
+      return;
+    }
     _anchorToggleController.toggleHorizontalVowel();
+  }
+
+  void toggleTerminatingAnchor() {
+    _anchorToggleController.toggleTerminating();
   }
 
   void setTerminatingActive(bool value) {
     _panelActivationController.setTerminatingActive(value);
+    if (!value) {
+      _anchorToggleController.clearTerminating();
+    }
   }
 
   void setWpm(int wpm) => _setWpm(this, wpm);
@@ -388,7 +411,7 @@ class HangulPresenter extends ChangeNotifier {
 
   String batchimActivityLabel(BatchimActivityMode mode) {
     return switch (mode) {
-      BatchimActivityMode.learn => 'Learn',
+      BatchimActivityMode.learn => 'Exercises',
       BatchimActivityMode.exerciseA => 'A: Same sound',
       BatchimActivityMode.exerciseB => 'B: 7 endings',
       BatchimActivityMode.exerciseC => 'C: Minimal pairs',
@@ -406,6 +429,28 @@ class HangulPresenter extends ChangeNotifier {
       case BatchimActivityMode.exerciseC:
         _exerciseCIndex =
             (_exerciseCIndex + 1) % _batchimExerciseCQuestions.length;
+      case BatchimActivityMode.learn:
+        return;
+    }
+    _exerciseFeedback = '';
+    _exerciseCorrect = null;
+    notifyListeners();
+  }
+
+  void previousBatchimExerciseItem() {
+    switch (_batchimActivityMode) {
+      case BatchimActivityMode.exerciseA:
+        _exerciseAIndex =
+            (_exerciseAIndex - 1 + _batchimExerciseAQuestions.length) %
+                _batchimExerciseAQuestions.length;
+      case BatchimActivityMode.exerciseB:
+        _exerciseBIndex =
+            (_exerciseBIndex - 1 + _batchimExerciseBQuestions.length) %
+                _batchimExerciseBQuestions.length;
+      case BatchimActivityMode.exerciseC:
+        _exerciseCIndex =
+            (_exerciseCIndex - 1 + _batchimExerciseCQuestions.length) %
+                _batchimExerciseCQuestions.length;
       case BatchimActivityMode.learn:
         return;
     }
@@ -446,6 +491,7 @@ class HangulPresenter extends ChangeNotifier {
     bool? leadingAnchorSelected,
     bool? verticalVowelAnchorSelected,
     bool? horizontalVowelAnchorSelected,
+    bool? terminatingAnchorSelected,
     bool? includeSpecialSyllables,
   }) =>
       _applySettings(
@@ -456,6 +502,7 @@ class HangulPresenter extends ChangeNotifier {
         leadingAnchorSelected: leadingAnchorSelected,
         verticalVowelAnchorSelected: verticalVowelAnchorSelected,
         horizontalVowelAnchorSelected: horizontalVowelAnchorSelected,
+        terminatingAnchorSelected: terminatingAnchorSelected,
         includeSpecialSyllables: includeSpecialSyllables,
       );
 
@@ -517,11 +564,37 @@ class HangulPresenter extends ChangeNotifier {
   }
 
   void _resetBatchimActivityMode() {
-    _batchimActivityMode = BatchimActivityMode.learn;
+    _batchimActivityMode = isBatchimStage
+        ? BatchimActivityMode.exerciseA
+        : BatchimActivityMode.learn;
     _exerciseAIndex = 0;
     _exerciseBIndex = 0;
     _exerciseCIndex = 0;
     _exerciseFeedback = '';
     _exerciseCorrect = null;
+  }
+
+  void enforceAnchorPolicyForStage() {
+    if (isBatchimBasicsStage1) {
+      _anchorToggleController.applySelections(
+        leadingSelected: false,
+        verticalVowelSelected: false,
+        horizontalVowelSelected: false,
+        terminatingSelected: true,
+      );
+      return;
+    }
+    if (isBatchimBasicsStage2) {
+      _anchorToggleController.applySelections(
+        leadingSelected: true,
+        verticalVowelSelected: false,
+        horizontalVowelSelected: false,
+        terminatingSelected: true,
+      );
+      return;
+    }
+    if (!isBatchimStage) {
+      _anchorToggleController.clearTerminating();
+    }
   }
 }
