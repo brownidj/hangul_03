@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:yaml/yaml.dart';
 
@@ -65,6 +66,14 @@ class AudioAssetPlayer {
     return null;
   }
 
+  @visibleForTesting
+  Future<String?> resolveAssetPathForTesting(
+    String glyph,
+    List<int> preferredWpm,
+  ) {
+    return _resolveAssetPath(glyph, preferredWpm);
+  }
+
   Future<void> _ensureAudioIndexLoaded() async {
     if (_audioIndexLoadAttempted) {
       return;
@@ -110,7 +119,7 @@ class AudioAssetPlayer {
       await rootBundle.load('assets/$asset');
       return true;
     } catch (_) {
-      return false;
+      return File('assets/$asset').existsSync();
     }
   }
 
