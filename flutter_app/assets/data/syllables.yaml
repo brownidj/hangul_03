@@ -18,9 +18,9 @@ syllables:
   ipa: ka
   tag: allowed
   음역_eum-yeok:
-    british: ka, like "cat" (UK). Not "car".
-    american: ka, like "cat" (US). Not "car".
-    australian: ka, like "cat" (AU). Not "car".
+    british: ka, like "cat". Not "car".
+    american: ka, like "cat". Not "car".
+    australian: ka, like "cat". Not "car".
 - glyph: 각
   consonant: ㄱ
   vowel: ㅏ
@@ -192,9 +192,9 @@ syllables:
   ipa: kʌ
   tag: allowed
   음역_eum-yeok:
-    british: keo, like "strut" (UK). Not "her".
-    american: keo, like "strut" (US). Not "her".
-    australian: keo, like "strut" (AU). Not "her".
+    british: keo, like "strut". Not "her".
+    american: keo, like "strut". Not "her".
+    australian: keo, like "strut". Not "her".
 - glyph: 겨
   consonant: ㄱ
   vowel: ㅕ
@@ -293,9 +293,9 @@ syllables:
   ipa: ko
   tag: allowed
   음역_eum-yeok:
-    british: ko, like "goat" (UK)
-    american: ko, like "go" (US)
-    australian: ko, like "goat" (AU)
+    british: ko, like "goat"
+    american: ko, like "go"
+    australian: ko, like "goat"
 - glyph: 교
   consonant: ㄱ
   vowel: ㅛ
@@ -323,9 +323,9 @@ syllables:
   ipa: ku
   tag: allowed
   음역_eum-yeok:
-    british: ku, like "food", but keep it more back and strongly rounded (UK)
-    american: ku, like "food" (US)
-    australian: ku, like "food", but not as fronted as in Australian English (AU)
+    british: ku, like "food", but keep it more back and strongly rounded
+    american: ku, like "food"
+    australian: ku, like "food", but not as fronted as in Australian English
 - glyph: 규
   consonant: ㄱ
   vowel: ㅠ
@@ -718,9 +718,9 @@ syllables:
   ipa: na
   tag: allowed
   음역_eum-yeok:
-    british: na, like "cat" (UK). Not "car".
-    american: na, like "cat" (US). Not "car".
-    australian: na, like "cat" (AU). Not "car".
+    british: na, like "cat". Not "car".
+    american: na, like "cat". Not "car".
+    australian: na, like "cat". Not "car".
 - glyph: 냐
   consonant: ㄴ
   vowel: ㅑ
@@ -738,9 +738,9 @@ syllables:
   ipa: nʌ
   tag: allowed
   음역_eum-yeok:
-    british: neo, like "strut" (UK). Not "her".
-    american: neo, like "strut" (US). Not "her".
-    australian: neo, like "strut" (AU). Not "her".
+    british: neo, like "strut". Not "her".
+    american: neo, like "strut". Not "her".
+    australian: neo, like "strut". Not "her".
 - glyph: 녀
   consonant: ㄴ
   vowel: ㅕ
@@ -828,9 +828,9 @@ syllables:
   ipa: 'no'
   tag: allowed
   음역_eum-yeok:
-    british: no, like "goat" (UK)
-    american: no, like "go" (US)
-    australian: no, like "goat" (AU)
+    british: no, like "goat"
+    american: no, like "go"
+    australian: no, like "goat"
 - glyph: 뇨
   consonant: ㄴ
   vowel: ㅛ
@@ -858,9 +858,9 @@ syllables:
   ipa: nu
   tag: allowed
   음역_eum-yeok:
-    british: nu, like "food", but keep it more back and strongly rounded (UK)
-    american: nu, like "food" (US)
-    australian: nu, like "food", but not as fronted as in Australian English (AU)
+    british: nu, like "food", but keep it more back and strongly rounded
+    american: nu, like "food"
+    australian: nu, like "food", but not as fronted as in Australian English
 - glyph: 뉴
   consonant: ㄴ
   vowel: ㅠ
@@ -914,9 +914,9 @@ syllables:
   ipa: ta
   tag: allowed
   음역_eum-yeok:
-    british: ta, like "cat" (UK). Not "car".
-    american: ta, like "cat" (US). Not "car".
-    australian: ta, like "cat" (AU). Not "car".
+    british: ta, like "cat". Not "car".
+    american: ta, like "cat". Not "car".
+    australian: ta, like "cat". Not "car".
 - glyph: 댜
   consonant: ㄷ
   vowel: ㅑ
@@ -934,9 +934,9 @@ syllables:
   ipa: tʌ
   tag: allowed
   음역_eum-yeok:
-    british: teo, like "strut" (UK). Not "her".
-    american: teo, like "strut" (US). Not "her".
-    australian: teo, like "strut" (AU). Not "her".
+    british: teo, like "strut". Not "her".
+    american: teo, like "strut". Not "her".
+    australian: teo, like "strut". Not "her".
 - glyph: 뎌
   consonant: ㄷ
   vowel: ㅕ
@@ -1024,9 +1024,9 @@ syllables:
   ipa: to
   tag: allowed
   음역_eum-yeok:
-    british: to, like "goat" (UK)
-    american: to, like "go" (US)
-    australian: to, like "goat" (AU)
+    british: to, like "goat"
+    american: to, like "go"
+    australian: to, like "goat"
 - glyph: 됴
   consonant: ㄷ
   vowel: ㅛ
@@ -1054,9 +1054,9 @@ syllables:
   ipa: tu
   tag: allowed
   음역_eum-yeok:
-    british: tu, like "food", but keep it more back and strongly rounded (UK)
-    american: tu, like "food" (US)
-    australian: tu, like "food", but not as fronted as in Australian English (AU)
+    british: tu, like "food", but keep it more back and strongly rounded
+    american: tu, like "food"
+    australian: tu, like "food", but not as fronted as in Australian English
 - glyph: 듀
   consonant: ㄷ
   vowel: ㅠ
@@ -1446,9 +1446,9 @@ syllables:
   ipa: ɾ ~ la
   tag: allowed
   음역_eum-yeok:
-    british: ra/la, like "cat" (UK). Not "car".
-    american: ra/la, like "cat" (US). Not "car".
-    australian: ra/la, like "cat" (AU). Not "car".
+    british: ra/la, like "cat". Not "car".
+    american: ra/la, like "cat". Not "car".
+    australian: ra/la, like "cat". Not "car".
 - glyph: 랴
   consonant: ㄹ
   vowel: ㅑ
@@ -1466,9 +1466,9 @@ syllables:
   ipa: ɾ ~ lʌ
   tag: allowed
   음역_eum-yeok:
-    british: reo/leo, like "strut" (UK). Not "her".
-    american: reo/leo, like "strut" (US). Not "her".
-    australian: reo/leo, like "strut" (AU). Not "her".
+    british: reo/leo, like "strut". Not "her".
+    american: reo/leo, like "strut". Not "her".
+    australian: reo/leo, like "strut". Not "her".
 - glyph: 려
   consonant: ㄹ
   vowel: ㅕ
@@ -1556,9 +1556,9 @@ syllables:
   ipa: ɾ ~ lo
   tag: allowed
   음역_eum-yeok:
-    british: ro/lo, like "goat" (UK)
-    american: ro/lo, like "go" (US)
-    australian: ro/lo, like "goat" (AU)
+    british: ro/lo, like "goat"
+    american: ro/lo, like "go"
+    australian: ro/lo, like "goat"
 - glyph: 료
   consonant: ㄹ
   vowel: ㅛ
@@ -1586,9 +1586,9 @@ syllables:
   ipa: ɾ ~ lu
   tag: allowed
   음역_eum-yeok:
-    british: ru/lu, like "food", but keep it more back and strongly rounded (UK)
-    american: ru/lu, like "food" (US)
-    australian: ru/lu, like "food", but not as fronted as in Australian English (AU)
+    british: ru/lu, like "food", but keep it more back and strongly rounded
+    american: ru/lu, like "food"
+    australian: ru/lu, like "food", but not as fronted as in Australian English
 - glyph: 류
   consonant: ㄹ
   vowel: ㅠ
@@ -1642,9 +1642,9 @@ syllables:
   ipa: ma
   tag: allowed
   음역_eum-yeok:
-    british: ma, like "cat" (UK). Not "car".
-    american: ma, like "cat" (US). Not "car".
-    australian: ma, like "cat" (AU). Not "car".
+    british: ma, like "cat". Not "car".
+    american: ma, like "cat". Not "car".
+    australian: ma, like "cat". Not "car".
 - glyph: 먀
   consonant: ㅁ
   vowel: ㅑ
@@ -1662,9 +1662,9 @@ syllables:
   ipa: mʌ
   tag: allowed
   음역_eum-yeok:
-    british: meo, like "strut" (UK). Not "her".
-    american: meo, like "strut" (US). Not "her".
-    australian: meo, like "strut" (AU). Not "her".
+    british: meo, like "strut". Not "her".
+    american: meo, like "strut". Not "her".
+    australian: meo, like "strut". Not "her".
 - glyph: 며
   consonant: ㅁ
   vowel: ㅕ
@@ -1752,9 +1752,9 @@ syllables:
   ipa: mo
   tag: allowed
   음역_eum-yeok:
-    british: mo, like "goat" (UK)
-    american: mo, like "go" (US)
-    australian: mo, like "goat" (AU)
+    british: mo, like "goat"
+    american: mo, like "go"
+    australian: mo, like "goat"
 - glyph: 묘
   consonant: ㅁ
   vowel: ㅛ
@@ -1782,9 +1782,9 @@ syllables:
   ipa: mu
   tag: allowed
   음역_eum-yeok:
-    british: mu, like "food", but keep it more back and strongly rounded (UK)
-    american: mu, like "food" (US)
-    australian: mu, like "food", but not as fronted as in Australian English (AU)
+    british: mu, like "food", but keep it more back and strongly rounded
+    american: mu, like "food"
+    australian: mu, like "food", but not as fronted as in Australian English
 - glyph: 뮤
   consonant: ㅁ
   vowel: ㅠ
@@ -1838,9 +1838,9 @@ syllables:
   ipa: pa
   tag: allowed
   음역_eum-yeok:
-    british: pa, like "cat" (UK). Not "car".
-    american: pa, like "cat" (US). Not "car".
-    australian: pa, like "cat" (AU). Not "car".
+    british: pa, like "cat". Not "car".
+    american: pa, like "cat". Not "car".
+    australian: pa, like "cat". Not "car".
 - glyph: 뱌
   consonant: ㅂ
   vowel: ㅑ
@@ -1858,9 +1858,9 @@ syllables:
   ipa: pʌ
   tag: allowed
   음역_eum-yeok:
-    british: peo, like "strut" (UK). Not "her".
-    american: peo, like "strut" (US). Not "her".
-    australian: peo, like "strut" (AU). Not "her".
+    british: peo, like "strut". Not "her".
+    american: peo, like "strut". Not "her".
+    australian: peo, like "strut". Not "her".
 - glyph: 벼
   consonant: ㅂ
   vowel: ㅕ
@@ -1948,9 +1948,9 @@ syllables:
   ipa: po
   tag: allowed
   음역_eum-yeok:
-    british: po, like "goat" (UK)
-    american: po, like "go" (US)
-    australian: po, like "goat" (AU)
+    british: po, like "goat"
+    american: po, like "go"
+    australian: po, like "goat"
 - glyph: 뵤
   consonant: ㅂ
   vowel: ㅛ
@@ -1978,9 +1978,9 @@ syllables:
   ipa: pu
   tag: allowed
   음역_eum-yeok:
-    british: pu, like "food", but keep it more back and strongly rounded (UK)
-    american: pu, like "food" (US)
-    australian: pu, like "food", but not as fronted as in Australian English (AU)
+    british: pu, like "food", but keep it more back and strongly rounded
+    american: pu, like "food"
+    australian: pu, like "food", but not as fronted as in Australian English
 - glyph: 뷰
   consonant: ㅂ
   vowel: ㅠ
@@ -2367,9 +2367,9 @@ syllables:
   ipa: sa
   tag: allowed
   음역_eum-yeok:
-    british: sa, like "cat" (UK). Not "car".
-    american: sa, like "cat" (US). Not "car".
-    australian: sa, like "cat" (AU). Not "car".
+    british: sa, like "cat". Not "car".
+    american: sa, like "cat". Not "car".
+    australian: sa, like "cat". Not "car".
 - glyph: 샤
   consonant: ㅅ
   vowel: ㅑ
@@ -2387,9 +2387,9 @@ syllables:
   ipa: sʌ
   tag: allowed
   음역_eum-yeok:
-    british: seo, like "strut" (UK). Not "her".
-    american: seo, like "strut" (US). Not "her".
-    australian: seo, like "strut" (AU). Not "her".
+    british: seo, like "strut". Not "her".
+    american: seo, like "strut". Not "her".
+    australian: seo, like "strut". Not "her".
 - glyph: 셔
   consonant: ㅅ
   vowel: ㅕ
@@ -2477,9 +2477,9 @@ syllables:
   ipa: so
   tag: allowed
   음역_eum-yeok:
-    british: so, like "goat" (UK)
-    american: so, like "go" (US)
-    australian: so, like "goat" (AU)
+    british: so, like "goat"
+    american: so, like "go"
+    australian: so, like "goat"
 - glyph: 쇼
   consonant: ㅅ
   vowel: ㅛ
@@ -2507,9 +2507,9 @@ syllables:
   ipa: su
   tag: allowed
   음역_eum-yeok:
-    british: su, like "food", but keep it more back and strongly rounded (UK)
-    american: su, like "food" (US)
-    australian: su, like "food", but not as fronted as in Australian English (AU)
+    british: su, like "food", but keep it more back and strongly rounded
+    american: su, like "food"
+    australian: su, like "food", but not as fronted as in Australian English
 - glyph: 슈
   consonant: ㅅ
   vowel: ㅠ
@@ -2699,9 +2699,9 @@ syllables:
   ipa: ∅ / ŋa
   tag: allowed
   음역_eum-yeok:
-    british: a, like "cat" (UK). Not "car".
-    american: a, like "cat" (US). Not "car".
-    australian: a, like "cat" (AU). Not "car".
+    british: a, like "cat". Not "car".
+    american: a, like "cat". Not "car".
+    australian: a, like "cat". Not "car".
 - glyph: 야
   consonant: ㅇ
   vowel: ㅑ
@@ -2719,9 +2719,9 @@ syllables:
   ipa: ∅ / ŋʌ
   tag: allowed
   음역_eum-yeok:
-    british: eo, like "strut" (UK). Not "her".
-    american: eo, like "strut" (US). Not "her".
-    australian: eo, like "strut" (AU). Not "her".
+    british: eo, like "strut". Not "her".
+    american: eo, like "strut". Not "her".
+    australian: eo, like "strut". Not "her".
 - glyph: 여
   consonant: ㅇ
   vowel: ㅕ
@@ -2821,9 +2821,9 @@ syllables:
   ipa: ∅ / ŋo
   tag: allowed
   음역_eum-yeok:
-    british: o, like "goat" (UK)
-    american: o, like "go" (US)
-    australian: o, like "goat" (AU)
+    british: o, like "goat"
+    american: o, like "go"
+    australian: o, like "goat"
 - glyph: 요
   consonant: ㅇ
   vowel: ㅛ
@@ -2851,9 +2851,9 @@ syllables:
   ipa: ∅ / ŋu
   tag: allowed
   음역_eum-yeok:
-    british: u, like "food", but keep it more back and strongly rounded (UK)
-    american: u, like "food" (US)
-    australian: u, like "food", but not as fronted as in Australian English (AU)
+    british: u, like "food", but keep it more back and strongly rounded
+    american: u, like "food"
+    australian: u, like "food", but not as fronted as in Australian English
 - glyph: 유
   consonant: ㅇ
   vowel: ㅠ

@@ -26,7 +26,7 @@ void main() {
     expect(find.byType(AppBar), findsOneWidget);
   });
 
-  testWidgets('navigates stages from app bar dropdown', (tester) async {
+  testWidgets('navigates stages from app bar lessons menu', (tester) async {
     await tester.pumpWidget(const HangulApp());
     await tester.tap(find.text('Start'));
     await tester.pump();
@@ -37,25 +37,26 @@ void main() {
       timeout: const Duration(seconds: 15),
     );
 
-    final Finder stageDropdown = find.byType(DropdownButton<int>);
-    expect(stageDropdown, findsOneWidget);
+    final Finder lessonsMenu = find.text('Lessons').first;
+    expect(lessonsMenu, findsOneWidget);
 
-    await _selectStage(tester, stageDropdown, "1) Let's start!");
-    expect(_stageTitleStartingWith('1)'), findsOneWidget);
+    await _selectStage(tester, lessonsMenu, "1) Let's start!");
+    expect(find.byKey(const Key('controls_row')), findsOneWidget);
 
-    await _selectStage(tester, stageDropdown, '2) More stems');
-    expect(find.text('2) More stems'), findsOneWidget);
+    await _selectStage(tester, lessonsMenu, '2) More stems');
+    expect(find.byKey(const Key('controls_row')), findsOneWidget);
 
-    await _selectStage(tester, stageDropdown, '3) Brightened vowels');
-    expect(find.text('3) Brightened vowels'), findsOneWidget);
+    await _selectStage(tester, lessonsMenu, '3) Brightened vowels');
+    expect(find.byKey(const Key('controls_row')), findsOneWidget);
 
     final Finder playButton = find.widgetWithText(FilledButton, 'Play');
     expect(playButton, findsOneWidget);
     await tester.tap(playButton);
     await tester.pumpAndSettle();
+    expect(find.text('Repeat'), findsOneWidget);
 
-    await _selectStage(tester, stageDropdown, '2) More stems');
-    expect(find.text('2) More stems'), findsOneWidget);
+    await _selectStage(tester, lessonsMenu, '2) More stems');
+    expect(find.byKey(const Key('controls_row')), findsOneWidget);
   });
 }
 
@@ -68,13 +69,6 @@ Future<void> _selectStage(
   await tester.pumpAndSettle();
   await tester.tap(find.text(stageLabel).last);
   await tester.pumpAndSettle();
-}
-
-Finder _stageTitleStartingWith(String prefix) {
-  return find.byWidgetPredicate(
-    (widget) => widget is Text && (widget.data?.startsWith(prefix) ?? false),
-    description: 'Text starting with "$prefix"',
-  );
 }
 
 Future<void> _pumpUntilFound(

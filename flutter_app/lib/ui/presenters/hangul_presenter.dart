@@ -192,6 +192,16 @@ class HangulPresenter extends ChangeNotifier {
     }
     if (!isBatchimStage) {
       _anchorToggleController.clearTerminating();
+      if (!leadingAnchorSelected &&
+          !verticalVowelAnchorSelected &&
+          !horizontalVowelAnchorSelected) {
+        _anchorToggleController.applySelections(
+          leadingSelected: true,
+          verticalVowelSelected: false,
+          horizontalVowelSelected: false,
+          terminatingSelected: false,
+        );
+      }
     }
   }
 }

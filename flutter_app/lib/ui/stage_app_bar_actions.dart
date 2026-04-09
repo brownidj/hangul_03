@@ -30,14 +30,57 @@ class StageAppBarActions extends StatelessWidget {
     return ListenableBuilder(
       listenable: presenter,
       builder: (context, _) {
-        final Widget selector = _ChipMenuButton<int>(
-          value: presenter.stageIndex,
-          label: 'Lessons',
-          items: [
-            for (var i = 0; i < presenter.stageNames.length; i++)
-              _ChipMenuItem<int>(value: i, label: presenter.stageNames[i]),
+        final Widget selector = Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text(
+              'Lesson:',
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: Color(0xFF1F2937),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Container(
+              constraints: const BoxConstraints(minHeight: 34),
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              decoration: BoxDecoration(
+                color: const Color(0xFFF9FAFB),
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: const Color(0xFFD1D5DB)),
+              ),
+              child: DropdownButtonHideUnderline(
+                child: DropdownButton<int>(
+                  value: presenter.stageIndex,
+                  isDense: true,
+                  icon: const Icon(
+                    Icons.expand_more,
+                    size: 16,
+                    color: Color(0xFF4B5563),
+                  ),
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF1F2937),
+                  ),
+                  items: [
+                    for (var i = 0; i < presenter.stageNames.length; i++)
+                      DropdownMenuItem<int>(
+                        value: i,
+                        child: Text(presenter.stageNames[i]),
+                      ),
+                  ],
+                  onChanged: (stageIndex) {
+                    if (stageIndex == null) {
+                      return;
+                    }
+                    presenter.onSelectStage(stageIndex);
+                  },
+                ),
+              ),
+            ),
           ],
-          onSelected: presenter.onSelectStage,
         );
         final String? tooltipMessage =
             presenter.stageName == _brightenedVowelsStageName
@@ -63,7 +106,7 @@ class StageAppBarActions extends StatelessWidget {
   }
 }
 
-class BatchimActivityDropdown extends StatelessWidget {
+class BatchimActivityDropdown extends StatefulWidget {
   const BatchimActivityDropdown({
     super.key,
     required this.presenter,
@@ -72,120 +115,91 @@ class BatchimActivityDropdown extends StatelessWidget {
   final HangulPresenter presenter;
 
   @override
+  State<BatchimActivityDropdown> createState() =>
+      _BatchimActivityDropdownState();
+}
+
+class _BatchimActivityDropdownState extends State<BatchimActivityDropdown> {
+  late BatchimActivityMode _selectedMode;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedMode = _exerciseModes.first;
+  }
+
+  static final List<BatchimActivityMode> _exerciseModes = BatchimActivityMode
+      .values
+      .where((mode) => mode != BatchimActivityMode.learn)
+      .toList(growable: false);
+
+  @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: presenter,
+      listenable: widget.presenter,
       builder: (context, _) {
-        if (!presenter.isBatchimStage) {
+        if (!widget.presenter.isBatchimStage) {
           return const SizedBox.shrink();
         }
         return Tooltip(
           message: 'Batchim activity',
-          child: _ChipMenuButton<BatchimActivityMode>(
-            value: presenter.batchimActivityMode,
-            label: 'Exercises',
-            items: [
-              for (final mode in presenter.batchimActivityModes)
-                if (mode != BatchimActivityMode.learn)
-                  _ChipMenuItem<BatchimActivityMode>(
-                    value: mode,
-                    label: presenter.batchimActivityLabel(mode),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                'Exercise:',
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF1F2937),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Container(
+                constraints: const BoxConstraints(minHeight: 34),
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF9FAFB),
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: const Color(0xFFD1D5DB)),
+                ),
+                child: DropdownButtonHideUnderline(
+                  child: DropdownButton<BatchimActivityMode>(
+                    value: _selectedMode,
+                    isDense: true,
+                    icon: const Icon(
+                      Icons.expand_more,
+                      size: 16,
+                      color: Color(0xFF4B5563),
+                    ),
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF1F2937),
+                    ),
+                    items: [
+                      for (final mode in _exerciseModes)
+                        DropdownMenuItem<BatchimActivityMode>(
+                          value: mode,
+                          child:
+                              Text(widget.presenter.batchimActivityLabel(mode)),
+                        ),
+                    ],
+                    onChanged: (mode) {
+                      if (mode == null) {
+                        return;
+                      }
+                      setState(() {
+                        _selectedMode = mode;
+                      });
+                    },
                   ),
+                ),
+              ),
             ],
-            onSelected: presenter.setBatchimActivityMode,
           ),
         );
       },
-    );
-  }
-}
-
-class _ChipMenuItem<T> {
-  const _ChipMenuItem({
-    required this.value,
-    required this.label,
-  });
-
-  final T value;
-  final String label;
-}
-
-class _ChipMenuButton<T> extends StatelessWidget {
-  const _ChipMenuButton({
-    required this.value,
-    required this.label,
-    required this.items,
-    required this.onSelected,
-  });
-
-  final T value;
-  final String label;
-  final List<_ChipMenuItem<T>> items;
-  final ValueChanged<T> onSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    return PopupMenuButton<T>(
-      onSelected: onSelected,
-      tooltip: '',
-      position: PopupMenuPosition.under,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
-        side: const BorderSide(color: Color(0xFFE5E7EB)),
-      ),
-      color: Colors.white,
-      itemBuilder: (context) {
-        return [
-          for (final item in items)
-            PopupMenuItem<T>(
-              value: item.value,
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      item.label,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: Color(0xFF1F2937),
-                      ),
-                    ),
-                  ),
-                  if (item.value == value)
-                    const Icon(Icons.check, size: 16, color: Color(0xFF1F2937)),
-                ],
-              ),
-            ),
-        ];
-      },
-      child: Container(
-        constraints: const BoxConstraints(minHeight: 34),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: BoxDecoration(
-          color: const Color(0xFFF9FAFB),
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: const Color(0xFFD1D5DB)),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              label,
-              style: const TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: Color(0xFF1F2937),
-              ),
-            ),
-            const SizedBox(width: 6),
-            const Icon(
-              Icons.expand_more,
-              size: 16,
-              color: Color(0xFF4B5563),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

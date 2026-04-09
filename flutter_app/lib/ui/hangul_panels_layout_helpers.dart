@@ -1,7 +1,9 @@
-part of 'hangul_panels_layout.dart';
+import 'package:flutter/widgets.dart';
 
-class _PanelsLayoutMetrics {
-  const _PanelsLayoutMetrics({
+import 'layout_constants.dart';
+
+class PanelsLayoutMetrics {
+  const PanelsLayoutMetrics({
     required this.panelWidth,
     required this.panelHeight,
     required this.exercisesPanelHeight,
@@ -25,42 +27,44 @@ class _PanelsLayoutMetrics {
   final double hintsHeight;
 }
 
-_PanelsLayoutMetrics _computePanelsLayoutMetrics({
+PanelsLayoutMetrics computePanelsLayoutMetrics({
   required BoxConstraints constraints,
   required bool showExercisesPanel,
 }) {
   final double panelWidth = constraints.maxWidth - (LayoutConstants.pad * 2);
-  final double availableBodyHeight = constraints.maxHeight;
+  final double availableBodyHeight =
+      (constraints.maxHeight - (LayoutConstants.pad * 2))
+          .clamp(0, double.infinity);
 
   double panelHeight = panelWidth;
   double exercisesPanelHeight = 0;
   double reservedHeight =
-      _PanelsLayoutMetrics.controlsGap + _PanelsLayoutMetrics.controlsRowHeight;
+      PanelsLayoutMetrics.controlsGap + PanelsLayoutMetrics.controlsRowHeight;
 
   if (showExercisesPanel) {
     exercisesPanelHeight = (panelWidth * 0.40).clamp(
-      _PanelsLayoutMetrics.minExercisesHeight,
+      PanelsLayoutMetrics.minExercisesHeight,
       double.infinity,
     );
-    reservedHeight += _PanelsLayoutMetrics.sectionGap + exercisesPanelHeight;
+    reservedHeight += PanelsLayoutMetrics.sectionGap + exercisesPanelHeight;
   }
 
   final double totalPreferredHeight = panelHeight + reservedHeight;
   if (totalPreferredHeight > availableBodyHeight) {
     final double remainingHeightForContent = (availableBodyHeight -
-            _PanelsLayoutMetrics.controlsGap -
-            _PanelsLayoutMetrics.controlsRowHeight)
+            PanelsLayoutMetrics.controlsGap -
+            PanelsLayoutMetrics.controlsRowHeight)
         .clamp(0, double.infinity);
     if (showExercisesPanel) {
       final double remainingForPanels =
-          (remainingHeightForContent - _PanelsLayoutMetrics.sectionGap)
+          (remainingHeightForContent - PanelsLayoutMetrics.sectionGap)
               .clamp(0, double.infinity);
-      if (remainingForPanels <= _PanelsLayoutMetrics.minExercisesHeight) {
+      if (remainingForPanels <= PanelsLayoutMetrics.minExercisesHeight) {
         exercisesPanelHeight = (remainingForPanels * 0.45).clamp(120, 240);
         panelHeight =
             (remainingForPanels - exercisesPanelHeight).clamp(180, panelWidth);
       } else {
-        exercisesPanelHeight = _PanelsLayoutMetrics.minExercisesHeight;
+        exercisesPanelHeight = PanelsLayoutMetrics.minExercisesHeight;
         panelHeight =
             (remainingForPanels - exercisesPanelHeight).clamp(200, panelWidth);
       }
@@ -82,7 +86,7 @@ _PanelsLayoutMetrics _computePanelsLayoutMetrics({
           (LayoutConstants.gap * 2))
       .clamp(0, double.infinity);
 
-  return _PanelsLayoutMetrics(
+  return PanelsLayoutMetrics(
     panelWidth: panelWidth,
     panelHeight: panelHeight,
     exercisesPanelHeight: exercisesPanelHeight,
@@ -91,4 +95,12 @@ _PanelsLayoutMetrics _computePanelsLayoutMetrics({
     composedGlyphHeight: composedGlyphHeight,
     hintsHeight: hintsHeight,
   );
+}
+
+String normalizePanelHintText(String raw) {
+  final String normalized = raw.trim();
+  if (normalized.isEmpty) {
+    return '';
+  }
+  return normalized.replaceFirst(RegExp(r'^[^:]+:\s*'), '');
 }
