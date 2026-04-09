@@ -14,17 +14,17 @@ consonants:
     rr_sets:
       british:
         target_sound: "unaspirated velar stop; between g/k; no puff; weakly voiced"
-        best_approx: "as in the k of 'ski' (no puff of air)"
+        best_approx: "as in 'ski' (no puff of air)"
         alternative: "as in 'go' (but softer)"
         recommended: "as in the k of 'ski' (no puff of air)"
       american:
         target_sound: "unaspirated velar stop; between g/k; no puff; weakly voiced"
-        best_approx: "as in the k of 'ski' (no puff of air)"
+        best_approx: "as in 'ski' (no puff of air)"
         alternative: "as in 'go' (but softer)"
         recommended: "as in the k of 'ski' (no puff of air)"
       australian:
         target_sound: "unaspirated velar stop; between g/k; no puff; weakly voiced"
-        best_approx: "as in the k of 'ski' (no puff of air)"
+        best_approx: "as in 'ski' (no puff of air)"
         alternative: "as in 'go' (but softer)"
         recommended: "as in the k of 'ski' (no puff of air)"
   - glyph: "ㄴ"

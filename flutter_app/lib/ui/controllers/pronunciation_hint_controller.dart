@@ -27,6 +27,7 @@ class PronunciationHintController extends ChangeNotifier {
   String _terminatingHintText = '';
   Map<String, String>? _consonantPronunciations;
   Map<String, String>? _vowelPronunciations;
+  Map<String, String>? _vowelRomanizationByGlyph;
   Map<String, String>? _syllableTransliterations;
   bool _pronunciationsLoading = false;
 
@@ -61,6 +62,7 @@ class PronunciationHintController extends ChangeNotifier {
     _accent = value;
     _consonantPronunciations = null;
     _vowelPronunciations = null;
+    _vowelRomanizationByGlyph = null;
     _syllableTransliterations = null;
     _refreshHints();
   }
@@ -89,6 +91,7 @@ class PronunciationHintController extends ChangeNotifier {
   void _refreshHints() {
     if (_consonantPronunciations == null ||
         _vowelPronunciations == null ||
+        _vowelRomanizationByGlyph == null ||
         _syllableTransliterations == null) {
       _loadPronunciations();
       return;
@@ -131,8 +134,12 @@ class PronunciationHintController extends ChangeNotifier {
           _horizontalVowelActive ? _horizontalVowel : _verticalVowel;
       final String? vowelHint = _vowelPronunciations![vowel];
       if (vowelHint != null && vowelHint.isNotEmpty) {
-        _vowelHintText =
-            '$vowel: ${_stripAccentQualifier(_formatHint(vowelHint))}';
+        final String formattedHint =
+            _stripAccentQualifier(_formatHint(vowelHint));
+        final String? romanization = _vowelRomanizationByGlyph?[vowel];
+        _vowelHintText = romanization == null || romanization.isEmpty
+            ? '$vowel: $formattedHint'
+            : "$vowel: '$romanization' $formattedHint";
       }
     }
     notifyListeners();
@@ -147,15 +154,18 @@ class PronunciationHintController extends ChangeNotifier {
       final results = await Future.wait([
         _consonantLoader.loadConsonantPronunciations(_accent.key),
         _vowelLoader.loadVowelPronunciations(_accent.key),
+        _vowelLoader.loadVowelRomanizationMap(),
         _syllableLoader.loadSyllableTransliterations(_accent.key),
       ]);
       _consonantPronunciations = results[0] as Map<String, String>;
       _vowelPronunciations = results[1] as Map<String, String>;
-      _syllableTransliterations = results[2] as Map<String, String>;
+      _vowelRomanizationByGlyph = results[2] as Map<String, String>;
+      _syllableTransliterations = results[3] as Map<String, String>;
       _refreshHints();
     } catch (_) {
       _consonantPronunciations = null;
       _vowelPronunciations = null;
+      _vowelRomanizationByGlyph = null;
       _syllableTransliterations = null;
     } finally {
       _pronunciationsLoading = false;
