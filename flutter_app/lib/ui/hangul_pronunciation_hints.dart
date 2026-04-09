@@ -14,10 +14,7 @@ class HangulPronunciationHints extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<_HintCartouche> hints = [];
-    final bool hasConsonant = presenter.consonantHintText.isNotEmpty;
     final bool hasSyllable = presenter.syllableHintText.isNotEmpty;
-    final bool hasTerminating = presenter.terminatingHintText.isNotEmpty;
-    final bool hasVowel = presenter.vowelHintText.isNotEmpty;
 
     if (hasSyllable) {
       hints.add(
@@ -25,30 +22,6 @@ class HangulPronunciationHints extends StatelessWidget {
           text: presenter.syllableHintText,
           color: PanelPalette.syllableHintBase,
           emphasizeSoundsLikeValue: true,
-        ),
-      );
-    }
-    if (hasConsonant) {
-      hints.add(
-        _HintCartouche(
-          text: presenter.consonantHintText,
-          color: PanelPalette.leadingBase,
-        ),
-      );
-    }
-    if (hasVowel) {
-      hints.add(
-        _HintCartouche(
-          text: presenter.vowelHintText,
-          color: PanelPalette.vowelBase,
-        ),
-      );
-    }
-    if (hasTerminating) {
-      hints.add(
-        _HintCartouche(
-          text: presenter.terminatingHintText,
-          color: PanelPalette.finalBase,
         ),
       );
     }

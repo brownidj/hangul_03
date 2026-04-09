@@ -90,6 +90,16 @@ class VowelYamlLoader {
     }
   }
 
+  Future<Map<String, String>> loadVowelRomanizationMap() async {
+    try {
+      final String yamlText =
+          await rootBundle.loadString('assets/data/vowels.yaml');
+      return loadVowelRomanizationMapFromString(yamlText);
+    } catch (error) {
+      throw mapYamlLoadError(error);
+    }
+  }
+
   List<String> loadCoreVowelsFromString(String yamlText) {
     final YamlMap doc = loadYaml(yamlText) as YamlMap;
     final YamlList vowels = doc['vowels'] as YamlList;
@@ -217,6 +227,30 @@ class VowelYamlLoader {
     }
 
     return pronunciations;
+  }
+
+  Map<String, String> loadVowelRomanizationMapFromString(String yamlText) {
+    final YamlMap doc = loadYaml(yamlText) as YamlMap;
+    final YamlList vowels = doc['vowels'] as YamlList;
+
+    final Map<String, String> romanizationByGlyph = {};
+    for (final entry in vowels) {
+      final YamlMap vowel = entry as YamlMap;
+      final String glyph = vowel['glyph'] as String;
+      final String? romanization = vowel['romanization'] as String?;
+      if (romanization != null && romanization.isNotEmpty) {
+        romanizationByGlyph[glyph] = romanization;
+      }
+    }
+
+    if (romanizationByGlyph.isEmpty) {
+      throw HangulError(
+        HangulErrorCode.emptyDataset,
+        'No vowel romanization values found.',
+      );
+    }
+
+    return romanizationByGlyph;
   }
 
   bool _teachingStageMatches(Object? rawStage, int teachingStage) {

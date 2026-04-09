@@ -1,6 +1,7 @@
 # data/vowels.yaml
 # Hangul vowels grouped by branching type (A–D)
-# Each entry includes the vowel glyph, IPA value, and corresponding BlockType.
+# Each entry includes the vowel glyph, IPA value, RR romanization,
+# and corresponding BlockType.
 
 vowels:
   #--------------------
@@ -8,6 +9,7 @@ vowels:
   #--------------------
   - glyph: "ㅏ"
     ipa: "a"
+    romanization: "a"
     stem_orientation: vertical
     branch_direction: right
     block_layout: left-right
@@ -31,6 +33,7 @@ vowels:
         recommended: "as in 'cat'"
   - glyph: "ㅓ"
     ipa: "ʌ"
+    romanization: "uh"
     stem_orientation: vertical
     branch_direction: left
     block_layout: left-right
@@ -54,6 +57,7 @@ vowels:
         recommended: "as in 'strut'"
   - glyph: "ㅗ"
     ipa: "o"
+    romanization: "o"
     stem_orientation: horizontal
     branch_direction: right
     block_layout: left-right
@@ -76,7 +80,8 @@ vowels:
         alternative: "as in 'home'"
         recommended: "as in 'goat'"
   - glyph: "ㅜ"
-    ipa: "u"
+    ipa: "oo"
+    romanization: "oo"
     stem_orientation: horizontal
     branch_direction: left
     block_layout: left-right
@@ -104,6 +109,7 @@ vowels:
   #--------------------
   - glyph: "ㅣ"
     ipa: "i"
+    romanization: "i"
     stem_orientation: vertical
     branch_direction: down
     block_layout: left-right
@@ -127,6 +133,7 @@ vowels:
         recommended: "as in 'see'"
   - glyph: "ㅡ"
     ipa: "ɯ"
+    romanization: "oo"
     stem_orientation: horizontal
     branch_direction: down
     block_layout: left-right
@@ -135,19 +142,19 @@ vowels:
     rr_sets:
       british:
         target_sound: "eu; close back unrounded (no English equivalent)"
-        best_approx: "like 'oo' in 'food' but with lips relaxed (unrounded)"
+        best_approx: "'oo' in 'food' but with lips relaxed (unrounded)"
         alternative: "very short, relaxed vowel (no close English match)"
-        recommended: "like 'oo' in 'food' but with lips relaxed (unrounded)"
+        recommended: "'food' but with lips relaxed (unrounded)"
       american:
         target_sound: "eu; close back unrounded (no English equivalent)"
-        best_approx: "like 'oo' in 'food' but with lips relaxed (unrounded)"
+        best_approx: "'oo' in 'food' but with lips relaxed (unrounded)"
         alternative: "very short, relaxed vowel (no close English match)"
-        recommended: "like 'oo' in 'food' but with lips relaxed (unrounded)"
+        recommended: "'food' but with lips relaxed (unrounded)"
       australian:
         target_sound: "eu; close back unrounded (no English equivalent)"
-        best_approx: "like 'oo' in 'food' but with lips relaxed (unrounded)"
+        best_approx: "'oo' in 'food' but with lips relaxed (unrounded)"
         alternative: "very short, relaxed vowel (no close English match)"
-        recommended: "like 'oo' in 'food' but with lips relaxed (unrounded)"
+        recommended: "'food' but with lips relaxed (unrounded)"
 
 
   #--------------------
@@ -155,6 +162,7 @@ vowels:
   #--------------------
   - glyph: "ㅐ"
     ipa: "ɛ"
+    romanization: "ae"
     stem_orientation: vertical
     branch_direction: right
     block_layout: left-right
@@ -178,6 +186,7 @@ vowels:
         recommended: "as in 'bed'"
   - glyph: "ㅔ"
     ipa: "e"
+    romanization: "e"
     stem_orientation: vertical
     branch_direction: left
     block_layout: left-right
@@ -201,6 +210,7 @@ vowels:
         recommended: "as in 'bed'"
   - glyph: "ㅚ"
     ipa: "we~ø"
+    romanization: "oe"
     stem_orientation: horizontal
     branch_direction: up
     block_layout: top-bottom
@@ -224,6 +234,7 @@ vowels:
         recommended: "as in 'way'"
   - glyph: "ㅟ"
     ipa: "wi"
+    romanization: "wi"
     stem_orientation: horizontal
     branch_direction: down
     block_layout: top-bottom
@@ -252,6 +263,7 @@ vowels:
   #--------------------
   - glyph: "ㅑ"
     ipa: "ja"
+    romanization: "ya"
     stem_orientation: vertical
     branch_direction: right
     block_layout: left-right
@@ -275,6 +287,7 @@ vowels:
         recommended: "as in 'yap'"
   - glyph: "ㅕ"
     ipa: "jʌ"
+    romanization: "yeo"
     stem_orientation: vertical
     branch_direction: left
     block_layout: left-right
@@ -298,6 +311,7 @@ vowels:
         recommended: "as in 'yuck' (starting sound)"
   - glyph: "ㅛ"
     ipa: "jo"
+    romanization: "yo"
     stem_orientation: horizontal
     branch_direction: up
     block_layout: top-bottom
@@ -321,6 +335,7 @@ vowels:
         recommended: "as in 'yoghurt' (starting sound)"
   - glyph: "ㅠ"
     ipa: "ju"
+    romanization: "yu"
     stem_orientation: horizontal
     branch_direction: down
     block_layout: top-bottom
@@ -344,6 +359,7 @@ vowels:
         recommended: "as in 'you'"
   - glyph: "ㅒ"
     ipa: "jɛ"
+    romanization: "yae"
     stem_orientation: vertical
     branch_direction: right
     block_layout: left-right
@@ -367,6 +383,7 @@ vowels:
         recommended: "as in 'yes' (starting sound)"
   - glyph: "ㅖ"
     ipa: "je"
+    romanization: "ye"
     stem_orientation: vertical
     branch_direction: left
     block_layout: left-right
@@ -395,6 +412,7 @@ vowels:
   #--------------------
   - glyph: "ㅘ"
     ipa: "wa"
+    romanization: "wa"
     stem_orientation: combined
     branch_direction: up
     block_layout: top-bottom
@@ -418,6 +436,7 @@ vowels:
         recommended: "as in 'water' (starting sound)"
   - glyph: "ㅙ"
     ipa: "wɛ"
+    romanization: "wae"
     stem_orientation: combined
     branch_direction: up
     block_layout: top-bottom
@@ -441,6 +460,7 @@ vowels:
         recommended: "as in 'wet'"
   - glyph: "ㅝ"
     ipa: "wʌ"
+    romanization: "wo"
     stem_orientation: combined
     branch_direction: down
     block_layout: top-bottom
@@ -464,6 +484,7 @@ vowels:
         recommended: "as in 'wonder' (starting sound)"
   - glyph: "ㅞ"
     ipa: "we"
+    romanization: "we"
     stem_orientation: combined
     branch_direction: down
     block_layout: top-bottom
@@ -491,6 +512,7 @@ vowels:
   #--------------------
   - glyph: "ㅢ"
     ipa: "ɰi"
+    romanization: "ui"
     stem_orientation: combined
     branch_direction: none
     block_layout: top-bottom

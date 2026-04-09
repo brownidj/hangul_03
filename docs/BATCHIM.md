@@ -151,3 +151,13 @@ A single, memorable rule before any liaison:
 `받침 ㅅ/ㅆ/ㅈ/ㅊ/ㅌ/ㄷ/ㅎ → 끝소리 ㄷ (clipped ‘t’)`
 
 Then immediately reinforce with A/B.
+
+
+
+n Korean, batchim (받침) refers to the final consonant (or consonant cluster) that appears at the bottom of a syllable block.
+For example, in 한글 (Hangeul):
+
+· ㄴ in 한 is the batchim.
+· ㄹ in 글 is the batchim.
+
+Batchim affects pronunciation because not all consonants sound the same in the final position—many are neutralized to one of seven sounds (ㄱ, ㄴ, ㄷ, ㄹ, ㅁ, ㅂ, ㅇ). Also, batchim can carry over to the next syllable or cause sound changes (e.g., tensification, nasalization).
