@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'hangul_batchim_exercises.dart';
 import 'hangul_controls_row.dart';
+import 'hangul_panels_layout_helpers.dart';
 import 'hangul_pronunciation_hints.dart';
 import 'layout_constants.dart';
 import 'panel.dart';
@@ -9,7 +10,6 @@ import 'panel_palette.dart';
 import 'presenters/hangul_presenter.dart';
 import 'stage_app_bar_actions.dart';
 
-part 'hangul_panels_layout_metrics.dart';
 part 'hangul_panels_layout_sections.dart';
 part 'hangul_panels_layout_controls.dart';
 
@@ -46,7 +46,7 @@ class _HangulPanelsLayoutState extends State<HangulPanelsLayout> {
     final presenter = widget.presenter;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final _PanelsLayoutMetrics metrics = _computePanelsLayoutMetrics(
+        final PanelsLayoutMetrics metrics = computePanelsLayoutMetrics(
           constraints: constraints,
           showExercisesPanel: _showExercisesPanel,
         );
@@ -64,7 +64,7 @@ class _HangulPanelsLayoutState extends State<HangulPanelsLayout> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _buildPanelsCard(presenter: presenter, metrics: metrics),
-                const SizedBox(height: _PanelsLayoutMetrics.controlsGap),
+                const SizedBox(height: PanelsLayoutMetrics.controlsGap),
                 _buildControlsRow(presenter: presenter, metrics: metrics),
                 _buildExercisesSection(
                   presenter: presenter,

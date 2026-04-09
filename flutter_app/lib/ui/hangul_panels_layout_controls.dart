@@ -3,11 +3,11 @@ part of 'hangul_panels_layout.dart';
 extension _HangulPanelsControls on _HangulPanelsLayoutState {
   Widget _buildControlsRow({
     required HangulPresenter presenter,
-    required _PanelsLayoutMetrics metrics,
+    required PanelsLayoutMetrics metrics,
   }) {
     return SizedBox(
       width: metrics.panelWidth,
-      height: _PanelsLayoutMetrics.controlsRowHeight,
+      height: PanelsLayoutMetrics.controlsRowHeight,
       child: Row(
         children: [
           Align(
@@ -26,7 +26,7 @@ extension _HangulPanelsControls on _HangulPanelsLayoutState {
 
   Widget _buildExercisesSection({
     required HangulPresenter presenter,
-    required _PanelsLayoutMetrics metrics,
+    required PanelsLayoutMetrics metrics,
     required bool showExercisesPanel,
   }) {
     if (!showExercisesPanel) {
@@ -34,7 +34,7 @@ extension _HangulPanelsControls on _HangulPanelsLayoutState {
     }
     return Column(
       children: [
-        const SizedBox(height: _PanelsLayoutMetrics.sectionGap),
+        const SizedBox(height: PanelsLayoutMetrics.sectionGap),
         SizedBox(
           width: metrics.panelWidth,
           height: metrics.exercisesPanelHeight,

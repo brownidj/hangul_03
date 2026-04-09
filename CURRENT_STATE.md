@@ -1,74 +1,108 @@
-code prompt
+Code Prompt
 
-Last Updated (UTC): 2026-04-07T00:07:18Z
+Last Updated (UTC): 2026-04-09T22:53:33Z
 
+Instruction Priority
+- Apply instructions in this order:
+  1) repo-wide invariants in this prompt
+  2) active task brief constraints
+  3) preferred patterns where they do not conflict
+- If instructions conflict, stop and report rather than guessing.
 
-Architecture & Separation of Concerns
-• main.py or main.dart must not contain any wiring, domain logic, and infrastructure.
-• Keep UI wiring, domain logic, and infrastructure separated. Domain must not import infra or UI.
-• Prefer thin orchestrators and small, focused services. Use explicit service helpers for UI side effects.
-• Avoid direct dialog/widget mutations across layers; use adapters/services (e.g., CategoryManagerUIService, AddEditStateService).
-• Keep init/builders as composition roots; do not leak logic into UI builders.
-• Prefer explicit dependencies via small dataclasses/services rather than hidden attribute reach‑through.
+Architecture
+- Keep `main.py` / `main.dart` as composition root only.
+- Keep explicit boundaries between UI, domain, orchestration/application, and infrastructure.
+- Domain must not import UI or infrastructure.
+- Keep orchestration thin and explicit; prefer focused services.
+- Avoid cross-layer widget/dialog mutation; use services/adapters/state helpers.
+- Keep UI builders/init code free of business logic.
+- Prefer explicit dependencies over hidden attribute reach-through.
 
-Readability & Maintainability
-• Use clear, short functions with single responsibility. Extract helpers when logic grows.
-• Avoid getattr/duck typing in production flow unless truly necessary; prefer adapters/registries.
-• Write defensive UI code (best‑effort; never crash), but keep error handling narrow and intentional.
-• Keep naming consistent with existing patterns: *Service, *Controller, *Coordinator, *Effects, *Rules.
-• Always add explicit error types in try/catch.
+Domain-Centred Design
+- Keep rules, invariants, and state transitions in domain/application layers.
+- Do not spread business logic across widgets, dialogs, or infra helpers.
+- For rule-heavy behavior, prefer pure domain functions or focused domain services.
 
-File Size Constraint
-• Keep each file under 350 lines. If a file approaches 300, split it into focused modules.
-• make a script to do this at regular intervals (this is mine for dart/flutter apps), along the lines of:
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
+Cohesion and Interfaces
+- Prefer high cohesion and low coupling.
+- Split by responsibility/feature boundaries, not only by file size.
+- Keep interfaces narrow and stable between layers.
+- Do not leak toolkit/persistence details across boundaries.
 
-ROOT_DIR="${1:-flutter_app}"
+Readability and Error Handling
+- Prefer short, clear, single-responsibility functions.
+- Extract helpers when logic grows and boundaries improve.
+- Avoid `getattr`/duck typing in production flow unless strongly justified.
+- Use explicit adapters/interfaces and explicit error types.
+- Keep UI defensive (best-effort) and error handling narrow.
 
-if ! command -v rg >/dev/null 2>&1; then
-echo "rg (ripgrep) is required." >&2
-exit 1
-fi
+File Size Guardrails
+- Keep source files under 300 lines where practical.
+- If a file approaches 300 lines, split by responsibility.
+- Use `./scripts/check_file_sizes.sh flutter_app` as the source-of-truth guardrail.
 
-rg --files "$ROOT_DIR" \
-| rg -v "^${ROOT_DIR}/assets/" \
-| rg -v "^${ROOT_DIR}/pubspec.lock$" \
-| rg -v "^${ROOT_DIR}/ios/" \
-| rg -v "^${ROOT_DIR}/windows/" \
-| rg -v "^${ROOT_DIR}/linux/" \
-| rg -v "^${ROOT_DIR}/macos/" \
-| xargs wc -l \
-| awk '$2 != "total" && $1 > 400 {print $1, $2; found=1} END{exit found?1:0}'
+Testing and Refactors
+- Preserve behavior during refactors.
+- Add focused tests for extracted helpers/services/rules where regression risk exists.
+- For Flutter flows, include integration tests when appropriate; consider Patrol for Android.
+- At task end, report:
+  - tests run
+  - tests not run
+  - recommended manual checks
 
-```
-but adjusted for the local project.
+Coding Style and Debugging
+- Prefer explicit imports.
+- Keep large logic out of UI event handlers.
+- Keep logs quiet in normal flow; log failures and important boundary events.
+- Ensure debug code is centrally switchable off and disabled by default in production flow.
 
-Testing & Refactors
-• Always consider adding new tests, even small ones, and always make appropriate suggestions.
-• Add small pure tests for new services/helpers when behavior might regress.
-• Preserve behavior; refactors should be test‑driven and avoid hidden side effects.
-• Add flutter integration tests to test the UI, especially for IOS
-• Consider using Patrol for Android UI tests
-• Remind me to run tests when appropriate.
-• Remind me to run manual tests when appropriate.
+Git Workflow
+- For major refactors, use a dedicated refactoring branch.
+- At task end, recommend commit and push steps.
 
-Coding Style
-• Prefer explicit imports. Avoid large inline logic inside UI event handlers.
-• Keep log noise low; log failures only in hot paths.
+Current State Maintenance
+- Maintain `CURRENT_STATE.md` with:
+  1) concise architecture summary
+  2) key module boundaries
+  3) active refactor/technical-debt notes
+  4) latest significant test report
+- Keep diffs focused and minimal.
 
-Output
-• Make changes in one pass; keep diffs minimal and focused.
-• Maintain a CURRRENT_STATE.md file that contains this prompt at the top of the file, then the state of the code base architecture, then a report of running any tests.
+## Prompt Compliance Evaluation (2026-04-09 UTC)
 
-Debugging
-• Add a debugging code system that allows all debug code to be turned off.
-• When debug code is added, make sure it complies with this prerequisite.
+Overall status
+- Partial compliance.
 
-Git
-• Remind me to Commit and Push when appropriate
-• Before doing large-scale refactoring, remind me to change to a refactoring branch
+Passes
+- Composition root rule: PASS.
+- Evidence: `flutter_app/lib/main.dart` is a thin `runApp` entrypoint; root-level files are `main.dart` and `composition_root.dart`.
+- Domain dependency direction: PASS.
+- Evidence: no `domain/*` imports of `ui/*` or `infra/*` found.
+- File-size guardrail script alignment: PASS.
+- Evidence: `scripts/check_file_sizes.sh` enforces `MAX_LINES=300` by default.
+- Focused regression checks: PASS.
+- Evidence: `flutter test test/domain/final_sound_set_test.dart test/infra/yaml_loader_test.dart` passed on 2026-04-09 UTC.
+
+Gaps against prompt
+- File-size limit: FAIL.
+- Evidence from `./scripts/check_file_sizes.sh flutter_app`:
+- `LINES 308 flutter_app/lib/infra/vowel_yaml_loader.dart`
+- `LINES 361 flutter_app/lib/ui/hangul_panels_layout_sections.dart`
+- Boundary strictness: NEEDS IMPROVEMENT.
+- Evidence: several `ui/*` modules directly import `infra/*` loaders/clients instead of depending on narrower orchestration/application seams.
+- Representative files:
+- `flutter_app/lib/ui/controllers/play_controller.dart`
+- `flutter_app/lib/ui/controllers/pronunciation_hint_controller.dart`
+- `flutter_app/lib/ui/services/hangul_glyph_service.dart`
+- `flutter_app/lib/ui/presenters/hangul_presenter.dart`
+
+Recommended next actions
+- Split `flutter_app/lib/infra/vowel_yaml_loader.dart` by responsibility to get under 300 lines.
+- Split `flutter_app/lib/ui/hangul_panels_layout_sections.dart` by panel responsibility to get under 300 lines.
+- Introduce thin application/orchestration adapters between UI controllers/presenters and infra loaders/clients, then migrate direct `ui -> infra` imports incrementally.
+- Re-run:
+- `./scripts/check_file_sizes.sh flutter_app`
+- `cd flutter_app && flutter test test/domain/final_sound_set_test.dart test/infra/yaml_loader_test.dart`
 
 
 ## Architecture State
