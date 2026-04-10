@@ -24,4 +24,21 @@ void main() {
     expect(FinalSoundSet.finalIpaForWritten('ㅂ'), 'p̚');
     expect(FinalSoundSet.finalIpaForWritten('ㅇ'), 'ŋ');
   });
+
+  test('FinalSoundSet extracts written final from Hangul words', () {
+    expect(FinalSoundSet.writtenFinalForWord('옷'), 'ㅅ');
+    expect(FinalSoundSet.writtenFinalForWord('낮'), 'ㅈ');
+    expect(FinalSoundSet.writtenFinalForWord('꽃'), 'ㅊ');
+    expect(FinalSoundSet.writtenFinalForWord('빛'), 'ㅊ');
+    expect(FinalSoundSet.writtenFinalForWord('가'), isNull);
+  });
+
+  test('FinalSoundSet maps Hangul words to bucket and IPA', () {
+    expect(FinalSoundSet.finalBucketForWord('옷'), 'ㄷ');
+    expect(FinalSoundSet.finalIpaForWord('옷'), 't̚');
+    expect(FinalSoundSet.finalBucketForWord('국'), 'ㄱ');
+    expect(FinalSoundSet.finalIpaForWord('국'), 'k̚');
+    expect(FinalSoundSet.finalBucketForWord('굴'), 'ㄹ');
+    expect(FinalSoundSet.finalIpaForWord('굴'), 'l');
+  });
 }

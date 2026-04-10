@@ -37,7 +37,7 @@ void main() {
       timeout: const Duration(seconds: 15),
     );
 
-    final Finder lessonsMenu = find.text('Lessons').first;
+    final Finder lessonsMenu = find.byType(DropdownButton<int>).first;
     expect(lessonsMenu, findsOneWidget);
 
     await _selectStage(tester, lessonsMenu, "1) Let's start!");

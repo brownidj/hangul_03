@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'hangul_batchim_exercises.dart';
+import 'batchim_exercises_screen.dart';
 import 'hangul_controls_row.dart';
 import 'hangul_panels_layout_helpers.dart';
 import 'hangul_pronunciation_hints.dart';
@@ -8,9 +8,10 @@ import 'layout_constants.dart';
 import 'panel.dart';
 import 'panel_palette.dart';
 import 'presenters/hangul_presenter.dart';
-import 'stage_app_bar_actions.dart';
 
 part 'hangul_panels_layout_sections.dart';
+part 'hangul_panels_layout_left_panels.dart';
+part 'hangul_panels_layout_right_panels.dart';
 part 'hangul_panels_layout_controls.dart';
 
 class HangulPanelsLayout extends StatefulWidget {
@@ -26,20 +27,7 @@ class HangulPanelsLayout extends StatefulWidget {
 }
 
 class _HangulPanelsLayoutState extends State<HangulPanelsLayout> {
-  late final ScrollController _exercisesScrollController;
-  static const bool _showExercisesPanel = true;
-
-  @override
-  void initState() {
-    super.initState();
-    _exercisesScrollController = ScrollController();
-  }
-
-  @override
-  void dispose() {
-    _exercisesScrollController.dispose();
-    super.dispose();
-  }
+  static const bool _showExercisesPanel = false;
 
   @override
   Widget build(BuildContext context) {
@@ -66,16 +54,19 @@ class _HangulPanelsLayoutState extends State<HangulPanelsLayout> {
                 _buildPanelsCard(presenter: presenter, metrics: metrics),
                 const SizedBox(height: PanelsLayoutMetrics.controlsGap),
                 _buildControlsRow(presenter: presenter, metrics: metrics),
-                _buildExercisesSection(
-                  presenter: presenter,
-                  metrics: metrics,
-                  showExercisesPanel: _showExercisesPanel,
-                ),
               ],
             ),
           ),
         );
       },
+    );
+  }
+
+  Future<void> openBatchimExercisesScreen(HangulPresenter presenter) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => BatchimExercisesScreen(presenter: presenter),
+      ),
     );
   }
 }

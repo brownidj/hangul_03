@@ -52,6 +52,7 @@ flutter:
     - assets/audio/
     - assets/data/audio_index.yaml
     - assets/data/consonants.yaml
+    - assets/data/exercises.yaml
     - assets/data/finals.yaml
     - assets/data/syllables.yaml
     - assets/data/vowels.yaml

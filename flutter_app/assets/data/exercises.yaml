@@ -1,0 +1,97 @@
+exercise_a:
+  1:
+    question: "Do these all end with the same clipped t-like stop ([t̚])?"
+    sample_size: 4
+    no_rate_percent: 40
+    correct_characters:
+      - "옷"
+      - "낮"
+      - "꽃"
+      - "빛"
+      - "낫"
+      - "끝"
+      - "밭"
+      - "잊"
+      - "낯"
+    incorrect_characters:
+      - "강"
+      - "밤"
+  2:
+    question: "If you include ㅎ early, are both ends are still in the ㄷ-final family?"
+    sample_size: 2
+    no_rate_percent: 40
+    correct_characters:
+      - "있"
+      - "좋"
+      - "낫"
+      - "꽃"
+      - "빛"
+      - "옷"
+      - "낮"
+      - "끝"
+    incorrect_characters:
+      - "강"
+      - "밤"
+  3:
+    sample_size: 2
+    no_rate_percent: 20
+    characters:
+      - "밥"
+      - "갑"
+      - "박"
+      - "국"
+      - "밤"
+      - "강"
+      - "눈"
+      - "굴"
+      - "낮"
+      - "옷"
+
+exercise_b:
+  1:
+    word: "국"
+    bucket: "ㄱ"
+  2:
+    word: "눈"
+    bucket: "ㄴ"
+  3:
+    word: "옷"
+    bucket: "ㄷ"
+  4:
+    word: "발"
+    bucket: "ㄹ"
+  5:
+    word: "밤"
+    bucket: "ㅁ"
+  6:
+    word: "밥"
+    bucket: "ㅂ"
+  7:
+    word: "강"
+    bucket: "ㅇ"
+
+exercise_c:
+  1:
+    target_ending: "m"
+    options:
+      - "밤"
+      - "밥"
+    correct_index: 0
+  2:
+    target_ending: "ng"
+    options:
+      - "강"
+      - "감"
+    correct_index: 0
+  3:
+    target_ending: "clipped p"
+    options:
+      - "밥"
+      - "박"
+    correct_index: 0
+  4:
+    target_ending: "clipped t"
+    options:
+      - "옷"
+      - "온"
+    correct_index: 0

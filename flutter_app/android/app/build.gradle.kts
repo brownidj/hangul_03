@@ -9,13 +9,19 @@ plugins {
 
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
-if (!keystorePropertiesFile.exists()) {
+val hasReleaseKeystore = keystorePropertiesFile.exists()
+val isReleaseTaskRequested = gradle.startParameter.taskNames.any {
+    it.contains("release", ignoreCase = true)
+}
+if (!hasReleaseKeystore && isReleaseTaskRequested) {
     throw GradleException(
         "Missing android/key.properties for release signing. " +
             "Create it with storeFile, storePassword, keyAlias, and keyPassword.",
     )
 }
-keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
+if (hasReleaseKeystore) {
+    keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
+}
 
 fun requiredKeystoreProperty(name: String): String {
     val direct = keystoreProperties.getProperty(name)?.trim()
@@ -68,17 +74,21 @@ android {
     }
 
     signingConfigs {
-        create("release") {
-            storeFile = rootProject.file(requiredKeystoreProperty("storeFile"))
-            storePassword = requiredKeystoreProperty("storePassword")
-            keyAlias = requiredKeystoreProperty("keyAlias")
-            keyPassword = requiredKeystoreProperty("keyPassword")
+        if (hasReleaseKeystore) {
+            create("release") {
+                storeFile = rootProject.file(requiredKeystoreProperty("storeFile"))
+                storePassword = requiredKeystoreProperty("storePassword")
+                keyAlias = requiredKeystoreProperty("keyAlias")
+                keyPassword = requiredKeystoreProperty("keyPassword")
+            }
         }
     }
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("release")
+            if (hasReleaseKeystore) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 }

@@ -8,17 +8,18 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e30c4343-85d7-4d91-97c5-465f4970e188" name="Changes" comment="version: 0.2.1+50">
-      <change afterPath="$PROJECT_DIR$/docs/hangul_03_air_prompt_split.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/Hangul_02.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/Hangul_02.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/CURRENT_STATE.md" beforeDir="false" afterPath="$PROJECT_DIR$/CURRENT_STATE.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/BATCHIM.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/BATCHIM.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/assets/data/consonants.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/assets/data/consonants.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/assets/data/vowels.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/assets/data/vowels.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/android/app/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/android/app/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/integration_test/app_flow_test.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/integration_test/app_flow_test.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/domain/final_sound_set.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/domain/final_sound_set.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/flutter_app/lib/infra/vowel_yaml_loader.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/infra/vowel_yaml_loader.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/controllers/pronunciation_hint_controller.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/controllers/pronunciation_hint_controller.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_panels_layout.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_panels_layout.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_panels_layout_controls.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_panels_layout_controls.dart" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_panels_layout_sections.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_panels_layout_sections.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_pronunciation_hints.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_pronunciation_hints.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/stage_app_bar_actions.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/stage_app_bar_actions.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/pubspec.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/pubspec.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/test/domain/final_sound_set_test.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/test/domain/final_sound_set_test.dart" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -73,7 +74,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "minor-ui-tweaks",
+    "git-widget-placeholder": "refactor/code-prompt-apr10",
     "junie.onboarding.icon.badge.shown": "true",
     "last_opened_file_path": "/Users/david/PycharmProjects/Hangul_02/flutter_app/android",
     "node.js.detected.package.eslint": "true",
@@ -196,7 +197,7 @@
       <workItem from="1775518579098" duration="23890000" />
       <workItem from="1775616578043" duration="29000" />
       <workItem from="1775616631354" duration="5450000" />
-      <workItem from="1775771744155" duration="3301000" />
+      <workItem from="1775771744155" duration="18466000" />
     </task>
     <task id="LOCAL-00001" summary="First proper commit">
       <option name="closed" value="true" />

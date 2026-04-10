@@ -1,6 +1,6 @@
 Code Prompt
 
-Last Updated (UTC): 2026-04-09T22:53:33Z
+Last Updated (UTC): 2026-04-10T03:37:37Z
 
 Instruction Priority
 - Apply instructions in this order:
@@ -238,6 +238,21 @@ Recommended next actions
 - Kept current `8) W-compounds (2)` unchanged and added:
   - `9) Batchim basics`
   - File: `flutter_app/lib/ui/controllers/stage_flow_controller.dart`
+
+## Latest Update (2026-04-10)
+- Refactored oversized files to satisfy the 300-line guardrail by splitting by responsibility:
+  - `flutter_app/lib/infra/vowel_yaml_loader.dart` -> loader orchestration + extracted parsing/matching in `flutter_app/lib/infra/vowel_yaml_parsers.dart`
+  - `flutter_app/lib/ui/hangul_panels_layout_sections.dart` -> panel composition shell + extracted:
+    - `flutter_app/lib/ui/hangul_panels_layout_left_panels.dart`
+    - `flutter_app/lib/ui/hangul_panels_layout_right_panels.dart`
+  - `flutter_app/lib/ui/batchim_exercises_screen.dart` -> screen scaffold + extracted:
+    - `flutter_app/lib/ui/batchim_exercises_screen_data.dart`
+    - `flutter_app/lib/ui/batchim_exercises_screen_exercise_a_view.dart`
+    - `flutter_app/lib/ui/batchim_exercises_screen_exercise_a_logic.dart`
+- Guardrail check:
+  - `./scripts/check_file_sizes.sh flutter_app`: PASS
+- Latest focused tests:
+  - `cd flutter_app && flutter test test/infra/vowel_yaml_parsers_test.dart test/infra/yaml_loader_test.dart test/ui/batchim_activity_dropdown_test.dart`: PASS
 - Added Stage 9 learner guidance tooltip for 받침 basics:
   - Includes C+V+(final), starter finals (`ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅇ`), and the `ㄷ` neutralization bucket summary.
   - File: `flutter_app/lib/ui/stage_app_bar_actions.dart`

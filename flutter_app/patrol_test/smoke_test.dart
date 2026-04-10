@@ -33,7 +33,8 @@ Future<void> _moveToFirstStage(PatrolIntegrationTester $) async {
 }
 
 Future<void> _selectStage(PatrolIntegrationTester $, String stageLabel) async {
-  await $('Lessons').tap();
+  await $.waitUntilVisible($(DropdownButton<int>));
+  await $(DropdownButton<int>).tap();
   await $.pumpAndSettle();
   await $(stageLabel).tap();
   await $.pumpAndSettle();

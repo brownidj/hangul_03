@@ -125,13 +125,18 @@ class _BatchimActivityDropdownState extends State<BatchimActivityDropdown> {
   @override
   void initState() {
     super.initState();
-    _selectedMode = _exerciseModes.first;
+    _selectedMode = _effectiveModeForPresenter();
   }
 
   static final List<BatchimActivityMode> _exerciseModes = BatchimActivityMode
       .values
       .where((mode) => mode != BatchimActivityMode.learn)
       .toList(growable: false);
+
+  BatchimActivityMode _effectiveModeForPresenter() {
+    final BatchimActivityMode mode = widget.presenter.batchimActivityMode;
+    return _exerciseModes.contains(mode) ? mode : _exerciseModes.first;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -140,6 +145,10 @@ class _BatchimActivityDropdownState extends State<BatchimActivityDropdown> {
       builder: (context, _) {
         if (!widget.presenter.isBatchimStage) {
           return const SizedBox.shrink();
+        }
+        final BatchimActivityMode presenterMode = _effectiveModeForPresenter();
+        if (_selectedMode != presenterMode) {
+          _selectedMode = presenterMode;
         }
         return Tooltip(
           message: 'Batchim activity',
@@ -189,6 +198,7 @@ class _BatchimActivityDropdownState extends State<BatchimActivityDropdown> {
                       if (mode == null) {
                         return;
                       }
+                      widget.presenter.setBatchimActivityMode(mode);
                       setState(() {
                         _selectedMode = mode;
                       });
