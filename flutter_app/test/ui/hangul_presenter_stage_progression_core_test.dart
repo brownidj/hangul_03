@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hangul_02/domain/accent.dart';
 import 'package:hangul_02/domain/syllable_catalog.dart';
 import 'package:hangul_02/ui/presenters/hangul_presenter.dart';
 
@@ -26,6 +27,46 @@ void main() {
     harness.presenter.onNextConsonant();
     expect(harness.presenter.stage1NavEnabled, isFalse);
     expect(harness.presenter.playHasBeenClicked, isFalse);
+  });
+
+  test(
+      'When vowel is anchored, consonant step recomposes glyph while preserving play state',
+      () async {
+    final harness = HangulPresenterStageHarness(
+      vertical: ['v1'],
+      horizontal: ['h1'],
+      catalogEntries: {
+        SyllableCatalog.keyOf('ㄱ', 'v1'): 'A',
+        SyllableCatalog.keyOf('ㄴ', 'v1'): 'B',
+      },
+    );
+
+    await harness.loadControllers();
+    harness.presenter.applySettings(
+      wpm: 120,
+      accent: Accent.british,
+      leadingAnchorSelected: false,
+      verticalVowelAnchorSelected: true,
+      horizontalVowelAnchorSelected: false,
+      terminatingAnchorSelected: false,
+    );
+    expect(harness.presenter.verticalVowelAnchorSelected, isTrue);
+
+    expect(harness.presenter.consonantGlyph, 'ㄱ');
+
+    harness.presenter.onPlayTapped();
+    expect(harness.presenter.playHasBeenClicked, isTrue);
+
+    harness.presenter.onNextConsonant();
+    await settleStageTransition();
+
+    expect(harness.presenter.consonantGlyph, 'ㄴ');
+    expect(
+      harness.presenter.hangulGlyph,
+      'B',
+      reason:
+          'Glyph must update after consonant change while vowel anchor preserves play state.',
+    );
   });
 
   test('Stage 2 includes Stage 1 vowels', () async {

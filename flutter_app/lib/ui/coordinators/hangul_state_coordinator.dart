@@ -39,21 +39,35 @@ class HangulStateCoordinator {
   final bool Function() _isTerminatingActive;
   final String Function() _selectedFinalConsonant;
 
-  void onInputsChanged({required bool leadingActive}) {
-    _refreshState(leadingActive);
+  void onInputsChanged({
+    required bool leadingActive,
+    bool preservePlayState = false,
+  }) {
+    _refreshState(
+      leadingActive,
+      preservePlayState: preservePlayState,
+    );
     if (_glyphService.needsCatalog(
       leadingActive: leadingActive,
       verticalVowelActive: _stageFlow.verticalVowelActive,
       horizontalVowelActive: _stageFlow.horizontalVowelActive,
     )) {
       _glyphService.ensureCatalogLoaded().then((_) {
-        _refreshState(leadingActive);
+        _refreshState(
+          leadingActive,
+          preservePlayState: preservePlayState,
+        );
       });
     }
   }
 
-  void _refreshState(bool leadingActive) {
-    _stageFlow.handleConsonantChanged(_consonantController.currentConsonant);
+  void _refreshState(
+    bool leadingActive, {
+    required bool preservePlayState,
+  }) {
+    if (!preservePlayState) {
+      _stageFlow.handleConsonantChanged(_consonantController.currentConsonant);
+    }
     _stageFlow.autoActivateVowels();
 
     final String glyph = _glyphService.getGlyph(

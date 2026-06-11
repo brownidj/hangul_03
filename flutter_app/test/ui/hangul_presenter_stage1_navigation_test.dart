@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hangul_02/domain/accent.dart';
 import 'package:hangul_02/domain/audio_selection.dart';
 import 'package:hangul_02/domain/syllable_catalog.dart';
 import 'package:hangul_02/infra/audio_asset_player.dart';
@@ -141,7 +142,8 @@ void main() {
         }),
       );
       final verticalController = VerticalVowelController(loader: vowelLoader);
-      final horizontalController = HorizontalVowelController(loader: vowelLoader);
+      final horizontalController =
+          HorizontalVowelController(loader: vowelLoader);
       final consonantController = ConsonantController(loader: consonantLoader);
       final audioSelection = AudioSelection(
         selectedWpm: 120,
@@ -187,6 +189,81 @@ void main() {
       expect(presenter.horizontalVowelGlyph, 'h1');
       expect(uiService.playedSelections, contains('ㄱ|h1'));
       expect(uiService.playedSelections, isNot(contains('ㄱ|v2')));
+    },
+  );
+
+  test(
+    'Anchored vowel consonant stepping auto-plays after first play',
+    () async {
+      final vowelLoader = FakeVowelYamlLoader(
+        vertical: const ['v1'],
+        horizontal: const ['h1'],
+      );
+      final consonantLoader = FakeConsonantYamlLoader(
+        baseConsonants: const ['ㄱ', 'ㄴ'],
+      );
+      final syllableLoader = FakeSyllableYamlLoader(
+        SyllableCatalog({
+          SyllableCatalog.keyOf('ㄱ', 'v1'): 'A',
+          SyllableCatalog.keyOf('ㄴ', 'v1'): 'B',
+        }),
+      );
+      final verticalController = VerticalVowelController(loader: vowelLoader);
+      final horizontalController =
+          HorizontalVowelController(loader: vowelLoader);
+      final consonantController = ConsonantController(loader: consonantLoader);
+      final audioSelection = AudioSelection(
+        selectedWpm: 120,
+        fallbackWpm: AudioConstants.preferredWpm,
+      );
+      final playController = PlayController(
+        loader: syllableLoader,
+        audioPlayer: AudioAssetPlayer(),
+        cacheStore: AudioCacheStore(),
+        ttsClient: TtsBackendClient(endpoint: 'http://localhost/tts'),
+        ttsService: TtsService(),
+        selection: audioSelection,
+      );
+      final uiService = _RecordingHangulUIService(
+        verticalVowelController: verticalController,
+        consonantController: consonantController,
+        horizontalVowelController: horizontalController,
+        playEffects: PlayEffects(playController: playController),
+      );
+      final presenter = HangulPresenter(
+        verticalVowelController: verticalController,
+        consonantController: consonantController,
+        horizontalVowelController: horizontalController,
+        uiService: uiService,
+        audioSelection: audioSelection,
+        syllableLoader: syllableLoader,
+        consonantLoader: consonantLoader,
+        vowelLoader: vowelLoader,
+        settingsStore: FakeSettingsStore(),
+      );
+
+      await verticalController.load();
+      await horizontalController.load();
+      await consonantController.load();
+      await Future<void>.delayed(Duration.zero);
+      presenter.applySettings(
+        wpm: 120,
+        accent: Accent.british,
+        leadingAnchorSelected: false,
+        verticalVowelAnchorSelected: true,
+        horizontalVowelAnchorSelected: false,
+        terminatingAnchorSelected: false,
+      );
+      expect(presenter.verticalVowelAnchorSelected, isTrue);
+
+      presenter.onPlayTapped();
+      uiService.playedSelections.clear();
+
+      presenter.onNextConsonant();
+      await Future<void>.delayed(Duration.zero);
+
+      expect(presenter.consonantGlyph, 'ㄴ');
+      expect(uiService.playedSelections, contains('ㄴ|v1'));
     },
   );
 }

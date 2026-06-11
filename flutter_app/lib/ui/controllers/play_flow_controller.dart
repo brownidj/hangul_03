@@ -23,6 +23,7 @@ class PlayFlowController extends ChangeNotifier {
     VoidCallback action, {
     bool forceReset = false,
     bool preserveWhenAnchored = false,
+    VoidCallback? onPreservedChangeApplied,
   }) {
     final bool preservePlayState = !forceReset &&
         playHasBeenClicked &&
@@ -32,6 +33,9 @@ class PlayFlowController extends ChangeNotifier {
     }
     action();
     _suppressConsonantReset = false;
+    if (preservePlayState) {
+      onPreservedChangeApplied?.call();
+    }
   }
 
   void onPlayTapped({

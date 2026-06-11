@@ -260,7 +260,9 @@ extension _BatchimExercisesExerciseAView on _BatchimExercisesScreenState {
         _playingExerciseACharIndex = i;
       });
       final String character = characters[i];
-      await _ttsService.speak(character);
+      await widget.presenter.uiService.playEffects.playController.playGlyph(
+        character,
+      );
       if (!mounted || token != _exerciseAPlayToken) {
         break;
       }

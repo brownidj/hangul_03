@@ -89,6 +89,11 @@ class FakeSyllableYamlLoader extends SyllableYamlLoader {
   Future<SyllableCatalog> loadCatalog() async {
     return catalog;
   }
+
+  @override
+  Future<SyllableCatalog> loadCatalogWithTags(Set<String> includeTags) async {
+    return catalog;
+  }
 }
 
 class FakeVowelYamlLoader extends VowelYamlLoader {

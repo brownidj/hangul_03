@@ -1,6 +1,8 @@
 part of 'hangul_presenter.dart';
 
 void _onNextConsonant(HangulPresenter presenter) {
+  final bool vowelAnchored = presenter.verticalVowelAnchorSelected ||
+      presenter.horizontalVowelAnchorSelected;
   presenter._playFlow.withConsonantChangeSuppressed(
     presenter.controlScope,
     presenter.playHasBeenClicked,
@@ -12,12 +14,17 @@ void _onNextConsonant(HangulPresenter presenter) {
       );
     },
     forceReset: presenter.leadingAnchorSelected,
-    preserveWhenAnchored: presenter.verticalVowelAnchorSelected ||
-        presenter.horizontalVowelAnchorSelected,
+    preserveWhenAnchored: vowelAnchored,
+    onPreservedChangeApplied: () => _onAnchoredConsonantStepApplied(
+      presenter,
+      vowelAnchored: vowelAnchored,
+    ),
   );
 }
 
 void _onPreviousConsonant(HangulPresenter presenter) {
+  final bool vowelAnchored = presenter.verticalVowelAnchorSelected ||
+      presenter.horizontalVowelAnchorSelected;
   presenter._playFlow.withConsonantChangeSuppressed(
     presenter.controlScope,
     presenter.playHasBeenClicked,
@@ -29,8 +36,27 @@ void _onPreviousConsonant(HangulPresenter presenter) {
       );
     },
     forceReset: presenter.leadingAnchorSelected,
-    preserveWhenAnchored: presenter.verticalVowelAnchorSelected ||
-        presenter.horizontalVowelAnchorSelected,
+    preserveWhenAnchored: vowelAnchored,
+    onPreservedChangeApplied: () => _onAnchoredConsonantStepApplied(
+      presenter,
+      vowelAnchored: vowelAnchored,
+    ),
+  );
+}
+
+void _onAnchoredConsonantStepApplied(
+  HangulPresenter presenter, {
+  required bool vowelAnchored,
+}) {
+  presenter._coordinator.onInputsChangedPreservingPlayState(
+    leadingActive: presenter.leadingActive,
+  );
+  if (!vowelAnchored || !presenter.playHasBeenClicked) {
+    return;
+  }
+  presenter._playFlow.onPlayTapped(
+    leadingActive: presenter.leadingActive,
+    syllableGlyph: presenter.hangulGlyph,
   );
 }
 

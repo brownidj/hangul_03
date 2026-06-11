@@ -111,6 +111,15 @@ class HangulCoordinator {
     _onAnyChange?.call();
   }
 
+  void onInputsChangedPreservingPlayState({bool? leadingActive}) {
+    _stateCoordinator?.onInputsChanged(
+      leadingActive:
+          leadingActive ?? _panelActivationController?.leadingActive ?? true,
+      preservePlayState: true,
+    );
+    _onAnyChange?.call();
+  }
+
   void _onInputsChanged() {
     onInputsChanged();
   }

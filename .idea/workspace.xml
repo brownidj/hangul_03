@@ -8,18 +8,32 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="e30c4343-85d7-4d91-97c5-465f4970e188" name="Changes" comment="version: 0.2.1+50">
+      <change beforePath="$PROJECT_DIR$/.idea/libraries/Dart_Packages.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/libraries/Dart_Packages.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/CURRENT_STATE.md" beforeDir="false" afterPath="$PROJECT_DIR$/CURRENT_STATE.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/android/app/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/android/app/build.gradle.kts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/integration_test/app_flow_test.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/integration_test/app_flow_test.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/domain/final_sound_set.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/domain/final_sound_set.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/infra/vowel_yaml_loader.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/infra/vowel_yaml_loader.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_panels_layout.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_panels_layout.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_panels_layout_controls.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_panels_layout_controls.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_panels_layout_sections.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/hangul_panels_layout_sections.dart" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/stage_app_bar_actions.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/stage_app_bar_actions.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/android/build.gradle.kts" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/android/build.gradle.kts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/assets/data/audio_index.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/assets/data/audio_index.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/ios/Podfile.lock" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/ios/Podfile.lock" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/ios/Runner.xcodeproj/project.pbxproj" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/ios/Runner.xcodeproj/project.pbxproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/ios/Runner/Base.lproj/LaunchScreen.storyboard" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/ios/Runner/Base.lproj/LaunchScreen.storyboard" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/domain/audio_selection.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/domain/audio_selection.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/batchim_exercises_screen.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/batchim_exercises_screen.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/batchim_exercises_screen_exercise_a_view.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/batchim_exercises_screen_exercise_a_view.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/controllers/play_flow_controller.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/controllers/play_flow_controller.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/coordinators/hangul_coordinator.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/coordinators/hangul_coordinator.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/coordinators/hangul_state_coordinator.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/coordinators/hangul_state_coordinator.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/lib/ui/presenters/hangul_presenter_interaction_actions.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/lib/ui/presenters/hangul_presenter_interaction_actions.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/macos/Runner.xcodeproj/project.pbxproj" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/macos/Runner.xcodeproj/project.pbxproj" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/pubspec.lock" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/pubspec.lock" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/flutter_app/pubspec.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/pubspec.yaml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/flutter_app/test/domain/final_sound_set_test.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/test/domain/final_sound_set_test.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/test/ui/hangul_presenter_stage1_navigation_test.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/test/ui/hangul_presenter_stage1_navigation_test.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/test/ui/hangul_presenter_stage_progression_core_test.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/test/ui/hangul_presenter_stage_progression_core_test.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/flutter_app/test/ui/helpers/hangul_presenter_stage_harness.dart" beforeDir="false" afterPath="$PROJECT_DIR$/flutter_app/test/ui/helpers/hangul_presenter_stage_harness.dart" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/run_everything.sh" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/run_everything.sh" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -27,7 +41,7 @@
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="5778" />
+    <option name="cachedIndexableFilesCount" value="9224" />
     <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="Git.Settings">
@@ -49,6 +63,65 @@
     <commands />
     <urls />
   </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0005394995012473" />
+      <entry key="MS500" value="1.3774317721326008" />
+      <entry key="S2" value="2.4072528371181265" />
+      <entry key="S5" value="4.061992382804307" />
+      <entry key="S10" value="8.462520082653985" />
+      <entry key="S30" value="26.21692645398341" />
+      <entry key="S60" value="41.55824977970674" />
+      <entry key="M2" value="55.86153002603305" />
+      <entry key="M5" value="69.64041864680355" />
+      <entry key="M10" value="75.76913444364448" />
+      <entry key="M15" value="78.04406338551574" />
+      <entry key="M30" value="80.45076103616961" />
+      <entry key="H1" value="81.70685166413938" />
+      <entry key="H2" value="82.34870123316428" />
+      <entry key="H4" value="82.67315769317698" />
+      <entry key="D1" value="82.94535958840962" />
+      <entry key="W1" value="82.99219013137633" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.030710257137916076" />
+      <entry key="MS500" value="0.8718695798810233" />
+      <entry key="S2" value="2.219513013983677" />
+      <entry key="S5" value="3.9367511218171987" />
+      <entry key="S10" value="8.375057480229948" />
+      <entry key="S30" value="26.172811844152523" />
+      <entry key="S60" value="41.53161107520107" />
+      <entry key="M2" value="55.846446699120975" />
+      <entry key="M5" value="69.63380455788352" />
+      <entry key="M10" value="75.76570959467186" />
+      <entry key="M15" value="78.04175194666188" />
+      <entry key="M30" value="80.4495906468718" />
+      <entry key="H1" value="81.70626268944508" />
+      <entry key="H2" value="82.34840578614798" />
+      <entry key="H4" value="82.67300972788124" />
+      <entry key="D1" value="82.94533489378485" />
+      <entry key="W1" value="82.99218660274435" />
+    </decayedShown>
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 0
 }</component>
@@ -57,34 +130,34 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Python.app.executor": "Run",
-    "Python.generate_brightened_eum_yeok.executor": "Run",
-    "Python.generate_eum_yeok.executor": "Run",
-    "Python.main.executor": "Run",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "SHELLCHECK.PATH": "/Users/david/Library/Application Support/JetBrains/PyCharm2025.3/plugins/Shell Script/shellcheck",
-    "ai.playground.ignore.import.keys.banner.in.settings": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "refactor/code-prompt-apr10",
-    "junie.onboarding.icon.badge.shown": "true",
-    "last_opened_file_path": "/Users/david/PycharmProjects/Hangul_02/flutter_app/android",
-    "node.js.detected.package.eslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "show.migrate.to.gradle.popup": "false",
-    "to.speed.mode.migration.done": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Python.app.executor&quot;: &quot;Run&quot;,
+    &quot;Python.generate_brightened_eum_yeok.executor&quot;: &quot;Run&quot;,
+    &quot;Python.generate_eum_yeok.executor&quot;: &quot;Run&quot;,
+    &quot;Python.main.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;SHELLCHECK.PATH&quot;: &quot;/Users/david/Library/Application Support/JetBrains/PyCharm2025.3/plugins/Shell Script/shellcheck&quot;,
+    &quot;ai.playground.ignore.import.keys.banner.in.settings&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;refactor/code-prompt-apr10&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/david/PycharmProjects/Hangul_02/flutter_app/android&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;show.migrate.to.gradle.popup&quot;: &quot;false&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecapSpentCounter">
     <option name="endsOfQuotaMs" value="1772334012594" />
     <option name="spentUsd" value="0.0345538" />
@@ -167,8 +240,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-js-predefined-d6986cc7102b-3bd3a6803838-JavaScript-PY-261.22158.340" />
-        <option value="bundled-python-sdk-b63d5a1f7c97-b61e75351b1f-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-261.22158.340" />
+        <option value="bundled-python-sdk-c59985aa861c-c2ffad84badb-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-261.24374.152" />
       </set>
     </attachedChunks>
   </component>
@@ -197,7 +269,8 @@
       <workItem from="1775518579098" duration="23890000" />
       <workItem from="1775616578043" duration="29000" />
       <workItem from="1775616631354" duration="5450000" />
-      <workItem from="1775771744155" duration="18466000" />
+      <workItem from="1775771744155" duration="30138000" />
+      <workItem from="1781217239570" duration="1654000" />
     </task>
     <task id="LOCAL-00001" summary="First proper commit">
       <option name="closed" value="true" />

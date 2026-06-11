@@ -6,7 +6,6 @@ import 'package:flutter/services.dart';
 import 'package:yaml/yaml.dart';
 
 import '../domain/final_sound_set.dart';
-import '../infra/tts_service.dart';
 import 'presenters/hangul_presenter.dart';
 
 part 'batchim_exercises_screen_data.dart';
@@ -27,7 +26,6 @@ class BatchimExercisesScreen extends StatefulWidget {
 
 class _BatchimExercisesScreenState extends State<BatchimExercisesScreen> {
   late final Future<Map<String, dynamic>> _exercisesFuture = _loadExercises();
-  late final TtsService _ttsService = TtsService();
   int _exerciseAIndex = 0;
   bool? _exerciseAAnswer;
   bool _isPlayingExerciseA = false;
@@ -41,7 +39,6 @@ class _BatchimExercisesScreenState extends State<BatchimExercisesScreen> {
   @override
   void dispose() {
     _exerciseAPlayToken++;
-    unawaited(_ttsService.dispose());
     super.dispose();
   }
 

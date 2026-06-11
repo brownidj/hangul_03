@@ -171,6 +171,7 @@ printf '==> using iOS integration simulator: %s\n' "$IOS_INTEGRATION_DEVICE"
 cd "$REPO_DIR"
 run_step "update CURRENT_STATE.md timestamp" update_current_state_timestamp
 run_step "./scripts/check_file_sizes.sh flutter_app" ./scripts/check_file_sizes.sh flutter_app
+run_step "./scripts/check_version_single_source.sh flutter_app" ./scripts/check_version_single_source.sh flutter_app
 
 cd "$APP_DIR"
 run_step "flutter clean" flutter clean
